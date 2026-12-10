@@ -502,7 +502,7 @@ input[type=range]::-moz-range-progress{background:var(--accent)}
 </style>
 
 <header class="topbar">
-  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.8l5.5 3.1v6.2L8 14.2l-5.5-3.1V4.9z"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2"/></svg></span><h1>Configurateur PLV</h1><span class="appver" title="Version du configurateur">v. 10/12 · 11h45</span></div>
+  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.8l5.5 3.1v6.2L8 14.2l-5.5-3.1V4.9z"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2"/></svg></span><h1>Configurateur PLV</h1><span class="appver" title="Version du configurateur">v. 10/12 · 12h15</span></div>
   <label class="cursim" title="Passer d'une simulation enregistrée à l'autre"><span class="lab">Simulation</span><select id="simSel" aria-label="Simulation affichée"></select><span class="curSave" id="curSave" hidden></span></label>
   <span class="sp"></span>
   <div class="histbtns" role="group" aria-label="Historique" style="display:flex;gap:6px"><button type="button" class="tb icon" id="undoBtn" title="Annuler (Ctrl+Z)" aria-label="Annuler" disabled><svg viewBox="0 0 16 16"><path d="M5.5 3.5L2 7l3.5 3.5M2.5 7H10a4 4 0 010 8H8"/></svg></button><button type="button" class="tb icon" id="redoBtn" title="Rétablir (Ctrl+Maj+Z)" aria-label="Rétablir" disabled><svg viewBox="0 0 16 16"><path d="M10.5 3.5L14 7l-3.5 3.5M13.5 7H6a4 4 0 000 8h2"/></svg></button></div>
@@ -1016,7 +1016,7 @@ MODELS['comptoir-carton']={
   defaults:{W:30,Dp:20,N:1,stepH:8,Hf:8,Hs:18,Hb:42,Hsoc:0,backR:2,F:1,divH:6,sepOn:false,sepMode:'equal',sepPos:[],t:4.5,
     book:'poche',bw:110,bh:178,bt:18,orient:'face',auto:true,qty:6,mat_caisson:'cn-EB',mat_dos:'cn-EB',mat_sep:'cn-EB',dosVerso:'idem'},
   parts:[{key:'caisson',label:'Bac : fonds, façades, joues',short:'bac',use:'panel'},{key:'dos',label:'Dos-fronton',short:'dos',use:'panel'}],
-  slots:[{key:'fronton',label:'Dos-fronton',sub:'face avant du dos',short:'fronton'},{key:'trottoir',label:'Façade',sub:'avant du bac',short:'façade'},{key:'joues',label:'Joues',sub:'les deux côtés',short:'joues'}],
+  slots:[{key:'fronton',label:'Dos-fronton',sub:'face avant du dos',short:'fronton'},{key:'dosV',label:'Dos – face arrière',sub:'extérieur du dos + verso du fronton (facultatif)',short:'dos arrière'},{key:'trottoir',label:'Façade',sub:'avant du bac',short:'façade'},{key:'joues',label:'Joues',sub:'les deux côtés, ou la droite si la gauche est remplie',short:'joues'},{key:'jouesG',label:'Joue gauche',sub:'facultatif, vue de l\'extérieur',short:'joue gauche'}],
   structure(ui){
     const P=curP(), f=FLUTE_BY[(CAT_BY[P.mat_caisson]||{}).flute]||FLUTE_BY.EB;
     const c=ui.group('Carton',[]);
@@ -1041,7 +1041,7 @@ MODELS['comptoir-carton']={
     const fl=k=>MR?[LV[k].z0,LV[k].z1]:[rz(k)[1],k<N-1?rz(k+1)[0]:dF+N*Di+(N-1)*t];           // fond de l'étage k
     const dB=fl(N-1)[1], Dtot=dB+t, Hf=P.Hf;
     let hsMin=Hf; for(let k=1;k<N;k++){const d=rz(k)[1]; hsMin=Math.max(hsMin,Hf+(yk(k)-Hf+0.5)*(dB-dF)/Math.max(0.1,d-dF));}
-    const Hs=Math.max(P.Hs,hsMin, yk(N-1)+1), DT=Array.isArray(P.dosTop)&&P.dosTop.length>2?P.dosTop:null, Hb=DT?Hs+Math.max(...DT.map(q=>+q[1]||0)):Math.max(Hs,P.Hb);
+    const Hs=MR?Math.max(1,+P.Hs||0):Math.max(P.Hs,hsMin, yk(N-1)+1), DT=Array.isArray(P.dosTop)&&P.dosTop.length>2?P.dosTop:null, Hb=DT?Hs+Math.max(...DT.map(q=>+q[1]||0)):Math.max(Hs,P.Hb);
     const core=new THREE.Group(), parts=[];
     const box=(x0,x1,y0,y1,d0,d1,mat,M)=>K.box(core,x0,x1,y0,y1,-d1,-d0,mat,M.edge,{parts,rho:M.rho});
     const tm=K.img(V.trottoir,W,Hf-yJ);
