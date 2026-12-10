@@ -502,7 +502,7 @@ input[type=range]::-moz-range-progress{background:var(--accent)}
 </style>
 
 <header class="topbar">
-  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.8l5.5 3.1v6.2L8 14.2l-5.5-3.1V4.9z"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2"/></svg></span><h1>Configurateur PLV</h1><span class="appver" title="Version du configurateur">v. 26/11 · 16h30</span></div>
+  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.8l5.5 3.1v6.2L8 14.2l-5.5-3.1V4.9z"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2"/></svg></span><h1>Configurateur PLV</h1><span class="appver" title="Version du configurateur">v. 10/12 · 10h00</span></div>
   <label class="cursim" title="Passer d'une simulation enregistrée à l'autre"><span class="lab">Simulation</span><select id="simSel" aria-label="Simulation affichée"></select><span class="curSave" id="curSave" hidden></span></label>
   <span class="sp"></span>
   <div class="histbtns" role="group" aria-label="Historique" style="display:flex;gap:6px"><button type="button" class="tb icon" id="undoBtn" title="Annuler (Ctrl+Z)" aria-label="Annuler" disabled><svg viewBox="0 0 16 16"><path d="M5.5 3.5L2 7l3.5 3.5M2.5 7H10a4 4 0 010 8H8"/></svg></button><button type="button" class="tb icon" id="redoBtn" title="Rétablir (Ctrl+Maj+Z)" aria-label="Rétablir" disabled><svg viewBox="0 0 16 16"><path d="M10.5 3.5L14 7l-3.5 3.5M13.5 7H6a4 4 0 000 8h2"/></svg></button></div>
@@ -1013,7 +1013,7 @@ const FLUTES=[['F','F · micro',0.8,1],['E','E · micro',1.5,1],['B','B · simpl
 const FLUTE_BY=Object.fromEntries(FLUTES.map(f=>[f[0],{id:f[0],label:f[1],t:f[2],walls:f[3]}]));
 MODELS['comptoir-carton']={
   cat:'comptoir', label:'Comptoir carton', desc:'Bac carton ondulé, joues inclinées, dos-fronton', orient:true, fams:['Carton ondulé'],
-  defaults:{W:30,Dp:20,N:1,stepH:8,Hf:8,Hs:18,Hb:42,backR:2,F:1,divH:6,sepOn:false,sepMode:'equal',sepPos:[],t:4.5,
+  defaults:{W:30,Dp:20,N:1,stepH:8,Hf:8,Hs:18,Hb:42,Hsoc:0,backR:2,F:1,divH:6,sepOn:false,sepMode:'equal',sepPos:[],t:4.5,
     book:'poche',bw:110,bh:178,bt:18,orient:'face',auto:true,qty:6,mat_caisson:'cn-EB',mat_dos:'cn-EB',mat_sep:'cn-EB',dosVerso:'idem'},
   parts:[{key:'caisson',label:'Bac : fonds, façades, joues',short:'bac',use:'panel'},{key:'dos',label:'Dos-fronton',short:'dos',use:'panel'}],
   slots:[{key:'fronton',label:'Dos-fronton',sub:'face avant du dos',short:'fronton'},{key:'trottoir',label:'Façade',sub:'avant du bac',short:'façade'},{key:'joues',label:'Joues',sub:'les deux côtés',short:'joues'}],
@@ -1024,16 +1024,16 @@ MODELS['comptoir-carton']={
     ui.group('Bac (cotes intérieures)',[F_('W','Largeur intérieure',10,120,0.5,'cm'),F_('Dp','Profondeur intérieure par étage',5,60,0.5,'cm')]);
     ui.group('Étages',[F_('N','Nombre d\'étages',1,6,1,'','Gradins : chaque étage a son fond et sa façade.'),F_('F','Facings par étage',1,8,1,'','Piles de livres côte à côte sur chaque marche, réparties sur la largeur.'),F_('stepH','Élévation entre étages',0,40,0.5,'cm','Hauteur de marche d\'un étage au suivant.')]);
     ui.group('Hauteurs',[F_('Hf','Façade de chaque étage',2,40,0.5,'cm','Depuis le dessus du fond de l\'étage.'),F_('Hs','Joues à l\'arrière',2,80,0.5,'cm','Les joues montent en pente de la façade jusqu\'à cette hauteur contre le dos.'),
-      F_('Hb','Dos-fronton',5,150,0.5,'cm','Hauteur totale du dos depuis le dessus du fond du bas, fronton compris.'),F_('backR','Arrondi des coins du fronton',0,15,0.5,'cm','0 = angles droits.')]);
+      F_('Hb','Dos-fronton',5,150,0.5,'cm','Hauteur totale du dos depuis le dessus du fond du bas, fronton compris.'),F_('Hsoc','Socle sous le 1er étage',0,120,0.5,'cm','0 = comptoir. Au-delà : box posé au sol, façade, joues et dos descendent jusqu\'au sol.'),F_('backR','Arrondi des coins du fronton',0,15,0.5,'cm','0 = angles droits.')]);
     const vg=ui.group('Dos du fronton',[]); ui.choice(vg,'dosVerso',[['idem','Comme le carton'],['kraft','Fronton : dos en kraft brut (au-dessus du bac)']]);
   },
   specs:P=>{const f=FLUTE_BY[(CAT_BY[P.mat_caisson]||{}).flute]||FLUTE_BY.EB, t=f.t/10, N=Math.max(1,P.N|0);
     return [['Cannelure',`${f.label} (${fmt(f.t)} mm)`],['Intérieur L × P',`${fmt(P.W)} × ${fmt(P.Dp)} cm`],['Étages',N>1?`${N}, marche ${fmt(P.stepH)} cm`:'1'],['Hors-tout L × P',`${fmt(P.W+2*t)} × ${fmt(N*P.Dp+(N+2)*t)} cm`],
-      ['Façade / joues / dos',`${fmt(P.Hf)} / ${fmt(P.Hs)} / ${fmt(P.Hb)} cm`],['Livres',bookLabel(P)]];},
+      ['Façade / joues / dos',`${fmt(P.Hf)} / ${fmt(P.Hs)} / ${fmt(P.Hb)} cm`],...((+P.Hsoc||0)>0?[['Socle',`${fmt(P.Hsoc)} cm`]]:[]),['Livres',bookLabel(P)]];},
   build(P,G,K,V){
     const f=FLUTE_BY[(CAT_BY[P.mat_caisson]||{}).flute]||FLUTE_BY.EB; P.t=f.t;
     const MC=K.part(P,'caisson'), MD=K.part(P,'dos'), MS=K.part(P,'sep');
-    const t=f.t/10, Wi=P.W, Di=P.Dp, W=Wi+2*t, N=Math.max(1,P.N|0), sh=N>1?P.stepH:0, yk=k=>k*sh, dF=2*t;
+    const t=f.t/10, Wi=P.W, Di=P.Dp, W=Wi+2*t, N=Math.max(1,P.N|0), sh=N>1?P.stepH:0, yk=k=>k*sh, dF=2*t, B=Math.max(0,+P.Hsoc||0), yJ=-t-B-(B>0?t:0);
     const rz=k=>k===0?[0,dF]:[dF+k*Di+(k-1)*t,dF+k*Di+k*t];            // façade de l'étage k (double paroi au 1er)
     const fl=k=>[rz(k)[1],k<N-1?rz(k+1)[0]:dF+N*Di+(N-1)*t];           // fond de l'étage k
     const dB=fl(N-1)[1], Dtot=dB+t, Hf=P.Hf;
@@ -1041,34 +1041,36 @@ MODELS['comptoir-carton']={
     const Hs=Math.max(P.Hs,hsMin, yk(N-1)+1), Hb=Math.max(Hs,P.Hb);
     const core=new THREE.Group(), parts=[];
     const box=(x0,x1,y0,y1,d0,d1,mat,M)=>K.box(core,x0,x1,y0,y1,-d1,-d0,mat,M.edge,{parts,rho:M.rho});
-    const tm=K.img(V.trottoir,W,Hf+t);
+    const tm=K.img(V.trottoir,W,Hf-yJ);
+    if(B>0){ box(t,W-t,yJ,yJ+t,dF,Dtot-t,MC.top,MC);                        // fond du socle (au sol)
+      for(let k=0;k<N;k++) box(t,W-t,-B-t,-t,fl(k)[0],fl(k)[1],MC.top,MC); } // calage sous les marches
     for(let k=0;k<N;k++){const y=yk(k), [a,b]=rz(k), [c,d]=fl(k);
       box(t,W-t,y-t,y,c,d,MC.top,MC);                                       // fond
       if(k>0) box(t,W-t,-t,y-t,c,d,MC.top,MC);                              // fermeture sous la marche
-      box(k===0?0:t,k===0?W:W-t,-t,k===0?y+Hf:y,a,b,k===0&&tm?K.faces(MC.top,{4:tm}):MC.top,MC);   // façade (rebord seulement au 1er étage ; au-dessus, contremarche à fleur du fond)
+      box(k===0?0:t,k===0?W:W-t,k===0?yJ:-t,k===0?y+Hf:y,a,b,k===0&&tm?K.faces(MC.top,{4:tm}):MC.top,MC);   // façade (rebord seulement au 1er étage ; au-dessus, contremarche à fleur du fond)
     }
     // joues en pente : de Hf (avant) à Hs (arrière)
-    const jt=K.tex(V.joues,Dtot-dF,Hs+t);
+    const jt=K.tex(V.joues,Dtot-dF,Hs-yJ);
     [0,W-t].forEach((x,i)=>{
-      const sh=new THREE.Shape(); sh.moveTo(dF,-t); sh.lineTo(dB,-t); sh.lineTo(dB,Hs); sh.lineTo(dF,Hf); sh.lineTo(dF,-t);
+      const sh=new THREE.Shape(); sh.moveTo(dF,yJ); sh.lineTo(dB,yJ); sh.lineTo(dB,Hs); sh.lineTo(dF,Hf); sh.lineTo(dF,yJ);
       const geo=new THREE.ExtrudeGeometry(sh,{depth:t,bevelEnabled:false});
       let mats=K.woodExtrude(geo,t,MC);
       if(jt){const tx=jt.clone(); tx.needsUpdate=true; tx.wrapS=tx.wrapT=THREE.ClampToEdgeWrapping; const uv=geo.attributes.uv,pos=geo.attributes.position,g0=geo.groups[0];
-        for(let k=g0.start;k<g0.start+g0.count;k++) uv.setXY(k,i===0?1-(pos.getX(k)-dF)/(dB-dF):(pos.getX(k)-dF)/(dB-dF),(pos.getY(k)+t)/(Hs+t)); uv.needsUpdate=true; mats=[new THREE.MeshLambertMaterial({map:tx}),mats[1]];}
+        for(let k=g0.start;k<g0.start+g0.count;k++) uv.setXY(k,i===0?1-(pos.getX(k)-dF)/(dB-dF):(pos.getX(k)-dF)/(dB-dF),(pos.getY(k)-yJ)/(Hs-yJ)); uv.needsUpdate=true; mats=[new THREE.MeshLambertMaterial({map:tx}),mats[1]];}
       const m=new THREE.Mesh(geo,mats); m.rotation.y=Math.PI/2; m.position.set(x,0,0); core.add(m);
       const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo,20),MC.edge); e.rotation.copy(m.rotation); e.position.copy(m.position); core.add(e);
-      parts.push({m:(dB-dF)*((Hf+Hs)/2+t)*t*MC.rho,y:Hs/2,d:(dF+dB)/2});
+      parts.push({m:(dB-dF)*((Hf+Hs)/2-yJ)*t*MC.rho,y:(Hs+yJ)/2,d:(dF+dB)/2});
     });
     // dos-fronton pleine largeur, coins du haut arrondis
     {const r=Math.max(0,Math.min(+P.backR||0,W/2-0.01,Hb-Hs-0.01>0?Hb:Hb)), sp=new THREE.Shape(), y1=Hb;
-      sp.moveTo(0,-t); sp.lineTo(W,-t); sp.lineTo(W,y1-r); if(r>0.05) sp.quadraticCurveTo(W,y1,W-r,y1); else sp.lineTo(W,y1);
-      sp.lineTo(r,y1); if(r>0.05) sp.quadraticCurveTo(0,y1,0,y1-r); else sp.lineTo(0,y1); sp.lineTo(0,-t);
+      sp.moveTo(0,yJ); sp.lineTo(W,yJ); sp.lineTo(W,y1-r); if(r>0.05) sp.quadraticCurveTo(W,y1,W-r,y1); else sp.lineTo(W,y1);
+      sp.lineTo(r,y1); if(r>0.05) sp.quadraticCurveTo(0,y1,0,y1-r); else sp.lineTo(0,y1); sp.lineTo(0,yJ);
       const geo=new THREE.ExtrudeGeometry(sp,{depth:t,bevelEnabled:false,curveSegments:16}); let mats=K.woodExtrude(geo,t,MD);
-      const fm=K.img(V.fronton,W,Hb+t);
+      const fm=K.img(V.fronton,W,Hb-yJ);
       { const g0=geo.groups[0], half=g0.count/2, KB=P.dosVerso==='kraft';
-        if(fm||KB){const uv=geo.attributes.uv,pos=geo.attributes.position; for(let k=g0.start;k<g0.start+g0.count;k++) uv.setXY(k,pos.getX(k)/W,(pos.getY(k)+t)/(Hb+t)); uv.needsUpdate=true;}
+        if(fm||KB){const uv=geo.attributes.uv,pos=geo.attributes.position; for(let k=g0.start;k<g0.start+g0.count;k++) uv.setXY(k,pos.getX(k)/W,(pos.getY(k)-yJ)/(Hb-yJ)); uv.needsUpdate=true;}
         if(KB){ /* face arrière : bac comme le carton, fronton (au-dessus des joues) en kraft brut */
-          const ppc=8, cw=Math.max(8,Math.round(W*ppc)), chh=Math.max(8,Math.round((Hb+t)*ppc)), cv=document.createElement('canvas'); cv.width=cw; cv.height=chh; const x=cv.getContext('2d');
+          const ppc=8, cw=Math.max(8,Math.round(W*ppc)), chh=Math.max(8,Math.round((Hb-yJ)*ppc)), cv=document.createElement('canvas'); cv.width=cw; cv.height=chh; const x=cv.getContext('2d');
           const kb=kraftBrut().map.image; x.fillStyle=x.createPattern(kb,'repeat'); x.save(); x.scale(ppc*30/kb.width,ppc*30/kb.height); x.fillRect(0,0,cw/(ppc*30/kb.width),chh/(ppc*30/kb.height)); x.restore();
           const yS=Math.round((Hb-Hs)*ppc); x.fillStyle='#'+((MD.top&&MD.top.color)?MD.top.color.getHexString():'eceae5'); x.fillRect(0,yS,cw,chh-yS);
           x.fillStyle='rgba(0,0,0,.18)'; x.fillRect(0,yS-1,cw,2);
@@ -1077,7 +1079,7 @@ MODELS['comptoir-carton']={
         else if(fm) mats=[fm,mats[1]]; }
       const m=new THREE.Mesh(geo,mats); m.position.z=-Dtot; core.add(m);
       const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo,20),MD.edge); e.position.copy(m.position); core.add(e);
-      parts.push({m:W*(Hb+t)*t*MD.rho,y:Hb/2,d:dB+t/2});}
+      parts.push({m:W*(Hb-yJ)*t*MD.rho,y:(Hb+yJ)/2,d:dB+t/2});}
     const F=Math.max(1,P.F|0), fwF=Wi/F, widths=Array(F).fill(fwF);
     const bw=P.bw/10, bh=P.bh/10, bt=P.bt/10;
     const cap=P.orient==='face'?Math.max(0,Math.floor(Di/bt+1e-6)):Math.max(0,Math.floor(Wi/bt+1e-6)), per=P.auto?cap:Math.min(P.qty|0,cap);
@@ -1090,15 +1092,16 @@ MODELS['comptoir-carton']={
         else {const x0=cx-per*bt/2+i*bt; K.box(books,x0+0.03,x0+bt-0.03,y+0.02,y+bh,-back,-(back-bw),clashW?K.mat.clash:K.bookSpine((i+k*3)%8),K.mat.bookEdge);}
       }
       if(per) parts.push({m:bw*bh*bt*per*0.75,y:y+bh/2,d:back-Di/2});}}
-    const total=per*N*F, Hstruct=Hb+t, Htot=Math.max(Hstruct,G.showBooks&&per?yk(N-1)+bh+t:0);
+    const total=per*N*F, Hstruct=Hb-yJ, Htot=Math.max(Hstruct,G.showBooks&&per?yk(N-1)+bh-yJ:0);
     let mt=0,cy=0,cd=0; parts.forEach(p=>{mt+=p.m;cy+=p.m*p.y;cd+=p.m*(p.d||Dtot/2);}); cy/=mt||1; cd/=mt||1;
-    const back=Math.atan2(Dtot-cd,cy+t)*180/Math.PI, fwd=Math.atan2(cd,cy+t)*180/Math.PI;
+    const back=Math.atan2(Dtot-cd,cy-yJ)*180/Math.PI, fwd=Math.atan2(cd,cy-yJ)*180/Math.PI;
     const sz=Math.max(1.8,Math.max(W,Dtot,Htot)/22), o=sz*1.6, dims=new THREE.Group(); dims.userData.isDims=true; dims.visible=G.showDims; core.add(dims);
-    K.dim(dims,[0,-t,o],[W,-t,o],[0,0,1],fmt(W)+' cm',[W/2,-t,o+sz*1.4],sz);
-    K.dim(dims,[W+o,-t,0],[W+o,-t,-Dtot],[1,0,0],fmt(Dtot)+' cm',[W+o+sz*2.6,-t,-Dtot/2],sz);
-    K.dim(dims,[-o,-t,-Dtot],[-o,Hb,-Dtot],[1,0,0],fmt(Hstruct)+' cm',[-o-sz*2.6,Hb/2,-Dtot],sz);
+    K.dim(dims,[0,yJ,o],[W,yJ,o],[0,0,1],fmt(W)+' cm',[W/2,yJ,o+sz*1.4],sz);
+    K.dim(dims,[W+o,yJ,0],[W+o,yJ,-Dtot],[1,0,0],fmt(Dtot)+' cm',[W+o+sz*2.6,yJ,-Dtot/2],sz);
+    K.dim(dims,[-o,yJ,-Dtot],[-o,Hb,-Dtot],[1,0,0],fmt(Hstruct)+' cm',[-o-sz*2.6,(Hb+yJ)/2,-Dtot],sz);
+    if(B>0) K.dim(dims,[-o*0.6,yJ,0],[-o*0.6,Hf,0],[0,0,1],'façade '+fmt(Hf-yJ),[-o*0.6-sz*2.2,(Hf+yJ)/2,0],sz*0.8);
     if(G.dimsDetail!==false){const sd=sz*0.8;
-      K.dim(dims,[-o*0.6,0,0],[-o*0.6,Hf,0],[0,0,1],'façade '+fmt(Hf),[-o*0.6-sd*2.6,Hf/2,0],sd);
+      if(!B) K.dim(dims,[-o*0.6,0,0],[-o*0.6,Hf,0],[0,0,1],'façade '+fmt(Hf),[-o*0.6-sd*2.6,Hf/2,0],sd);
       K.dim(dims,[W+o*0.6,0,-dB],[W+o*0.6,Hs,-dB],[0,0,1],'joue '+fmt(Hs),[W+o*0.6+sd*2.4,Hs/2,-dB],sd);
       K.dim(dims,[t,Hf+o*0.5,0],[W-t,Hf+o*0.5,0],[0,1,0],'int. '+fmt(Wi),[W/2,Hf+o*0.5+sd*1.1,0],sd);}
     const al=[];
@@ -1107,10 +1110,10 @@ MODELS['comptoir-carton']={
     if(Hs>P.Hs+0.05) al.push(`Joues remontées à ${fmt(Hs)} cm pour couvrir les étages.`);
     if(back<20) al.push(`Bascule arrière dès ${Math.round(back)}° : instable.`);
     const MEAS=[['Hors-tout largeur',fmt(W)+' cm'],['Hors-tout profondeur',fmt(Dtot)+' cm'],['Hors-tout hauteur',fmt(Hstruct)+' cm'],['Intérieur',`${fmt(Wi)} × ${fmt(Di)} cm`],
-      ['Façade / joues / dos',`${fmt(Hf)} / ${fmt(Hs)} / ${fmt(Hb)} cm`],['Cannelure',`${f.id} · ${fmt(f.t)} mm`],['Étages',N>1?`${N}, marche ${fmt(sh)} cm`:'1']];
+      ['Façade / joues / dos',`${fmt(Hf)} / ${fmt(Hs)} / ${fmt(Hb)} cm`],...(B>0?[['Socle',fmt(B)+' cm'],['1er étage à',fmt(-yJ)+' cm du sol']]:[]),['Cannelure',`${f.id} · ${fmt(f.t)} mm`],['Étages',N>1?`${N}, marche ${fmt(sh)} cm`:'1']];
     return {core,measures:MEAS,fill:{per,cap,facings:N*F,total},widths,
-      slotSizes:{fronton:[W,Hb+t],trottoir:[W,Hf+t],joues:[Dtot-dF,Hs+t],covers:[bw,bh]},
-      bounds:{x0:0,x1:W,z0:-Dtot,z1:0,yBase:-t,Htot},
+      slotSizes:{fronton:[W,Hb-yJ],trottoir:[W,Hf-yJ],joues:[Dtot-dF,Hs-yJ],covers:[bw,bh]},
+      bounds:{x0:0,x1:W,z0:-Dtot,z1:0,yBase:yJ,Htot},floor:B>0,
       pad:{right:o+sz*5+6,left:Math.max(8,o+5)+sz*1.5,front:Math.max(8,o+6)},
       kv:[['Hors-tout L × P × H',`${fmt(W)} × ${fmt(Dtot)} × ${fmt(Hstruct)}`,true],['Intérieur L × P',`${fmt(Wi)} × ${fmt(Di)}`],['Étages',`${N}`],
         ['Livres / facing',`${per} <small>max ${cap}</small>`],['Volumes',`${total}`],['Poids chargé',`${fmt(mt/1000)} kg`],['Bascule arr./av.',`${Math.round(back)}° / ${Math.round(fwd)}°`]],
@@ -3562,7 +3565,7 @@ function build(){
     const ol=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(29.7,21)),MAT.a4Edge);
     ol.rotation.copy(sh.rotation); ol.position.copy(sh.position); ol.position.y+=0.01; ol.computeLineDistances(); root.add(ol);
   }
-  const CH=G.counterH, SC=G.showCounter&&!NOM, fy=b.yBase-0.3-CH, floorY=SC?fy:b.yBase-0.15, front=b.z1+12;
+  const CH=G.counterH, SC=G.showCounter&&!NOM&&!R.floor, fy=b.yBase-0.3-CH, floorY=SC?fy:b.yBase-0.15, front=b.z1+12;
   if(SC){
     const cw=Math.max(140,(b.x1-b.x0)+100), cd=Math.max(60,(b.z1-b.z0)+30);
     const counter=new THREE.Mesh(new THREE.BoxGeometry(cw,CH,cd),MAT.counter); counter.position.set(cxm,b.yBase-0.3-CH/2,front-cd/2); root.add(counter); counter.userData.studioCounter=true;
@@ -3598,7 +3601,7 @@ function renderSummary(){
   chEl.innerHTML=R.kv.map(([k,v,wide],i)=>`<div class="chip${wide?' wide':''}" style="--c:var(--${CC[i%CC.length]})"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')+(R.kv.length>4?`<button type="button" class="chipmore">${G._chipsOpen?'Moins':'+ '+(R.kv.length-4)+' chiffres'}</button>`:'');
   const cm=chEl.querySelector('.chipmore'); if(cm) cm.addEventListener('click',()=>{G._chipsOpen=!G._chipsOpen; renderSummary();});
   const al=R.alerts.slice();
-  if(!(CMP&&CMP.on)&&!MODELS[ST.type].floor&&G.counterH+R.bounds.Htot>165) al.push(`Posé sur un comptoir de ${G.counterH} cm, le sommet est à ${fmt(G.counterH+R.bounds.Htot)} cm du sol, au-dessus de la hauteur des yeux (~160 cm).`);
+  if(!(CMP&&CMP.on)&&!MODELS[ST.type].floor&&!R.floor&&G.counterH+R.bounds.Htot>165) al.push(`Posé sur un comptoir de ${G.counterH} cm, le sommet est à ${fmt(G.counterH+R.bounds.Htot)} cm du sol, au-dessus de la hauteur des yeux (~160 cm).`);
   const alEl=document.getElementById('alerts'); alEl.classList.toggle('fold',!G._alOpen);
   alEl.innerHTML=al.length?al.map(a=>`<div class="alert">${a}</div>`).join('')+(al.length>1?`<button type="button" class="more">${G._alOpen?'Réduire':'+ '+(al.length-1)+' autre'+(al.length>2?'s':'')+' alerte'+(al.length>2?'s':'')}</button>`:''):'<div class="okmsg">Aucun conflit détecté</div>';
   const mb=alEl.querySelector('.more'); if(mb) mb.addEventListener('click',()=>{G._alOpen=!G._alOpen; renderSummary();});
