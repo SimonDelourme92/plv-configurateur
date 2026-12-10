@@ -502,7 +502,7 @@ input[type=range]::-moz-range-progress{background:var(--accent)}
 </style>
 
 <header class="topbar">
-  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.8l5.5 3.1v6.2L8 14.2l-5.5-3.1V4.9z"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2"/></svg></span><h1>Configurateur PLV</h1><span class="appver" title="Version du configurateur">v. 10/12 · 11h00</span></div>
+  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.8l5.5 3.1v6.2L8 14.2l-5.5-3.1V4.9z"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2"/></svg></span><h1>Configurateur PLV</h1><span class="appver" title="Version du configurateur">v. 10/12 · 11h30</span></div>
   <label class="cursim" title="Passer d'une simulation enregistrée à l'autre"><span class="lab">Simulation</span><select id="simSel" aria-label="Simulation affichée"></select><span class="curSave" id="curSave" hidden></span></label>
   <span class="sp"></span>
   <div class="histbtns" role="group" aria-label="Historique" style="display:flex;gap:6px"><button type="button" class="tb icon" id="undoBtn" title="Annuler (Ctrl+Z)" aria-label="Annuler" disabled><svg viewBox="0 0 16 16"><path d="M5.5 3.5L2 7l3.5 3.5M2.5 7H10a4 4 0 010 8H8"/></svg></button><button type="button" class="tb icon" id="redoBtn" title="Rétablir (Ctrl+Maj+Z)" aria-label="Rétablir" disabled><svg viewBox="0 0 16 16"><path d="M10.5 3.5L14 7l-3.5 3.5M13.5 7H6a4 4 0 000 8h2"/></svg></button></div>
@@ -1057,13 +1057,14 @@ MODELS['comptoir-carton']={
       box(k===0?0:t,k===0?W:W-t,k===0?yJ:-t,k===0?y+Hf:y,a,b,k===0&&tm?K.faces(MC.top,{4:tm}):MC.top,MC);   // façade (rebord seulement au 1er étage ; au-dessus, contremarche à fleur du fond)
     }
     // joues en pente : de Hf (avant) à Hs (arrière)
-    const jt=K.tex(V.joues,Dtot-dF,Hs-yJ);
-    [0,W-t].forEach((x,i)=>{
+    const WB=P.intBlanc?new THREE.MeshLambertMaterial({color:0xF1EFE9}):null; /* faces intérieures : carton blanc non couché, non imprimé */
+    [0,W-t].forEach((x,i)=>{ const jt=K.tex(i===0&&V.jouesG?V.jouesG:V.joues,Dtot-dF,Hs-yJ);
       const sh=new THREE.Shape(); sh.moveTo(dF,yJ); sh.lineTo(dB,yJ); sh.lineTo(dB,Hs); sh.lineTo(dF,Hf); sh.lineTo(dF,yJ);
       const geo=new THREE.ExtrudeGeometry(sh,{depth:t,bevelEnabled:false});
       let mats=K.woodExtrude(geo,t,MC);
       if(jt){const tx=jt.clone(); tx.needsUpdate=true; tx.wrapS=tx.wrapT=THREE.ClampToEdgeWrapping; const uv=geo.attributes.uv,pos=geo.attributes.position,g0=geo.groups[0];
-        for(let k=g0.start;k<g0.start+g0.count;k++) uv.setXY(k,i===0?1-(pos.getX(k)-dF)/(dB-dF):(pos.getX(k)-dF)/(dB-dF),(pos.getY(k)-yJ)/(Hs-yJ)); uv.needsUpdate=true; mats=[new THREE.MeshLambertMaterial({map:tx}),mats[1]];}
+        for(let k=g0.start;k<g0.start+g0.count;k++) uv.setXY(k,i===0?1-(pos.getX(k)-dF)/(dB-dF):(pos.getX(k)-dF)/(dB-dF),(pos.getY(k)-yJ)/(Hs-yJ)); uv.needsUpdate=true; mats=[new THREE.MeshLambertMaterial({map:tx}),mats[1]];
+        if(WB){const h=g0.count/2, gS=geo.groups[1]; geo.clearGroups(); geo.addGroup(g0.start,h,i===0?0:2); geo.addGroup(g0.start+h,h,i===0?2:0); geo.addGroup(gS.start,gS.count,1); mats.push(WB);}} /* z=0 : extérieur à gauche, intérieur à droite */
       const m=new THREE.Mesh(geo,mats); m.rotation.y=Math.PI/2; m.position.set(x,0,0); core.add(m);
       const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo,20),MC.edge); e.rotation.copy(m.rotation); e.position.copy(m.position); core.add(e);
       parts.push({m:(dB-dF)*((Hf+Hs)/2-yJ)*t*MC.rho,y:(Hs+yJ)/2,d:(dF+dB)/2});
@@ -1086,6 +1087,11 @@ MODELS['comptoir-carton']={
           x.fillStyle='rgba(0,0,0,.18)'; x.fillRect(0,yS-1,cw,2);
           const tx=new THREE.CanvasTexture(cv); tx.anisotropy=8; const bm=new THREE.MeshLambertMaterial({map:tx});
           const gS=geo.groups[1]; geo.clearGroups(); geo.addGroup(g0.start,half,2); geo.addGroup(g0.start+half,half,0); geo.addGroup(gS.start,gS.count,1); mats=[fm||mats[0],mats[1],bm];} /* z=0 : face arrière */
+        else if(V.dosV){ /* face arrière imprimée à part (ex. dos imprimé + verso du fronton non couché) */
+          const bm=K.img(V.dosV,W,Hb-yJ), uv=geo.attributes.uv,pos=geo.attributes.position;
+          if(!fm) for(let k=g0.start;k<g0.start+g0.count;k++) uv.setXY(k,pos.getX(k)/W,(pos.getY(k)-yJ)/(Hb-yJ));
+          for(let k=g0.start;k<g0.start+half;k++) uv.setXY(k,1-pos.getX(k)/W,(pos.getY(k)-yJ)/(Hb-yJ)); uv.needsUpdate=true;
+          const gS=geo.groups[1]; geo.clearGroups(); geo.addGroup(g0.start,half,2); geo.addGroup(g0.start+half,half,0); geo.addGroup(gS.start,gS.count,1); mats=[fm||mats[0],mats[1],bm||mats[0]];}
         else if(fm) mats=[fm,mats[1]]; }
       const m=new THREE.Mesh(geo,mats); m.position.z=-Dtot; core.add(m);
       const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo,20),MD.edge); e.position.copy(m.position); core.add(e);
@@ -1123,7 +1129,7 @@ MODELS['comptoir-carton']={
     const MEAS=[['Hors-tout largeur',fmt(W)+' cm'],['Hors-tout profondeur',fmt(Dtot)+' cm'],['Hors-tout hauteur',fmt(Hstruct)+' cm'],['Intérieur',`${fmt(Wi)} × ${fmt(Di)} cm`],
       ['Façade / joues / dos',`${fmt(Hf)} / ${fmt(Hs)} / ${fmt(Hb)} cm`],...(B>0?[['Socle',fmt(B)+' cm'],['1er étage à',fmt(-yJ)+' cm du sol']]:[]),['Cannelure',`${f.id} · ${fmt(f.t)} mm`],['Étages',N>1?`${N}, marche ${fmt(sh)} cm`:'1']];
     return {core,measures:MEAS,fill:{per,cap,facings:N*F,total},widths,
-      slotSizes:{fronton:[W,Hb-yJ],trottoir:[W,Hf-yJ],joues:[Dtot-dF,Hs-yJ],covers:[bw,bh]},
+      slotSizes:{fronton:[W,Hb-yJ],trottoir:[W,Hf-yJ],joues:[Dtot-dF,Hs-yJ],jouesG:[Dtot-dF,Hs-yJ],dosV:[W,Hb-yJ],covers:[bw,bh]},
       bounds:{x0:0,x1:W,z0:-Dtot,z1:0,yBase:yJ,Htot},floor:B>0,
       pad:{right:o+sz*5+6,left:Math.max(8,o+5)+sz*1.5,front:Math.max(8,o+6)},
       kv:[['Hors-tout L × P × H',`${fmt(W)} × ${fmt(Dtot)} × ${fmt(Hstruct)}`,true],['Intérieur L × P',`${fmt(Wi)} × ${fmt(Di)}`],['Étages',`${N}`],
@@ -1134,7 +1140,8 @@ MODELS['comptoir-carton']={
 /* ---------- BOX carton de sol : le bac à gradins du comptoir carton posé sur un socle (façade, joues et dos jusqu'au sol) ---------- */
 MODELS['box-sol']=Object.assign({},MODELS['comptoir-carton'],{
   cat:'sol', label:'BOX carton à gradins', desc:'Box de sol microbis : socle, gradins (marches sur mesure possibles), joues inclinées, dos-fronton', floor:true,
-  defaults:Object.assign({},MODELS['comptoir-carton'].defaults,{W:30.6,Dp:8.6,N:5,F:2,stepH:6,Hf:7,Hs:42.1,Hb:81,Hsoc:47.4,backR:0,t:3,book:'gf',bw:140,bh:205,bt:20,mat_caisson:'mb-ee',mat_dos:'mb-ee',mat_sep:'mb-ee'})
+  slots:[{key:'fronton',label:'Dos-fronton',sub:'face avant du dos (intérieur + fronton)',short:'fronton'},{key:'dosV',label:'Dos – face arrière',sub:'extérieur du dos + verso du fronton',short:'dos arrière'},{key:'trottoir',label:'Façade',sub:'avant du box, jusqu\'au sol',short:'façade'},{key:'joues',label:'Joue droite',sub:'ou les deux si la gauche est vide',short:'joue droite'},{key:'jouesG',label:'Joue gauche',sub:'côté gauche, vu de l\'extérieur',short:'joue gauche'}],
+  defaults:Object.assign({},MODELS['comptoir-carton'].defaults,{W:30.6,Dp:8.6,N:5,F:2,stepH:6,Hf:7,Hs:42.1,Hb:81,Hsoc:47.4,backR:0,intBlanc:true,t:3,book:'gf',bw:140,bh:205,bt:20,mat_caisson:'mb-ee',mat_dos:'mb-ee',mat_sep:'mb-ee'})
 });
 /* ---------- Tourniquet Hannecke « slim line U » (offre PACT 508087) : 7 étages × 8 poches en moulinet, pied bois à roulettes ---------- */
 MODELS['tourniquet-hannecke-u']={
