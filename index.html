@@ -502,7 +502,7 @@ input[type=range]::-moz-range-progress{background:var(--accent)}
 </style>
 
 <header class="topbar">
-  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.8l5.5 3.1v6.2L8 14.2l-5.5-3.1V4.9z"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2"/></svg></span><h1>Configurateur PLV</h1><span class="appver" title="Version du configurateur">v. 10/12 · 10h00</span></div>
+  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.8l5.5 3.1v6.2L8 14.2l-5.5-3.1V4.9z"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2"/></svg></span><h1>Configurateur PLV</h1><span class="appver" title="Version du configurateur">v. 10/12 · 10h30</span></div>
   <label class="cursim" title="Passer d'une simulation enregistrée à l'autre"><span class="lab">Simulation</span><select id="simSel" aria-label="Simulation affichée"></select><span class="curSave" id="curSave" hidden></span></label>
   <span class="sp"></span>
   <div class="histbtns" role="group" aria-label="Historique" style="display:flex;gap:6px"><button type="button" class="tb icon" id="undoBtn" title="Annuler (Ctrl+Z)" aria-label="Annuler" disabled><svg viewBox="0 0 16 16"><path d="M5.5 3.5L2 7l3.5 3.5M2.5 7H10a4 4 0 010 8H8"/></svg></button><button type="button" class="tb icon" id="redoBtn" title="Rétablir (Ctrl+Maj+Z)" aria-label="Rétablir" disabled><svg viewBox="0 0 16 16"><path d="M10.5 3.5L14 7l-3.5 3.5M13.5 7H6a4 4 0 000 8h2"/></svg></button></div>
@@ -1033,12 +1033,15 @@ MODELS['comptoir-carton']={
   build(P,G,K,V){
     const f=FLUTE_BY[(CAT_BY[P.mat_caisson]||{}).flute]||FLUTE_BY.EB; P.t=f.t;
     const MC=K.part(P,'caisson'), MD=K.part(P,'dos'), MS=K.part(P,'sep');
-    const t=f.t/10, Wi=P.W, Di=P.Dp, W=Wi+2*t, N=Math.max(1,P.N|0), sh=N>1?P.stepH:0, yk=k=>k*sh, dF=2*t, B=Math.max(0,+P.Hsoc||0), yJ=-t-B-(B>0?t:0);
-    const rz=k=>k===0?[0,dF]:[dF+k*Di+(k-1)*t,dF+k*Di+k*t];            // façade de l'étage k (double paroi au 1er)
-    const fl=k=>[rz(k)[1],k<N-1?rz(k+1)[0]:dF+N*Di+(N-1)*t];           // fond de l'étage k
+    /* marches sur mesure (relevées sur un tracé) : P.marches = [[profondeur, élévation, recul de la contremarche], …] de l'avant vers l'arrière */
+    const MR=Array.isArray(P.marches)&&P.marches.length>1?P.marches:null, LV=[];
+    if(MR){let z=2*(f.t/10), y=0; MR.forEach((m,k)=>{if(k>0){y+=+m[1]||0; z+=+m[2]||0;} LV.push({y,z0:z,z1:z+(+m[0]||0)}); z+=+m[0]||0;});}
+    const t=f.t/10, Wi=P.W, Di=MR?Math.max(...LV.map(l=>l.z1-l.z0)):P.Dp, W=Wi+2*t, N=MR?MR.length:Math.max(1,P.N|0), sh=N>1?P.stepH:0, yk=k=>MR?LV[k].y:k*sh, dF=2*t, B=Math.max(0,+P.Hsoc||0), yJ=-t-B-(B>0?t:0);
+    const rz=k=>k===0?[0,dF]:MR?[LV[k-1].z1,LV[k].z0]:[dF+k*Di+(k-1)*t,dF+k*Di+k*t];            // façade de l'étage k (double paroi au 1er)
+    const fl=k=>MR?[LV[k].z0,LV[k].z1]:[rz(k)[1],k<N-1?rz(k+1)[0]:dF+N*Di+(N-1)*t];           // fond de l'étage k
     const dB=fl(N-1)[1], Dtot=dB+t, Hf=P.Hf;
     let hsMin=Hf; for(let k=1;k<N;k++){const d=rz(k)[1]; hsMin=Math.max(hsMin,Hf+(yk(k)-Hf+0.5)*(dB-dF)/Math.max(0.1,d-dF));}
-    const Hs=Math.max(P.Hs,hsMin, yk(N-1)+1), Hb=Math.max(Hs,P.Hb);
+    const Hs=Math.max(P.Hs,hsMin, yk(N-1)+1), DT=Array.isArray(P.dosTop)&&P.dosTop.length>2?P.dosTop:null, Hb=DT?Hs+Math.max(...DT.map(q=>+q[1]||0)):Math.max(Hs,P.Hb);
     const core=new THREE.Group(), parts=[];
     const box=(x0,x1,y0,y1,d0,d1,mat,M)=>K.box(core,x0,x1,y0,y1,-d1,-d0,mat,M.edge,{parts,rho:M.rho});
     const tm=K.img(V.trottoir,W,Hf-yJ);
@@ -1046,6 +1049,10 @@ MODELS['comptoir-carton']={
       for(let k=0;k<N;k++) box(t,W-t,-B-t,-t,fl(k)[0],fl(k)[1],MC.top,MC); } // calage sous les marches
     for(let k=0;k<N;k++){const y=yk(k), [a,b]=rz(k), [c,d]=fl(k);
       box(t,W-t,y-t,y,c,d,MC.top,MC);                                       // fond
+      if(MR){ if(k>0){const y0=yk(k-1), dz=b-a, dy=y-y0, L=Math.hypot(dz,dy), g=new THREE.BoxGeometry(W-2*t,L,t), m=new THREE.Mesh(g,MC.top); /* contremarche inclinée, comme sur le tracé */
+          m.position.set(W/2,(y0+y)/2-t/2,-(a+b)/2); m.rotation.x=-Math.atan2(dz,dy); core.add(m); const e=new THREE.LineSegments(new THREE.EdgesGeometry(g),MC.edge); e.position.copy(m.position); e.rotation.copy(m.rotation); core.add(e);
+          parts.push({m:(W-2*t)*L*t*MC.rho,y:(y0+y)/2,d:(a+b)/2});}
+        if(k===0) box(0,W,yJ,y+Hf,a,b,tm?K.faces(MC.top,{4:tm}):MC.top,MC); continue; }
       if(k>0) box(t,W-t,-t,y-t,c,d,MC.top,MC);                              // fermeture sous la marche
       box(k===0?0:t,k===0?W:W-t,k===0?yJ:-t,k===0?y+Hf:y,a,b,k===0&&tm?K.faces(MC.top,{4:tm}):MC.top,MC);   // façade (rebord seulement au 1er étage ; au-dessus, contremarche à fleur du fond)
     }
@@ -1063,8 +1070,11 @@ MODELS['comptoir-carton']={
     });
     // dos-fronton pleine largeur, coins du haut arrondis
     {const r=Math.max(0,Math.min(+P.backR||0,W/2-0.01,Hb-Hs-0.01>0?Hb:Hb)), sp=new THREE.Shape(), y1=Hb;
-      sp.moveTo(0,yJ); sp.lineTo(W,yJ); sp.lineTo(W,y1-r); if(r>0.05) sp.quadraticCurveTo(W,y1,W-r,y1); else sp.lineTo(W,y1);
-      sp.lineTo(r,y1); if(r>0.05) sp.quadraticCurveTo(0,y1,0,y1-r); else sp.lineTo(0,y1); sp.lineTo(0,yJ);
+      sp.moveTo(0,yJ); sp.lineTo(W,yJ);
+      if(DT){ /* découpe du fronton relevée sur le tracé : [part de la largeur 0→1 vue de face, hauteur au-dessus des joues] */
+        DT.slice().reverse().forEach(([u,h])=>sp.lineTo(Math.max(0,Math.min(1,+u))*W,Hs+(+h||0))); sp.lineTo(0,yJ);}
+      else{ sp.lineTo(W,y1-r); if(r>0.05) sp.quadraticCurveTo(W,y1,W-r,y1); else sp.lineTo(W,y1);
+      sp.lineTo(r,y1); if(r>0.05) sp.quadraticCurveTo(0,y1,0,y1-r); else sp.lineTo(0,y1); sp.lineTo(0,yJ);}
       const geo=new THREE.ExtrudeGeometry(sp,{depth:t,bevelEnabled:false,curveSegments:16}); let mats=K.woodExtrude(geo,t,MD);
       const fm=K.img(V.fronton,W,Hb-yJ);
       { const g0=geo.groups[0], half=g0.count/2, KB=P.dosVerso==='kraft';
@@ -1082,17 +1092,18 @@ MODELS['comptoir-carton']={
       parts.push({m:W*(Hb-yJ)*t*MD.rho,y:(Hb+yJ)/2,d:dB+t/2});}
     const F=Math.max(1,P.F|0), fwF=Wi/F, widths=Array(F).fill(fwF);
     const bw=P.bw/10, bh=P.bh/10, bt=P.bt/10;
-    const cap=P.orient==='face'?Math.max(0,Math.floor(Di/bt+1e-6)):Math.max(0,Math.floor(Wi/bt+1e-6)), per=P.auto?cap:Math.min(P.qty|0,cap);
+    const capK=k=>{const dk=fl(k)[1]-fl(k)[0]; return P.orient==='face'?Math.max(0,Math.floor(dk/bt+1e-6)):Math.max(0,Math.floor(Wi/bt+1e-6));}, perK=k=>P.auto?capK(k):Math.min(P.qty|0,capK(k));
+    const cap=Math.max(...Array.from({length:N},(_,k)=>capK(k))), per=Math.max(...Array.from({length:N},(_,k)=>perK(k)));
     const clashW=P.orient==='face'?bw>fwF+1e-6:bw>Di+1e-6;
     const books=new THREE.Group(); books.visible=G.showBooks; books.userData.isBooks=true; core.add(books);
-    for(let k=0;k<N;k++){const y=yk(k), back=fl(k)[1];
+    for(let k=0;k<N;k++){const y=yk(k), back=fl(k)[1], per=perK(k);
      for(let j=0;j<F;j++){const cx=t+fwF*(j+0.5), fi=k*F+j; /* plusieurs facings : une pile = un titre (couverture n° fi) */
       for(let i=0;i<per;i++){
         if(P.orient==='face') K.box(books,cx-bw/2,cx+bw/2,y+0.02,y+bh,-(back-i*bt-0.03),-(back-(i+1)*bt+0.03),clashW?K.mat.clash:K.bookFace(F>1?fi:i+k*5,bw,bh),K.mat.bookEdge);
         else {const x0=cx-per*bt/2+i*bt; K.box(books,x0+0.03,x0+bt-0.03,y+0.02,y+bh,-back,-(back-bw),clashW?K.mat.clash:K.bookSpine((i+k*3)%8),K.mat.bookEdge);}
       }
       if(per) parts.push({m:bw*bh*bt*per*0.75,y:y+bh/2,d:back-Di/2});}}
-    const total=per*N*F, Hstruct=Hb-yJ, Htot=Math.max(Hstruct,G.showBooks&&per?yk(N-1)+bh-yJ:0);
+    let total=0; for(let k=0;k<N;k++) total+=perK(k)*F; const Hstruct=Hb-yJ, Htot=Math.max(Hstruct,G.showBooks&&per?yk(N-1)+bh-yJ:0);
     let mt=0,cy=0,cd=0; parts.forEach(p=>{mt+=p.m;cy+=p.m*p.y;cd+=p.m*(p.d||Dtot/2);}); cy/=mt||1; cd/=mt||1;
     const back=Math.atan2(Dtot-cd,cy-yJ)*180/Math.PI, fwd=Math.atan2(cd,cy-yJ)*180/Math.PI;
     const sz=Math.max(1.8,Math.max(W,Dtot,Htot)/22), o=sz*1.6, dims=new THREE.Group(); dims.userData.isDims=true; dims.visible=G.showDims; core.add(dims);
