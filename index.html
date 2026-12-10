@@ -502,7 +502,7 @@ input[type=range]::-moz-range-progress{background:var(--accent)}
 </style>
 
 <header class="topbar">
-  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.8l5.5 3.1v6.2L8 14.2l-5.5-3.1V4.9z"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2"/></svg></span><h1>Configurateur PLV</h1><span class="appver" title="Version du configurateur">v. 10/12 · 10h30</span></div>
+  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.8l5.5 3.1v6.2L8 14.2l-5.5-3.1V4.9z"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2"/></svg></span><h1>Configurateur PLV</h1><span class="appver" title="Version du configurateur">v. 10/12 · 11h00</span></div>
   <label class="cursim" title="Passer d'une simulation enregistrée à l'autre"><span class="lab">Simulation</span><select id="simSel" aria-label="Simulation affichée"></select><span class="curSave" id="curSave" hidden></span></label>
   <span class="sp"></span>
   <div class="histbtns" role="group" aria-label="Historique" style="display:flex;gap:6px"><button type="button" class="tb icon" id="undoBtn" title="Annuler (Ctrl+Z)" aria-label="Annuler" disabled><svg viewBox="0 0 16 16"><path d="M5.5 3.5L2 7l3.5 3.5M2.5 7H10a4 4 0 010 8H8"/></svg></button><button type="button" class="tb icon" id="redoBtn" title="Rétablir (Ctrl+Maj+Z)" aria-label="Rétablir" disabled><svg viewBox="0 0 16 16"><path d="M10.5 3.5L14 7l-3.5 3.5M13.5 7H6a4 4 0 000 8h2"/></svg></button></div>
@@ -1131,6 +1131,11 @@ MODELS['comptoir-carton']={
       alerts:al};
   }
 };
+/* ---------- BOX carton de sol : le bac à gradins du comptoir carton posé sur un socle (façade, joues et dos jusqu'au sol) ---------- */
+MODELS['box-sol']=Object.assign({},MODELS['comptoir-carton'],{
+  cat:'sol', label:'BOX carton à gradins', desc:'Box de sol microbis : socle, gradins (marches sur mesure possibles), joues inclinées, dos-fronton', floor:true,
+  defaults:Object.assign({},MODELS['comptoir-carton'].defaults,{W:30.6,Dp:8.6,N:5,F:2,stepH:6,Hf:7,Hs:42.1,Hb:81,Hsoc:47.4,backR:0,t:3,book:'gf',bw:140,bh:205,bt:20,mat_caisson:'mb-ee',mat_dos:'mb-ee',mat_sep:'mb-ee'})
+});
 /* ---------- Tourniquet Hannecke « slim line U » (offre PACT 508087) : 7 étages × 8 poches en moulinet, pied bois à roulettes ---------- */
 MODELS['tourniquet-hannecke-u']={
   cat:'tourniquet', label:'Tourniquet Hannecke U', desc:'Slim line U, 8 poches 121 × 59 mm par étage, pied bois 420', spins:true, orient:false, floor:true,
@@ -3267,7 +3272,7 @@ function silhouetteObject(){
 function syncEnvironment(){
  if(!R) return;
  const on=environmentMode==='bookshop', b=R.bounds;
- const raised=!MODELS[ST.type].floor&&!(R&&R.cmp);
+ const raised=!(MODELS[ST.type].floor||(R&&R.floor))&&!(R&&R.cmp);
  const elevation=raised?Math.max(1,G.counterH||94):0;
  bookshop.visible=on; if(on) ensureShopAssets();
  skyLight.intensity=on?0.8:1.0; skyLight.color.setHex(on?0xfff3e0:0xfffaf2); skyLight.groundColor.setHex(on?0xd9c9ae:0xe2ded6); sun.intensity=on?0.3:0.36;
@@ -3576,7 +3581,7 @@ function build(){
     const ol=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(29.7,21)),MAT.a4Edge);
     ol.rotation.copy(sh.rotation); ol.position.copy(sh.position); ol.position.y+=0.01; ol.computeLineDistances(); root.add(ol);
   }
-  const CH=G.counterH, SC=G.showCounter&&!NOM&&!R.floor, fy=b.yBase-0.3-CH, floorY=SC?fy:b.yBase-0.15, front=b.z1+12;
+  const CH=G.counterH, SC=G.showCounter&&!NOM&&!R.floor&&!(MODELS[ST.type].floor||(R&&R.floor)), fy=b.yBase-0.3-CH, floorY=SC?fy:b.yBase-0.15, front=b.z1+12;
   if(SC){
     const cw=Math.max(140,(b.x1-b.x0)+100), cd=Math.max(60,(b.z1-b.z0)+30);
     const counter=new THREE.Mesh(new THREE.BoxGeometry(cw,CH,cd),MAT.counter); counter.position.set(cxm,b.yBase-0.3-CH/2,front-cd/2); root.add(counter); counter.userData.studioCounter=true;
@@ -3587,7 +3592,7 @@ function build(){
     const pz=SC?front+28:b.z1+(R.pad.front||8)+30, px=SC?cxm:cxm-(b.x1-b.x0)/2-45;
     /* en librairie, une PLV de comptoir est posée sur le meuble : la silhouette reste au sol, devant le meuble */
     let pFloor=floorY, pZ=pz;
-    if(environmentMode==='bookshop'&&!SC&&!MODELS[ST.type].floor&&!NOM){pFloor=b.yBase-Math.max(1,CH||94)-0.1; pZ=czm+Math.max(100,b.z1-b.z0+24)/2+34;}
+    if(environmentMode==='bookshop'&&!SC&&!(MODELS[ST.type].floor||(R&&R.floor))&&!NOM){pFloor=b.yBase-Math.max(1,CH||94)-0.1; pZ=czm+Math.max(100,b.z1-b.z0+24)/2+34;}
     const p=silhouetteObject(); p.position.set(px,pFloor,pZ); root.add(p);
     if(!NOM){const l1=label('silhouette 1,75 m',5,true); l1.position.set(px+42,pFloor+150,pZ); root.add(l1);}
   }
@@ -3612,7 +3617,7 @@ function renderSummary(){
   chEl.innerHTML=R.kv.map(([k,v,wide],i)=>`<div class="chip${wide?' wide':''}" style="--c:var(--${CC[i%CC.length]})"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')+(R.kv.length>4?`<button type="button" class="chipmore">${G._chipsOpen?'Moins':'+ '+(R.kv.length-4)+' chiffres'}</button>`:'');
   const cm=chEl.querySelector('.chipmore'); if(cm) cm.addEventListener('click',()=>{G._chipsOpen=!G._chipsOpen; renderSummary();});
   const al=R.alerts.slice();
-  if(!(CMP&&CMP.on)&&!MODELS[ST.type].floor&&!R.floor&&G.counterH+R.bounds.Htot>165) al.push(`Posé sur un comptoir de ${G.counterH} cm, le sommet est à ${fmt(G.counterH+R.bounds.Htot)} cm du sol, au-dessus de la hauteur des yeux (~160 cm).`);
+  if(!(CMP&&CMP.on)&&!(MODELS[ST.type].floor||(R&&R.floor))&&!R.floor&&G.counterH+R.bounds.Htot>165) al.push(`Posé sur un comptoir de ${G.counterH} cm, le sommet est à ${fmt(G.counterH+R.bounds.Htot)} cm du sol, au-dessus de la hauteur des yeux (~160 cm).`);
   const alEl=document.getElementById('alerts'); alEl.classList.toggle('fold',!G._alOpen);
   alEl.innerHTML=al.length?al.map(a=>`<div class="alert">${a}</div>`).join('')+(al.length>1?`<button type="button" class="more">${G._alOpen?'Réduire':'+ '+(al.length-1)+' autre'+(al.length>2?'s':'')+' alerte'+(al.length>2?'s':'')}</button>`:''):'<div class="okmsg">Aucun conflit détecté</div>';
   const mb=alEl.querySelector('.more'); if(mb) mb.addEventListener('click',()=>{G._alOpen=!G._alOpen; renderSummary();});
@@ -3623,7 +3628,7 @@ const VIEWS={'34':[0.62,0.4,0.72],face:[0,0.14,1],side:[1,0.12,0.0001],back:[-0.
 let currentView='34', anim=null;
 function frame(){
   const b=R.bounds;
-  if(currentView==='human'&&environmentMode==='bookshop'&&!G.showCounter&&!MODELS[ST.type].floor&&!R.cmp){const ch=Math.max(1,G.counterH||94); return {t:new THREE.Vector3((b.x0+b.x1)/2-30,b.yBase-ch+Math.max(88,(b.Htot+ch)/2),(b.z0+b.z1)/2+40),r:Math.max(600,(b.Htot+ch)*3.2)};}
+  if(currentView==='human'&&environmentMode==='bookshop'&&!G.showCounter&&!(MODELS[ST.type].floor||(R&&R.floor))&&!R.cmp){const ch=Math.max(1,G.counterH||94); return {t:new THREE.Vector3((b.x0+b.x1)/2-30,b.yBase-ch+Math.max(88,(b.Htot+ch)/2),(b.z0+b.z1)/2+40),r:Math.max(600,(b.Htot+ch)*3.2)};}
   if(currentView==='human') return G.showCounter?{t:new THREE.Vector3((b.x0+b.x1)/2,b.yBase+(b.Htot-G.counterH)/2,(b.z0+b.z1)/2+10),r:640}
     :{t:new THREE.Vector3((b.x0+b.x1)/2-30,b.yBase+Math.max(88,b.Htot/2),(b.z0+b.z1)/2+20),r:Math.max(560,b.Htot*3.2)};
   const bb=new THREE.Box3().setFromObject(R.core), c=new THREE.Vector3(), s=new THREE.Vector3(); bb.getCenter(c); bb.getSize(s);
