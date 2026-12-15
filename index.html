@@ -502,7 +502,7 @@ input[type=range]::-moz-range-progress{background:var(--accent)}
 </style>
 
 <header class="topbar">
-  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.8l5.5 3.1v6.2L8 14.2l-5.5-3.1V4.9z"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2"/></svg></span><h1>Configurateur PLV</h1><span class="appver" title="Version du configurateur">v. 15/12 · 12h30</span></div>
+  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.8l5.5 3.1v6.2L8 14.2l-5.5-3.1V4.9z"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2"/></svg></span><h1>Configurateur PLV</h1><span class="appver" title="Version du configurateur">v. 15/12 · 12h45</span></div>
   <label class="cursim" title="Passer d'une simulation enregistrée à l'autre"><span class="lab">Simulation</span><select id="simSel" aria-label="Simulation affichée"></select><span class="curSave" id="curSave" hidden></span></label>
   <span class="sp"></span>
   <div class="histbtns" role="group" aria-label="Historique" style="display:flex;gap:6px"><button type="button" class="tb icon" id="undoBtn" title="Annuler (Ctrl+Z)" aria-label="Annuler" disabled><svg viewBox="0 0 16 16"><path d="M5.5 3.5L2 7l3.5 3.5M2.5 7H10a4 4 0 010 8H8"/></svg></button><button type="button" class="tb icon" id="redoBtn" title="Rétablir (Ctrl+Maj+Z)" aria-label="Rétablir" disabled><svg viewBox="0 0 16 16"><path d="M10.5 3.5L14 7l-3.5 3.5M13.5 7H6a4 4 0 000 8h2"/></svg></button></div>
@@ -3492,12 +3492,13 @@ function mbBrut(w,h,side){const k=w?(Math.round(w*2)/2)+'x'+(Math.round(h*2)/2):
 /* Microbis couché + pelliculage satiné : reflets doux d'un studio (cube dessiné, sans image, valable dans tous les rendus)
    + ondulation fine de la cannelure (« washboard ») visible dans les reflets. satin({color,map},{rib}) : matériau mis en cache. */
 let SATIN_CUBE=null; function satinCube(){ if(SATIN_CUBE) return SATIN_CUBE; const S=128, faces=[];
-  for(let f=0;f<6;f++){const c=document.createElement('canvas'); c.width=c.height=S; const x=c.getContext('2d');
-    const g=x.createLinearGradient(0,0,0,S); const top=f===2, bot=f===3;
-    /* studio sombre + boîtes à lumière : le noir reste noir, les reflets restent localisés comme sur un pelliculage satiné */
-    g.addColorStop(0,top?'#3a3c40':bot?'#141518':'#2c2e32'); g.addColorStop(1,top?'#2e3034':bot?'#0e0f11':'#1a1b1e'); x.fillStyle=g; x.fillRect(0,0,S,S);
-    const box=(x0,y0,w,h,a)=>{const r=x.createRadialGradient(S*(x0+w/2),S*(y0+h/2),0,S*(x0+w/2),S*(y0+h/2),S*Math.max(w,h)*0.75); r.addColorStop(0,`rgba(255,255,255,${a})`); r.addColorStop(0.55,`rgba(255,255,255,${a*0.85})`); r.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=r; x.fillRect(S*(x0-w*0.3),S*(y0-h*0.3),S*w*1.6,S*h*1.6);};
-    if(top) box(0.25,0.3,0.5,0.4,1); else if(!bot){ if(f===4) box(0.15,0.1,0.3,0.55,0.95); if(f===0) box(0.55,0.12,0.25,0.5,0.8); if(f===1) box(0.2,0.15,0.22,0.45,0.6); if(f===5) box(0.6,0.2,0.2,0.4,0.5); }
+  /* pièce sombre éclairée par une bande de fenêtres tout autour à hauteur d'yeux + plafonnier doux.
+     Image déjà floutée : le rendu est le même avec ou sans carte graphique (pas de reflet net, seulement un voile satiné). */
+  for(let f=0;f<6;f++){const c=document.createElement('canvas'); c.width=c.height=S; const x=c.getContext('2d'); const top=f===2, bot=f===3;
+    x.fillStyle=top?'#2c2e32':bot?'#16171a':'#25272b'; x.fillRect(0,0,S,S);
+    if(top){const r=x.createRadialGradient(S/2,S/2,0,S/2,S/2,S*0.62); r.addColorStop(0,'rgba(255,255,255,0.28)'); r.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=r; x.fillRect(0,0,S,S);}
+    else if(!bot){ const g=x.createLinearGradient(0,0,0,S); g.addColorStop(0,'rgba(255,255,255,0.05)'); g.addColorStop(0.32,'rgba(255,255,255,0.55)'); g.addColorStop(0.5,'rgba(255,255,255,0.85)'); g.addColorStop(0.68,'rgba(255,255,255,0.45)'); g.addColorStop(1,'rgba(255,255,255,0)');
+      x.fillStyle=g; x.fillRect(0,0,S,S); }
     faces.push(c);}
   SATIN_CUBE=new THREE.CubeTexture(faces); SATIN_CUBE.needsUpdate=true; return SATIN_CUBE; }
 let FLUTE_N=null; function fluteNormal(){ if(FLUTE_N) return FLUTE_N; const W=256,H=4,c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'), im=x.createImageData(W,H);
@@ -3507,8 +3508,8 @@ const SATIN_C=new Map();
 function satin(o,opt){ opt=opt||{}; const col=o.color!=null?o.color:0xffffff, map=o.map||null, rib=opt.rib||0;
   const key=col+'|'+(map?map.uuid:'-')+'|'+rib+'|'+(opt.rough||0)+'|'+(opt.side||0);
   if(SATIN_C.has(key)) return SATIN_C.get(key);
-  const m=new THREE.MeshStandardMaterial({color:col,map,roughness:opt.rough||0.3,metalness:0,envMap:satinCube(),envMapIntensity:opt.env||0.9,...(opt.side?{side:opt.side}:{})});
-  if(rib>0){const n=fluteNormal().clone(); n.needsUpdate=true; n.repeat.set(rib/16/0.32,1); m.normalMap=n; m.normalScale=new THREE.Vector2(0.06,0.06);}
+  const m=new THREE.MeshStandardMaterial({color:col,map,roughness:opt.rough||0.42,metalness:0,envMap:satinCube(),envMapIntensity:opt.env||1.4,...(opt.side?{side:opt.side}:{})});
+  if(rib>0){const n=fluteNormal().clone(); n.needsUpdate=true; n.repeat.set(rib/16/0.32,1); m.normalMap=n; m.normalScale=new THREE.Vector2(0.04,0.04);}
   SATIN_C.set(key,m); return m; }
 function satinImg(m,rib){ if(!m) return m; if(m.isMeshStandardMaterial) return m; return satin({color:0xE8E8E8,map:m.map},{rib:rib||0}); } /* léger assombrissement : compense le reflet ajouté, les noirs imprimés restent profonds */
 
