@@ -502,7 +502,7 @@ input[type=range]::-moz-range-progress{background:var(--accent)}
 </style>
 
 <header class="topbar">
-  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.8l5.5 3.1v6.2L8 14.2l-5.5-3.1V4.9z"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2"/></svg></span><h1>Configurateur PLV</h1><span class="appver" title="Version du configurateur">v. 10/12 · 12h15</span></div>
+  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.8l5.5 3.1v6.2L8 14.2l-5.5-3.1V4.9z"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2"/></svg></span><h1>Configurateur PLV</h1><span class="appver" title="Version du configurateur">v. 15/12 · 12h30</span></div>
   <label class="cursim" title="Passer d'une simulation enregistrée à l'autre"><span class="lab">Simulation</span><select id="simSel" aria-label="Simulation affichée"></select><span class="curSave" id="curSave" hidden></span></label>
   <span class="sp"></span>
   <div class="histbtns" role="group" aria-label="Historique" style="display:flex;gap:6px"><button type="button" class="tb icon" id="undoBtn" title="Annuler (Ctrl+Z)" aria-label="Annuler" disabled><svg viewBox="0 0 16 16"><path d="M5.5 3.5L2 7l3.5 3.5M2.5 7H10a4 4 0 010 8H8"/></svg></button><button type="button" class="tb icon" id="redoBtn" title="Rétablir (Ctrl+Maj+Z)" aria-label="Rétablir" disabled><svg viewBox="0 0 16 16"><path d="M10.5 3.5L14 7l-3.5 3.5M13.5 7H6a4 4 0 000 8h2"/></svg></button></div>
@@ -2204,6 +2204,8 @@ MODELS['colonne-jade-4']={
     /* Microbis couché 1 face : face imprimée lisse et satinée (couché), autre face blanche brute et mate, chant cannelé */
     // blancs légèrement froids pour compenser l'éclairage chaud de la scène : rendu « blanc blanc »
     const KRAFT=/kraft/.test(P.mat_struct||'');
+    /* verso non couché : blanc légèrement gris (photos de la colonne Gardner) */
+    const MBG=K._mbg||(K._mbg={}), MBB=(w,h,side)=>{const b=mbBrut(w,h,side); return MBG[b.uuid]||(MBG[b.uuid]=(()=>{const m=b.clone(); m.color.setHex(0xE0E2E4); return m;})());};
     /* texture kraft : fond beige, fibres, mouchetures, cannelure visible en fines lignes (dessinée, sans image) */
     const kraftTex=K._kraft||(K._kraft=(()=>{const c=document.createElement('canvas'); c.width=c.height=512; const x=c.getContext('2d');
       x.fillStyle='#B89D7B'; x.fillRect(0,0,512,512);
@@ -2215,9 +2217,13 @@ MODELS['colonne-jade-4']={
     const kraftMat=(dark,world)=>new THREE.MeshLambertMaterial({map:world?kraftW:kraftTex,color:dark?0xE6DCCC:0xFFFFFF});
     const BRUTX=KRAFT?kraftMat(true,true):null;
     const BRUT=KRAFT?kraftMat(true):null /* null = verso blanc non couché (mbBrut, à l'échelle de la face) */, coatC=new Map();
-    const brut=(M,w,h)=>(M&&M.top&&M.top.color&&M.top.color.getHex()===0xB39472&&BRUT)?BRUT:(KRAFT&&!(M&&M.top&&M.top.color)?BRUT:mbBrut(w||30,h||30)); /* verso kraft seulement pour les pièces en kraft ; sinon blanc non couché strié */
+    const brut=(M,w,h)=>(M&&M.top&&M.top.color&&M.top.color.getHex()===0xB39472&&BRUT)?BRUT:(KRAFT&&!(M&&M.top&&M.top.color)?BRUT:MBB(w||30,h||30)); /* verso kraft seulement pour les pièces en kraft ; sinon blanc non couché strié */
     const coat=M=>{if(!coatC.has(M)&&M&&M.top&&M.top.color&&M.top.color.getHex()===0xB39472){coatC.set(M,kraftMat(false));} if(!coatC.has(M)){let c=M.top&&M.top.color?M.top.color.getHex():0xF6F5F1; if(c===0xF6F5F1) c=0xEEF1F5;
-      coatC.set(M,new THREE.MeshPhongMaterial({color:c,specular:(KRAFT||c===0xEEEEE9)?0x0a0a0a:0x262626,shininess:(KRAFT||c===0xEEEEE9)?6:42,map:M.top&&M.top.map||null}));} return coatC.get(M);};
+      if(!KRAFT){const C=new THREE.Color(c); if(C.r+C.g+C.b<0.5) c=C.multiplyScalar(0.62).getHex();} /* noir couché : plus profond, le satiné apporte les reflets */
+      coatC.set(M,(KRAFT||c===0xEEEEE9)?new THREE.MeshPhongMaterial({color:c,specular:0x0a0a0a,shininess:6,map:M.top&&M.top.map||null}):K.satin({color:c,map:M.top&&M.top.map||null}));} return coatC.get(M);};
+    /* couché satiné avec ondulation de cannelure, pour les grandes faces (len = longueur de la face en cm le long de u ; 1 si UV en cm) */
+    const coatR=(M,len)=>{const b=coat(M); return b.isMeshStandardMaterial?K.satin({color:b.color.getHex(),map:b.map},{rib:len}):b;};
+    const sImg=(m,len)=>m&&!KRAFT?K.satinImg(m,len):m;
     // chant : coupe de microbis EE (couché blanc / cannelure E / papier milieu / cannelure E / blanc brut), texture dessinée ici, sans image
     const chantTex=(()=>{const c=document.createElement('canvas'); c.width=128; c.height=64; const x=c.getContext('2d'), H=64;
       const band=(y0,h,col)=>{x.fillStyle=col; x.fillRect(0,H-y0-h,128,h);};
@@ -2227,22 +2233,23 @@ MODELS['colonne-jade-4']={
     const PER=0.64; // 2 ondes de cannelure E (~3,2 mm) par motif
     const chant=(len,thick,rot)=>{const tx=chantTex.clone(); tx.needsUpdate=true; if(rot){tx.center.set(.5,.5); tx.rotation=Math.PI/2;} tx.repeat.set(len/PER,thick/(t)); return new THREE.MeshLambertMaterial({map:tx});};
     // f = indice de la face couchée (2 +y, 3 -y, 4 +z, 5 -z) ; la face opposée est brute, les 4 autres sont des chants cannelés
-    const mb=(M,f,img,dims)=>{const opp={0:1,1:0,2:3,3:2,4:5,5:4}[f], a=new Array(6), [Dx,Dy,Dz]=dims||[30,30,30]; a[f]=img||coat(M); a[opp]=f<2?brut(M,Dz,Dy):f<4?brut(M,Dx,Dz):brut(M,Dx,Dy); if(f<2){for(let i=0;i<6;i++) if(!a[i]) a[i]=CHANT; return a;}
+    const mb=(M,f,img,dims)=>{const opp={0:1,1:0,2:3,3:2,4:5,5:4}[f], a=new Array(6), [Dx,Dy,Dz]=dims||[30,30,30]; a[f]=img?sImg(img,f<2?Dz:Dx):coat(M); a[opp]=f<2?brut(M,Dz,Dy):f<4?brut(M,Dx,Dz):brut(M,Dx,Dy); if(f<2){for(let i=0;i<6;i++) if(!a[i]) a[i]=CHANT; return a;}
       const [dx,dy,dz]=dims||[10,10,10], th=f<4?dy:dz;
       for(let i=0;i<6;i++) if(!a[i]){ // longueur du chant le long de u ; rot si l'épaisseur tombe sur u (faces ±x d'un panneau mince en z)
         if(f>=4) a[i]=i<2?chant(dy,th,true):chant(dx,th,false); else a[i]=i<2?chant(dz,th,false):chant(dx,th,false);}
       return a;};
     const fold=(a,M,idx)=>{idx.forEach(i=>a[i]=coat(M)); return a;}; // plis : pas de tranche visible
     const CHANT=chant(10,2*t,false); CHANT.map.repeat.set(1/PER,1/t);
+    const CHANTU=chant(1,1,false); /* tranche pour géométries extrudées (UV en cm) */
     const dbl=(M,dims)=>[0,1,2,3,4,5].map(()=>coat(M)); // tablette pliée en 2 : tous les bords sont des plis // tablette pliée en 2 : couché dessus et dessous
     const cut=(g,sh,depth,xIn,sg,M,im,D,Hh,inner)=>{
       const geo=new THREE.ExtrudeGeometry(sh,{depth,bevelEnabled:false,curveSegments:16});
-      const m=new THREE.Mesh(geo,[BRUTX||mbBrut(),CHANT]); m.rotation.y=sg*Math.PI/2; m.position.x=xIn; g.add(m);
+      const m=new THREE.Mesh(geo,[BRUTX||MBB(),CHANT]); m.rotation.y=sg*Math.PI/2; m.position.x=xIn; g.add(m);
       const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo,30),M.edge); e.rotation.copy(m.rotation); e.position.copy(m.position); g.add(e);
       {const pg=new THREE.ShapeGeometry(sh,16), pos=pg.attributes.position, uv=pg.attributes.uv;
         for(let i=0;i<pos.count;i++){const x=pos.getX(i); uv.setXY(i,0.006+0.988*(sg<0?(x+D)/D:x/D),0.004+0.992*pos.getY(i)/Hh);} uv.needsUpdate=true;
-        const pm=new THREE.Mesh(pg,im||coat(M)); pm.rotation.y=sg*Math.PI/2; pm.position.x=xIn+sg*(depth+0.05); g.add(pm);
-        if(inner){const ci=coat(M).clone(); ci.side=THREE.BackSide; const pi=new THREE.Mesh(new THREE.ShapeGeometry(inner),ci); pi.rotation.y=pm.rotation.y; pi.position.x=xIn-sg*0.05; g.add(pi);}}
+        const pm=new THREE.Mesh(pg,im?sImg(im,D):coatR(M,D)); pm.rotation.y=sg*Math.PI/2; pm.position.x=xIn+sg*(depth+0.05); g.add(pm);
+        if(inner){const ci=coatR(M,1).clone(); ci.side=THREE.BackSide; const pi=new THREE.Mesh(new THREE.ShapeGeometry(inner),ci); pi.rotation.y=pm.rotation.y; pi.position.x=xIn-sg*0.05; g.add(pi);}}
     };
     // joues : arête avant (pli) = axe s, bas et haut horizontaux une fois le corps incliné
     const Ytop=Hs+Dt*tn, jim=K.img(V.joues,Db,Ytop), jimD=V.jouesD?K.img(V.jouesD,Db,Ytop):jim;
@@ -2251,10 +2258,19 @@ MODELS['colonne-jade-4']={
       cut(body,shape(pts),t2,sg*(Wo/2-t2),sg,MS,sg<0?jim:jimD,Db,Ytop,shape([[0,0],[sg*Dc,Dc*tn],[sg*Dc,Hs+Dc*tn],[0,Hs]])); /* doublure intérieure (pli à 180°) : couché côté cases */ addM(area(pts)*t2*MS.rho,Hs/2,-(Db+Dt)/4);});
     (P.rivets||[]).forEach(([d,s0])=>[-1,1].forEach(sg=>{const r=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,0.25,20),new THREE.MeshPhongMaterial({color:0xf2f2f0,shininess:60})); r.rotation.z=Math.PI/2; r.position.set(sg*(Wo/2+0.12),s0,-d); body.add(r);})); /* rivets plastiques */
     // dos des cases, parallèle à la façade
-    K.box(body,-W/2,W/2,Dc*tn,Hs+Dc*tn,-Dc-t,-Dc,fold(mb(MS,4,null,[W,Hs,t]),MS,[0,1]),MS.edge); /* dos : plié sur les rabats latéraux */ addM(W*Hs*t*MS.rho,Hs/2,-Dc);
+    {const a=fold(mb(MS,4,null,[W,Hs,t]),MS,[0,1]); a[4]=coatR(MS,W); K.box(body,-W/2,W/2,Dc*tn,Hs+Dc*tn,-Dc-t,-Dc,a,MS.edge);} /* dos : plié sur les rabats latéraux */ addM(W*Hs*t*MS.rho,Hs/2,-Dc);
+    /* fentes verticales du dos (passage des rabats des joues), visibles de l'arrière comme sur la colonne réelle */
+    {const SL=K._slot||(K._slot=new THREE.MeshLambertMaterial({color:0x141414}));
+      for(let k=0;k<N;k++){const a0=P.s1+k*P.pitch+P.pitch*0.28, a1=Math.min(Hs-2,P.s1+k*P.pitch+P.pitch*0.72); if(a1<=a0) continue;
+        [-1,1].forEach(sg=>K.box(body,sg*(W/2-0.55)-0.22,sg*(W/2-0.55)+0.22,a0+Dc*tn,a1+Dc*tn,-Dc-t-0.03,-Dc-t+0.02,SL,null));}}
     // socle imprimé
     const plH=Math.min(P.plH,Math.max(0,P.s1)), sim=K.img(V.socle,Wo,plH);
-    if(plH>0.2){K.box(body,-Wo/2,Wo/2,0,plH,0,t,fold(mb(MP,4,sim,[Wo,plH,t]),MP,[2,3]),MP.edge); /* socle : plié en haut et en bas */ addM(Wo*plH*t*MP.rho,plH/2,0);}
+    if(plH>0.2){K.box(body,-Wo/2,Wo/2,0,plH,0,t,fold(mb(MP,4,sim,[Wo,plH,t]),MP,[2,3]),MP.edge); /* socle : plié en haut et en bas */ addM(Wo*plH*t*MP.rho,plH/2,0);
+      /* socle en boîte : rabats latéraux emboîtés dans les joues → arêtes crénelées, cannelure visible sur les créneaux, fentes sombres entre */
+      const GAP=K._slot||(K._slot=new THREE.MeshLambertMaterial({color:0x141414})), segs=[[0,.27],[.30,.52],[.56,.76],[.79,1]], gaps=[[.27,.30],[.52,.56],[.76,.79]];
+      [-1,1].forEach(sg=>{const xa=sg<0?-Wo/2-0.02:Wo/2-0.3, xb=sg<0?-Wo/2+0.3:Wo/2+0.02;
+        segs.forEach(([u0,u1],i)=>{if(i%2) K.box(body,xa,xb,u0*plH+0.1,u1*plH-0.1,-0.02,t+0.03,chant(t*2,(u1-u0)*plH,true),null);});
+        gaps.forEach(([u0,u1])=>K.box(body,xa,xb,u0*plH,u1*plH,-0.02,t+0.04,GAP,null));});}
     // tablettes + livres
     const bw=P.bw/10, bh=P.bh/10, bt=P.bt/10, wideD=Math.min(shD,shO+7.5);
     const nF=Math.max(1,Math.floor((W-0.2+0.3)/(bw+0.3)+1e-6)), clashW=bw>W-0.2+1e-6;
@@ -2265,8 +2281,11 @@ MODELS['colonne-jade-4']={
     for(let k=0;k<N;k++){
       const s0=P.s1+k*P.pitch; if(s0+lipH>Hs-1) break;
       const sTop=k<N-1&&P.s1+(k+1)*P.pitch+lipH<=Hs-1?P.s1+(k+1)*P.pitch:Hs, clear=sTop-(s0+t2); clearMin=Math.min(clearMin,clear);
-      K.box(body,-shW/2,shW/2,s0,s0+lipH,shO-lipT,shO,[0,1,2,3,4,5].map(()=>coat(MS)) /* nez : pli, pas de tranche */,MS.edge);              // nez
-      K.box(body,-shW/2,shW/2,s0,s0+t2,shO-wideD,shO-lipT,dbl(MS,[shW,t2,wideD-lipT]),MS.edge);            // partie large (ailes dans les joues)
+      { /* nez : ourlet roulé, dessus arrondi (photos) ; bouts des ailes = tranche cannelée */
+        const r=lipT/2, z0=shO-lipT, ns=new THREE.Shape(); ns.moveTo(z0,s0); ns.lineTo(shO,s0); ns.lineTo(shO,s0+lipH-r); ns.absarc(shO-r,s0+lipH-r,r,0,Math.PI,false); ns.lineTo(z0,s0); 
+        const ng=new THREE.ExtrudeGeometry(ns,{depth:shW,bevelEnabled:false,curveSegments:10}), nm=new THREE.Mesh(ng,[CHANTU,coat(MS)]); nm.rotation.y=-Math.PI/2; nm.position.x=shW/2; body.add(nm);
+        const ne=new THREE.LineSegments(new THREE.EdgesGeometry(ng,35),MS.edge); ne.rotation.copy(nm.rotation); ne.position.copy(nm.position); body.add(ne);}
+      {const a=dbl(MS,[shW,t2,wideD-lipT]); a[0]=a[1]=chant(wideD-lipT,t2,false); a[2]=coatR(MS,shW); K.box(body,-shW/2,shW/2,s0,s0+t2,shO-wideD,shO-lipT,a,MS.edge);}            // partie large (ailes dans les joues)
       if(shD>wideD) K.box(body,-W/2,W/2,s0,s0+t2,shO-shD,shO-wideD,dbl(MS,[W,t2,shD-wideD]),MS.edge);   // partie étroite entre les joues
       // patte qui traverse le dos (fente 8 × 80 mm) + goupille en T glissée dans le trou des 2 épaisseurs
       const zb=shO-shD;
@@ -2277,7 +2296,7 @@ MODELS['colonne-jade-4']={
       { const gp=new THREE.Shape(), r=1.5, y1=t2+2.5;
         gp.moveTo(-2,t2-4); gp.lineTo(2,t2-4); gp.lineTo(2,t2); gp.lineTo(4.5,t2); gp.lineTo(4.5,y1-r); gp.quadraticCurveTo(4.5,y1,4.5-r,y1);
         gp.lineTo(-4.5+r,y1); gp.quadraticCurveTo(-4.5,y1,-4.5,y1-r); gp.lineTo(-4.5,t2); gp.lineTo(-2,t2); gp.closePath();
-        const gg=new THREE.ExtrudeGeometry(gp,{depth:t,bevelEnabled:false,curveSegments:6}), gm=new THREE.Mesh(gg,[BRUT||mbBrut(),CHANT]);
+        const gg=new THREE.ExtrudeGeometry(gp,{depth:t,bevelEnabled:false,curveSegments:6}), gm=new THREE.Mesh(gg,[BRUT||MBB(),CHANT]);
         gm.position.set(0,s0,zb-0.1-t); body.add(gm);
         const ge=new THREE.LineSegments(new THREE.EdgesGeometry(gg,30),MS.edge); ge.position.copy(gm.position); body.add(ge); } }
       addM((shW*wideD+W*(shD-wideD)+6.8*tabL)*t2*MS.rho+60*t*MS.rho,s0,shO-shD/2);
@@ -2290,12 +2309,14 @@ MODELS['colonne-jade-4']={
     }
     // fronton 3 faces, posé sur le dessus (bas horizontal), face avant à l'aplomb de l'arête avant
     const yT=Hs*c, zT=-Hs*sn, hH=P.hH, hD=P.hD; let Htot=yT, zBackH=zT;
+    /* dessus du corps : rabat qui ferme la case du haut (on ne voit plus le ciel entre le fronton et le dos) */
+    {const a=dbl(MS,[W,t,Dt/c]); a[3]=coatR(MS,W); K.box(core,-W/2,W/2,yT-t,yT-0.02,zT-Dt/c+t,zT,a,MS.edge);}
     const hW=P.hW>0?P.hW:Wo;
     if(hH>0.2&&(P.hMode==='decoupe'||P.hMode==='rect')){ /* fronton à découpe libre : 3 faces planes, contour donné par la transparence des visuels */
       const hg=new THREE.Group(); hg.position.set(0,yT,zT); core.add(hg);
       const fim=K.img(V.fronton,Wo,hH), cim=K.img(V.frontonC,hD,hH), cimD=V.frontonCD?K.img(V.frontonCD,hD,hH):cim;
       const al=m=>{if(!m) return null; const c=m.clone(); c.alphaTest=0.5; return c;};
-      const back=m=>{const im=m&&m.map&&m.map.image; if(!im||!im.width) return mbBrut(30,hH,THREE.BackSide);
+      const back=m=>{const im=m&&m.map&&m.map.image; if(!im||!im.width) return MBB(30,hH,THREE.BackSide);
         const cv=document.createElement('canvas'); cv.width=im.width; cv.height=im.height; const x=cv.getContext('2d'); x.drawImage(im,0,0); x.globalCompositeOperation='source-in'; const pc=document.createElement('canvas'); pc.width=pc.height=Math.max(8,Math.round(30*cv.height/hH)); pc.getContext('2d').drawImage(MB_BRUT_C,0,0,pc.width,pc.height); x.fillStyle=x.createPattern(pc,'repeat'); x.fillRect(0,0,cv.width,cv.height); /* verso non couché strié, découpé comme le visuel */
         return new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(cv),alphaTest:0.5,side:THREE.BackSide});};
       const pl=(w,m,x,z,ry)=>{const g=new THREE.PlaneGeometry(w,hH), q=new THREE.Group(); q.add(new THREE.Mesh(g,al(m)||coat(MF))); q.add(new THREE.Mesh(g,back(m))); q.position.set(x,hH/2,z); q.rotation.y=ry; hg.add(q);};
@@ -3468,6 +3489,29 @@ function mbBrut(w,h,side){const k=w?(Math.round(w*2)/2)+'x'+(Math.round(h*2)/2):
     mbBrutCache[key]=new THREE.MeshLambertMaterial({map:t,color:0xFFFFFF,...(side?{side}:{})});}
   return mbBrutCache[key];}
 
+/* Microbis couché + pelliculage satiné : reflets doux d'un studio (cube dessiné, sans image, valable dans tous les rendus)
+   + ondulation fine de la cannelure (« washboard ») visible dans les reflets. satin({color,map},{rib}) : matériau mis en cache. */
+let SATIN_CUBE=null; function satinCube(){ if(SATIN_CUBE) return SATIN_CUBE; const S=128, faces=[];
+  for(let f=0;f<6;f++){const c=document.createElement('canvas'); c.width=c.height=S; const x=c.getContext('2d');
+    const g=x.createLinearGradient(0,0,0,S); const top=f===2, bot=f===3;
+    /* studio sombre + boîtes à lumière : le noir reste noir, les reflets restent localisés comme sur un pelliculage satiné */
+    g.addColorStop(0,top?'#3a3c40':bot?'#141518':'#2c2e32'); g.addColorStop(1,top?'#2e3034':bot?'#0e0f11':'#1a1b1e'); x.fillStyle=g; x.fillRect(0,0,S,S);
+    const box=(x0,y0,w,h,a)=>{const r=x.createRadialGradient(S*(x0+w/2),S*(y0+h/2),0,S*(x0+w/2),S*(y0+h/2),S*Math.max(w,h)*0.75); r.addColorStop(0,`rgba(255,255,255,${a})`); r.addColorStop(0.55,`rgba(255,255,255,${a*0.85})`); r.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=r; x.fillRect(S*(x0-w*0.3),S*(y0-h*0.3),S*w*1.6,S*h*1.6);};
+    if(top) box(0.25,0.3,0.5,0.4,1); else if(!bot){ if(f===4) box(0.15,0.1,0.3,0.55,0.95); if(f===0) box(0.55,0.12,0.25,0.5,0.8); if(f===1) box(0.2,0.15,0.22,0.45,0.6); if(f===5) box(0.6,0.2,0.2,0.4,0.5); }
+    faces.push(c);}
+  SATIN_CUBE=new THREE.CubeTexture(faces); SATIN_CUBE.needsUpdate=true; return SATIN_CUBE; }
+let FLUTE_N=null; function fluteNormal(){ if(FLUTE_N) return FLUTE_N; const W=256,H=4,c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'), im=x.createImageData(W,H);
+  for(let i=0;i<W;i++){const d=Math.cos(i/W*Math.PI*2*16); const nx=-d*0.5; for(let j=0;j<H;j++){const k=(j*W+i)*4; im.data[k]=Math.round((nx*0.5+0.5)*255); im.data[k+1]=128; im.data[k+2]=255; im.data[k+3]=255;}}
+  x.putImageData(im,0,0); FLUTE_N=new THREE.CanvasTexture(c); FLUTE_N.wrapS=FLUTE_N.wrapT=THREE.RepeatWrapping; return FLUTE_N; }
+const SATIN_C=new Map();
+function satin(o,opt){ opt=opt||{}; const col=o.color!=null?o.color:0xffffff, map=o.map||null, rib=opt.rib||0;
+  const key=col+'|'+(map?map.uuid:'-')+'|'+rib+'|'+(opt.rough||0)+'|'+(opt.side||0);
+  if(SATIN_C.has(key)) return SATIN_C.get(key);
+  const m=new THREE.MeshStandardMaterial({color:col,map,roughness:opt.rough||0.3,metalness:0,envMap:satinCube(),envMapIntensity:opt.env||0.9,...(opt.side?{side:opt.side}:{})});
+  if(rib>0){const n=fluteNormal().clone(); n.needsUpdate=true; n.repeat.set(rib/16/0.32,1); m.normalMap=n; m.normalScale=new THREE.Vector2(0.06,0.06);}
+  SATIN_C.set(key,m); return m; }
+function satinImg(m,rib){ if(!m) return m; if(m.isMeshStandardMaterial) return m; return satin({color:0xE8E8E8,map:m.map},{rib:rib||0}); } /* léger assombrissement : compense le reflet ajouté, les noirs imprimés restent profonds */
+
 /* Tranches de livre : fines lignes de feuilles, légère irrégularité, ombre près des couvertures (texture dessinée, sans image) */
 const JASP={}; function jaspage(col){if(JASP[col]) return JASP[col];
   const mk=src=>{const m=new THREE.MeshPhongMaterial({map:src.map,color:new THREE.Color(col),specular:0x555555,shininess:38}); return m;};
@@ -3483,7 +3527,7 @@ let spinAngle=0;
 const K={
   mat:MAT, roundRect, spinAngle:()=>spinAngle, woodExtrude:(g,t,M,k)=>woodExtrude(g,t,M,k),
   part:(P,key)=>partMat(P['mat_'+key],P.teinte,P.mdfColor,P.mdfVernis,P.okVernis),
-  img:(sl,w,h)=>imgMat(sl,w,h), tex:(sl,w,h)=>tex(sl,w,h),
+  img:(sl,w,h)=>imgMat(sl,w,h), tex:(sl,w,h)=>tex(sl,w,h), satin:(o,opt)=>satin(o,opt), satinImg:(m,r)=>satinImg(m,r),
   faces(base,over){const a=[base,base,base,base,base,base]; Object.entries(over||{}).forEach(([i,m])=>{if(m) a[+i]=m;}); return a;},
   bookFace(i,bw,bh){
     const ci=((i%8)+8)%8, V=curV(), n=V.covers.length;
