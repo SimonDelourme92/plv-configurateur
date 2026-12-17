@@ -502,7 +502,7 @@ input[type=range]::-moz-range-progress{background:var(--accent)}
 </style>
 
 <header class="topbar">
-  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.8l5.5 3.1v6.2L8 14.2l-5.5-3.1V4.9z"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2"/></svg></span><h1>Configurateur PLV</h1><span class="appver" title="Version du configurateur">v. 17/12 · 19h50</span></div>
+  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.8l5.5 3.1v6.2L8 14.2l-5.5-3.1V4.9z"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2"/></svg></span><h1>Configurateur PLV</h1><span class="appver" title="Version du configurateur">v. 17/12 · 20h00</span></div>
   <label class="cursim" title="Passer d'une simulation enregistrée à l'autre"><span class="lab">Simulation</span><select id="simSel" aria-label="Simulation affichée"></select><span class="curSave" id="curSave" hidden></span></label>
   <span class="sp"></span>
   <div class="histbtns" role="group" aria-label="Historique" style="display:flex;gap:6px"><button type="button" class="tb icon" id="undoBtn" title="Annuler (Ctrl+Z)" aria-label="Annuler" disabled><svg viewBox="0 0 16 16"><path d="M5.5 3.5L2 7l3.5 3.5M2.5 7H10a4 4 0 010 8H8"/></svg></button><button type="button" class="tb icon" id="redoBtn" title="Rétablir (Ctrl+Maj+Z)" aria-label="Rétablir" disabled><svg viewBox="0 0 16 16"><path d="M10.5 3.5L14 7l-3.5 3.5M13.5 7H6a4 4 0 000 8h2"/></svg></button></div>
@@ -1016,7 +1016,7 @@ MODELS['comptoir-carton']={
   defaults:{W:30,Dp:20,N:1,stepH:8,Hf:8,Hs:18,Hb:42,Hsoc:0,backR:2,F:1,divH:6,sepOn:false,sepMode:'equal',sepPos:[],t:4.5,
     book:'poche',bw:110,bh:178,bt:18,orient:'face',auto:true,qty:6,mat_caisson:'cn-EB',mat_dos:'cn-EB',mat_sep:'cn-EB',dosVerso:'idem'},
   parts:[{key:'caisson',label:'Bac : fonds, façades, joues',short:'bac',use:'panel'},{key:'dos',label:'Dos-fronton',short:'dos',use:'panel'}],
-  slots:[{key:'fronton',label:'Dos-fronton',sub:'face avant du dos',short:'fronton'},{key:'dosV',label:'Dos – face arrière',sub:'extérieur du dos + verso du fronton (facultatif)',short:'dos arrière'},{key:'trottoir',label:'Façade',sub:'avant du bac',short:'façade'},{key:'joues',label:'Joues',sub:'les deux côtés, ou la droite si la gauche est remplie',short:'joues'},{key:'jouesG',label:'Joue gauche',sub:'facultatif, vue de l\'extérieur',short:'joue gauche'}],
+  slots:[{key:'fronton',label:'Dos-fronton',sub:'face avant du dos',short:'fronton'},{key:'dosV',label:'Dos – face arrière',sub:'extérieur du dos + verso du fronton (facultatif)',short:'dos arrière'},{key:'trottoir',label:'Façade',sub:'avant du bac',short:'façade'},{key:'joues',label:'Joues',sub:'les deux côtés, ou la droite si la gauche est remplie',short:'joues'},{key:'jouesG',label:'Joue gauche',sub:'facultatif, vue de l\'extérieur',short:'joue gauche'},{key:'jouesI',label:'Joue droite – intérieur',sub:'facultatif : face côté livres (doublure repliée), même cadrage que la joue',short:'joue dr. int.'},{key:'jouesIG',label:'Joue gauche – intérieur',sub:'facultatif : face côté livres, même cadrage que la joue gauche',short:'joue g. int.'}],
   structure(ui){
     const P=curP(), f=FLUTE_BY[(CAT_BY[P.mat_caisson]||{}).flute]||FLUTE_BY.EB;
     const c=ui.group('Carton',[]);
@@ -1064,7 +1064,8 @@ MODELS['comptoir-carton']={
       let mats=K.woodExtrude(geo,t,MC);
       if(jt){const tx=jt.clone(); tx.needsUpdate=true; tx.wrapS=tx.wrapT=THREE.ClampToEdgeWrapping; const uv=geo.attributes.uv,pos=geo.attributes.position,g0=geo.groups[0];
         for(let k=g0.start;k<g0.start+g0.count;k++) uv.setXY(k,i===0?1-(pos.getX(k)-dF)/(dB-dF):(pos.getX(k)-dF)/(dB-dF),(pos.getY(k)-yJ)/(Hs-yJ)); uv.needsUpdate=true; mats=[new THREE.MeshLambertMaterial({map:tx}),mats[1]];
-        if(WB){const h=g0.count/2, gS=geo.groups[1]; geo.clearGroups(); geo.addGroup(g0.start,h,i===0?0:2); geo.addGroup(g0.start+h,h,i===0?2:0); geo.addGroup(gS.start,gS.count,1); mats.push(WB);}} /* z=0 : extérieur à gauche, intérieur à droite */
+        const IS=i===0?(V.jouesIG||V.jouesI):(V.jouesI||V.jouesIG), it=IS?K.tex(IS,Dtot-dF,Hs-yJ):null, IM=it?(()=>{const q=it.clone(); q.needsUpdate=true; q.wrapS=q.wrapT=THREE.ClampToEdgeWrapping; return new THREE.MeshLambertMaterial({map:q});})():WB; /* face intérieure : visuel propre (même cadrage que la face extérieure) ou blanc */
+        if(IM){const h=g0.count/2, gS=geo.groups[1]; geo.clearGroups(); geo.addGroup(g0.start,h,i===0?0:2); geo.addGroup(g0.start+h,h,i===0?2:0); geo.addGroup(gS.start,gS.count,1); mats.push(IM);}} /* z=0 : extérieur à gauche, intérieur à droite */
       const m=new THREE.Mesh(geo,mats); m.rotation.y=Math.PI/2; m.position.set(x,0,0); core.add(m);
       const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo,20),MC.edge); e.rotation.copy(m.rotation); e.position.copy(m.position); core.add(e);
       parts.push({m:(dB-dF)*((Hf+Hs)/2-yJ)*t*MC.rho,y:(Hs+yJ)/2,d:(dF+dB)/2});
@@ -1129,7 +1130,7 @@ MODELS['comptoir-carton']={
     const MEAS=[['Hors-tout largeur',fmt(W)+' cm'],['Hors-tout profondeur',fmt(Dtot)+' cm'],['Hors-tout hauteur',fmt(Hstruct)+' cm'],['Intérieur',`${fmt(Wi)} × ${fmt(Di)} cm`],
       ['Façade / joues / dos',`${fmt(Hf)} / ${fmt(Hs)} / ${fmt(Hb)} cm`],...(B>0?[['Socle',fmt(B)+' cm'],['1er étage à',fmt(-yJ)+' cm du sol']]:[]),['Cannelure',`${f.id} · ${fmt(f.t)} mm`],['Étages',N>1?`${N}, marche ${fmt(sh)} cm`:'1']];
     return {core,measures:MEAS,fill:{per,cap,facings:N*F,total},widths,
-      slotSizes:{fronton:[W,Hb-yJ],trottoir:[W,Hf-yJ],joues:[Dtot-dF,Hs-yJ],jouesG:[Dtot-dF,Hs-yJ],dosV:[W,Hb-yJ],covers:[bw,bh]},
+      slotSizes:{fronton:[W,Hb-yJ],trottoir:[W,Hf-yJ],joues:[Dtot-dF,Hs-yJ],jouesG:[Dtot-dF,Hs-yJ],jouesI:[Dtot-dF,Hs-yJ],jouesIG:[Dtot-dF,Hs-yJ],dosV:[W,Hb-yJ],covers:[bw,bh]},
       bounds:{x0:0,x1:W,z0:-Dtot,z1:0,yBase:yJ,Htot},floor:B>0,
       pad:{right:o+sz*5+6,left:Math.max(8,o+5)+sz*1.5,front:Math.max(8,o+6)},
       kv:[['Hors-tout L × P × H',`${fmt(W)} × ${fmt(Dtot)} × ${fmt(Hstruct)}`,true],['Intérieur L × P',`${fmt(Wi)} × ${fmt(Di)}`],['Étages',`${N}`],
