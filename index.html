@@ -502,7 +502,7 @@ input[type=range]::-moz-range-progress{background:var(--accent)}
 </style>
 
 <header class="topbar">
-  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.8l5.5 3.1v6.2L8 14.2l-5.5-3.1V4.9z"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2"/></svg></span><h1>Configurateur PLV</h1><span class="appver" title="Version du configurateur">v. 17/12 · 19h40</span></div>
+  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.8l5.5 3.1v6.2L8 14.2l-5.5-3.1V4.9z"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2"/></svg></span><h1>Configurateur PLV</h1><span class="appver" title="Version du configurateur">v. 17/12 · 19h50</span></div>
   <label class="cursim" title="Passer d'une simulation enregistrée à l'autre"><span class="lab">Simulation</span><select id="simSel" aria-label="Simulation affichée"></select><span class="curSave" id="curSave" hidden></span></label>
   <span class="sp"></span>
   <div class="histbtns" role="group" aria-label="Historique" style="display:flex;gap:6px"><button type="button" class="tb icon" id="undoBtn" title="Annuler (Ctrl+Z)" aria-label="Annuler" disabled><svg viewBox="0 0 16 16"><path d="M5.5 3.5L2 7l3.5 3.5M2.5 7H10a4 4 0 010 8H8"/></svg></button><button type="button" class="tb icon" id="redoBtn" title="Rétablir (Ctrl+Maj+Z)" aria-label="Rétablir" disabled><svg viewBox="0 0 16 16"><path d="M10.5 3.5L14 7l-3.5 3.5M13.5 7H6a4 4 0 000 8h2"/></svg></button></div>
@@ -3985,9 +3985,12 @@ function shrinkImg(url,max,q){return new Promise(res=>{const im=new Image(); im.
   c.width=Math.max(1,Math.round(im.width*k)); c.height=Math.max(1,Math.round(im.height*k)); const x=c.getContext('2d'); x.drawImage(im,0,0,c.width,c.height);
   const png=c.toDataURL('image/png'); res(png.length<200000||/^data:image\/png/.test(url)?png:c.toDataURL('image/jpeg',q));}; im.onerror=()=>res(null); im.src=url;});}
 async function fitDoc(url){let m=1400,q=0.85,u=url; for(let i=0;i<6;i++){if(u&&u.length<240000) return u; u=await shrinkImg(url,m,q); m=Math.round(m*0.75); q=Math.max(0.6,q-0.05);} return u&&u.length<240000?u:null;}
-function snapThumb(){const keep={showHand:G.showHand,showCan:G.showCan,showPerson:G.showPerson}; try{G.showHand=false; G.showCan=false; G.showPerson=false; build(); renderer.render(scene,camera); const src=renderer.domElement, c=document.createElement('canvas'), w=360, h=Math.round(w*src.height/src.width);
-  c.width=w; c.height=h; c.getContext('2d').drawImage(src,0,0,w,h); return c.toDataURL('image/jpeg',0.75);}catch(e){return null;}
-  finally{Object.assign(G,keep); build();}} /* aperçus sans main, canette ni silhouette */
+function snapThumb(){const keep={showHand:G.showHand,showCan:G.showCan,showPerson:G.showPerson}, ang=spinAngle;
+  try{G.showHand=false; G.showCan=false; G.showPerson=false; spinAngle=0; build();
+    /* cadrage propre à l'aperçu : vue 3/4 avant, la PLV et ses cotes remplissent la vignette (format de la carte), quelle que soit la vue à l'écran */
+    const src=renderShot([-0.62,0.38,1],720,450,false), c=document.createElement('canvas'); c.width=480; c.height=300; c.getContext('2d').drawImage(src,0,0,480,300); return c.toDataURL('image/jpeg',0.8);}
+  catch(e){try{renderer.render(scene,camera); const src=renderer.domElement, c=document.createElement('canvas'), w=360, h=Math.round(w*src.height/src.width); c.width=w; c.height=h; c.getContext('2d').drawImage(src,0,0,w,h); return c.toDataURL('image/jpeg',0.75);}catch(e2){return null;}}
+  finally{Object.assign(G,keep); spinAngle=ang; build();}} /* aperçus sans main, canette ni silhouette */
 function visImages(V){const out=[]; (V.decals||[]).forEach(v=>{if(v&&v.url) out.push(['decal',v]);}); Object.entries(V).forEach(([k,v])=>{if(v&&v.url) out.push([k,v]);}); (V.covers||[]).forEach((v,i)=>{if(v&&v.url) out.push(['covers.'+i,v]);}); return out;}
 function visMeta(V){const m={}; Object.entries(V).forEach(([k,v])=>{if(k==='decals') m.decals=(v||[]).map(d=>Object.assign({},d,{url:undefined})); else if(k==='covers') m.covers=(v||[]).map(c=>({id:c.id,name:c.name,fit:c.fit,spine:c.spine,spineUrl:c.spineUrl,spineW:c.spineW})); else if(v&&typeof v==='object'&&v.url) m[k]={id:v.id,name:v.name,fit:v.fit,alpha:v.alpha}; else m[k]=v;}); return m;}
 async function svWrite(id,name){
