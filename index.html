@@ -608,7 +608,7 @@ aside{overflow:visible}.stephead{padding:15px 18px 9px}.stephead h2{font-size:19
 @media(min-width:881px) and (max-width:1450px){.topbar:has(#quickSave:not([hidden])) .tl{display:none}.topbar:has(#quickSave:not([hidden])) .cursim{flex:1;min-width:0}}
 .topbar .cursim{overflow:hidden}.topbar .curSave{flex:none}.topbar #simSel{flex:1}.topbar #simSel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style><header class="topbar">
-  <div class="brand" title="Atelier PLV · v. 21/12 · 22h30"><div class="emblem"><svg width="35" height="35" viewBox="0 0 32 32"><path fill="#2358ed" d="M1 7 15 0l15 7-14 7z"/><path fill="#153dba" d="m1 11 13 6v15L1 25z"/><path fill="#467cff" d="m18 17 12-6v14l-12 7z"/></svg></div><h1>Atelier PLV</h1></div>
+  <div class="brand" title="Atelier PLV · v. 21/12 · 22h50"><div class="emblem"><svg width="35" height="35" viewBox="0 0 32 32"><path fill="#2358ed" d="M1 7 15 0l15 7-14 7z"/><path fill="#153dba" d="m1 11 13 6v15L1 25z"/><path fill="#467cff" d="m18 17 12-6v14l-12 7z"/></svg></div><h1>Atelier PLV</h1></div>
   <label class="cursim" title="Passer d'une simulation enregistrée à l'autre"><span class="lab">Projet</span><select id="simSel" aria-label="Simulation affichée"></select><span class="curSave" id="curSave" hidden></span></label>
   <span class="sp"></span>
   <div class="histbtns" role="group" aria-label="Historique" style="display:flex;gap:6px"><button type="button" class="tb icon" id="undoBtn" title="Annuler (Ctrl+Z)" aria-label="Annuler" disabled><svg viewBox="0 0 16 16"><path d="M5.5 3.5L2 7l3.5 3.5M2.5 7H10a4 4 0 010 8H8"/></svg></button><button type="button" class="tb icon" id="redoBtn" title="Rétablir (Ctrl+Maj+Z)" aria-label="Rétablir" disabled><svg viewBox="0 0 16 16"><path d="M10.5 3.5L14 7l-3.5 3.5M13.5 7H6a4 4 0 000 8h2"/></svg></button></div>
@@ -841,7 +841,7 @@ function comptoirBays(P){
 const MODELS={};
 const F_=(k,label,min,max,step,u,help)=>({k,label,min,max,step,u,help});
 const CATS={
-  comptoir:{label:'Comptoir',models:[['comptoir-bois'],['comptoir-carton'],['porteflyer-30'],['assemblage-decoupe']]},
+  comptoir:{label:'Comptoir',models:[['comptoir-bois'],['comptoir-carton'],['boite-fond-auto'],['porteflyer-30'],['assemblage-decoupe']]},
   tourniquet:{label:'Tourniquet',models:[['tourniquet-bois'],['tourniquet-metal'],['tourniquet-1001'],['tourniquet-moulinet'],['tourniquet-paniers']]},
   stoprayon:{label:'Stop pile pliant',models:[['stoprayon-carte']]},
   silhouette:{label:'Silhouette de table',models:[['silhouette-table']]},
@@ -2248,6 +2248,94 @@ MODELS['stoprayon-carte']={
   }
 };
 
+/* ---------- Boîte avec fond automatique (tracé Vasseur « Astro Allan ») : ceinture 4 faces + patte de collage, joues doublées, dos replié en fronton puis en doublure, fond à montage automatique ---------- */
+MODELS['boite-fond-auto']={
+  cat:'comptoir', label:'Boîte avec fond automatique', desc:'Boîte carton pliée : façade à encoche, joues doublées, fronton découpé dans le dos, fond automatique',
+  defaults:{W:16.1,D:22.1,H:21.6,Hd:10.8,t:1.5,oW:9.1,oB:5.9,oH:5.15,oR:1.4,tete:null,rabI:21.5,colInt:'',colV:'#C9CBCD',pose:'plat',colle:'G',
+    book:'custom',bw:150,bh:210,bt:18,auto:true,qty:10,mat_carton:'cn-E'},
+  parts:[{key:'carton',label:'Carton',short:'carton',use:'panel'}],
+  slots:[{key:'fronton',label:'Fronton',sub:'face avant, découpe comprise',short:'fronton'},{key:'dosI',label:'Dos – intérieur',sub:'doublure côté livres, sous le fronton',short:'dos int.'},{key:'facade',label:'Façade',sub:'avant de la boîte',short:'façade'},{key:'joueG',label:'Joue gauche',sub:'extérieur',short:'joue g.'},{key:'joueD',label:'Joue droite',sub:'extérieur (reprend la gauche si vide)',short:'joue dr.'},{key:'dosV',label:'Dos – extérieur',sub:'vu de derrière, jusqu\'en haut',short:'dos ext.'},{key:'fondV',label:'Fond – dessous',sub:'facultatif, avant de la boîte en haut',short:'dessous'}],
+  structure(ui){
+    ui.group('Boîte (hors-tout)',[F_('W','Largeur',6,60,0.1,'cm'),F_('D','Profondeur',5,60,0.1,'cm'),F_('H','Hauteur de la boîte',5,80,0.1,'cm'),F_('t','Épaisseur du carton',0.8,5,0.1,'mm','Cannelure E ≈ 1,5 mm.')]);
+    ui.group('Encoche de la façade',[F_('oW','Largeur en haut',0,60,0.1,'cm','0 = façade pleine.'),F_('oB','Largeur en bas',0,60,0.1,'cm'),F_('oH','Hauteur du seuil',0.5,60,0.1,'cm','Du sol au bas de l\'encoche.'),F_('oR','Arrondis',0.1,6,0.1,'cm')]);
+    ui.group('Dos',[F_('Hd','Hauteur du fronton',0,60,0.1,'cm','Au-dessus de la boîte, sans la découpe qui dépasse.'),F_('rabI','Doublure intérieure du dos',0,80,0.1,'cm','Suite du fronton, qui redescend dans la boîte.')]);
+    const g=ui.group('Montage et livres',[]); ui.choice(g,'pose',[['plat','Livres à plat, en pile'],['debout','Livres debout, de face']]); ui.choice(g,'colle',[['G','Patte collée à gauche'],['D','Patte collée à droite']]);
+    const cg=ui.group('Couleurs',[]); [['colInt','Doublure des joues (imprimée)'],['colV','Verso du carton']].forEach(([k,lab])=>{const P=curP(), w=document.createElement('div'); w.style.cssText='display:flex;align-items:center;gap:8px;padding:6px 16px;font-size:13px';
+      const l=document.createElement('label'); l.textContent=lab; l.style.flex='1'; l.htmlFor='f-'+k; const c=document.createElement('input'); c.type='color'; c.id='f-'+k; c.value=P[k]||'#ffffff'; c.addEventListener('input',()=>{curP()[k]=c.value; changed();}); w.append(l,c); cg.appendChild(w);});
+  },
+  specs:P=>[['Principe','boîte carton pliée, fond à montage automatique'],['Hors-tout L × P',`${fmt(P.W)} × ${fmt(P.D)} cm`],['Hauteur boîte / dos',`${fmt(P.H)} / ${fmt(P.H+0.15+P.Hd)} cm`],['Carton',`ép. ${fmt(P.t)} mm`],['Livres',bookLabel(P)+(P.pose==='debout'?', debout':', à plat')]],
+  build(P,G,K,V){
+    const M=K.part(P,'carton'), t=Math.max(P.t,0.5)/10, t2=2*t, W=P.W, D=P.D, H=P.H, Hb=H+0.15, HT=Hb+Math.max(0,P.Hd), r=t, rc=t*0.6, core=new THREE.Group(), parts=[];
+    const lam=o=>new THREE.MeshLambertMaterial(o), clampM=tx=>{const q=tx.clone(); q.needsUpdate=true; q.wrapS=q.wrapT=THREE.ClampToEdgeWrapping; return lam({map:q});}, vis=(s,w,h)=>{const x=s&&K.tex(s,w,h); return x?clampM(x):null;};
+    const BL=lam({color:M.top&&M.top.color?M.top.color.getHex():0xF6F5F1}), VER=lam({color:new THREE.Color(P.colV||'#C9CBCD')}), INT=P.colInt?lam({color:new THREE.Color(P.colInt)}):BL, TR=lam({color:0xA58A66});
+    const V3=(x,y,d)=>new THREE.Vector3(x,y,-d), poly=p=>{const s=new THREE.Shape(); p.forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y)); s.closePath(); return s;};
+    /* panneau : contour (a,y), épaisseur t. face0 = face locale z=0, face1 = z=t ; tranche cannelée seulement si chant */
+    const pan=(sp,m0,m1,uv,chant)=>{const g=new THREE.ExtrudeGeometry(sp,{depth:t,bevelEnabled:false,curveSegments:16}), w=K.woodExtrude(g,t,M), a=g.groups[0], b=g.groups[1], h=a.count/2, u=g.attributes.uv, p=g.attributes.position;
+      for(let k=a.start;k<a.start+a.count;k++){const q=uv(p.getX(k),p.getY(k)); u.setXY(k,q[0],q[1]);} u.needsUpdate=true; g.clearGroups(); g.addGroup(a.start,h,0); g.addGroup(a.start+h,h,1); if(chant) g.addGroup(b.start,b.count,2);
+      const o=new THREE.Mesh(g,[m0,m1,w[1]]); core.add(o); return o;};
+    const crease=K._plF||(K._plF=new THREE.LineBasicMaterial({color:0xDfe6f2,transparent:true,opacity:0.45})), lineP=K._plL||(K._plL=new THREE.LineBasicMaterial({color:0xBDB9B0}));
+    const seg=(pts,m)=>{const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pts.flatMap(v=>[v.x,v.y,v.z]),3)); core.add(new THREE.LineSegments(g,m));};
+    const jgS=V.joueG||V.joueD, jdS=V.joueD||V.joueG, fa=vis(V.facade,W,H)||BL, jG=vis(jgS,D,H)||BL, jD=vis(jdS,D,H)||BL, dv=vis(V.dosV,W,HT)||BL;
+    const T=Array.isArray(P.tete)&&P.tete.length>2&&P.Hd>0.5?P.tete:null, hT=T?Math.max(0,...T.map(q=>q[1])):0, HF=HT+hT, fr=vis(V.fronton,W,HF-Hb)||BL, di=vis(V.dosI,W-0.3,Math.max(1,P.rabI))||(P.colInt?INT:BL);
+    const uF=x=>x/W, vY=y=>y/H, GL=P.colle!=='D';
+    /* façade à encoche : contour réellement coupé */
+    { const c=W/2, a=Math.min(P.oW,W-2)/2, b=Math.min(P.oB/2,W/2-0.8), y0=Math.min(P.oH,H-1), R=Math.min(P.oR,(H-y0)/2.2), s=new THREE.Shape();
+      s.moveTo(r,0); s.lineTo(W-r,0); s.lineTo(W-r,H);
+      if(P.oW>0.5){ const e=Math.min(R,W/2-r-a), f=Math.min(R,b); s.lineTo(c+a+e,H); s.quadraticCurveTo(c+a+0.12,H,c+a,H-R); s.lineTo(c+b,y0+R); s.quadraticCurveTo(c+b-0.12,y0,c+b-f,y0); s.lineTo(c-b+f,y0); s.quadraticCurveTo(c-b+0.12,y0,c-b,y0+R); s.lineTo(c-a,H-R); s.quadraticCurveTo(c-a-0.12,H,c-a-e,H); }
+      s.lineTo(r,H); s.closePath(); const o=pan(s,VER,fa,(x,y)=>[uF(x),vY(y)],true); o.position.z=-t;
+      { const g=o.geometry, p=g.attributes.position, b=g.groups[2]; for(let k=b.start;k<b.start+b.count;k+=3){const q=[0,1,2].map(j=>[p.getX(k+j),p.getY(k+j)]); if(q.every(v=>v[0]<r+1e-3)||q.every(v=>v[0]>W-r-1e-3)||q.every(v=>v[1]<1e-3)) for(let j=1;j<3;j++) p.setXYZ(k+j,p.getX(k),p.getY(k),p.getZ(k));} } /* côtés et bas = plis : pas de tranche */ }
+    const rect=(a,b,c,d)=>poly([[a,c],[b,c],[b,d],[a,d]]);
+    /* joues : extérieur + doublure repliée jusqu'au fond */
+    const top=[]; for(let k=0;k<=6;k++){const n=k/6*Math.PI/2; top.push({s:rc-rc*Math.cos(n),n:rc*Math.sin(n),ns:-Math.cos(n),nn:Math.sin(n),g:0});} top.push({s:t,n:rc,ns:0,nn:1,g:0},{s:t,n:rc,ns:0,nn:1,g:1}); for(let k=6;k>=0;k--){const n=k/6*Math.PI/2; top.push({s:t2-rc+rc*Math.cos(n),n:rc*Math.sin(n),ns:Math.cos(n),nn:Math.sin(n),g:1});}
+    const arc=[]; for(let k=0;k<=8;k++){const n=k/8*Math.PI/2, o={s:r-r*Math.cos(n),n:r*Math.sin(n),ns:-Math.cos(n),nn:Math.sin(n)}; if(k<=4) arc.push(Object.assign({g:0},o)); if(k>=4) arc.push(Object.assign({g:1},o));}
+    [0,1].forEach(i=>{ const out=i?1:-1, xo=i?W:0, jm=i?jD:jG, uJ=d=>i?d/D:1-d/D, S=new THREE.Vector3(-out,0,0), col=i?!GL:GL, d1=col?D-t:D-r;
+      const o=pan(rect(r,d1,0,H-rc),i?VER:jm,i?jm:VER,(d,y)=>[uJ(d),vY(y)],false); o.rotation.y=Math.PI/2; o.position.x=i?W-t:0;
+      const l=pan(rect(t+0.1,D-t2-0.02,0.05,H-rc),INT,INT,()=>[0.5,0.5],true); l.rotation.y=Math.PI/2; l.position.x=i?W-t2:t;
+      foldStrip(core,V3(xo,H-rc,t+0.1),V3(xo,H-rc,D-t2),S,new THREE.Vector3(0,1,0),top,[jm,INT,TR],p=>[uJ(-p.z),Math.min(0.999,vY(p.y))]);
+      seg([V3(xo-out*(t2+0.012),Math.max(1,H-9.27),t+0.1),V3(xo-out*(t2+0.012),Math.max(1,H-9.27),D-t2)],crease); /* rainage à mi-hauteur de la doublure */
+      foldStrip(core,V3(xo,0,r),V3(xo,H,r),S,new THREE.Vector3(0,0,1),arc,[jm,fa,VER],(p,g)=>g===0?[uJ(-p.z),vY(p.y)]:[uF(p.x),vY(p.y)],true);
+      if(!col) foldStrip(core,V3(xo,0,D-r),V3(xo,H,D-r),S,new THREE.Vector3(0,0,-1),arc,[jm,dv,VER],(p,g)=>g===0?[uJ(-p.z),vY(p.y)]:[1-p.x/W,p.y/HT],true);
+      parts.push({m:D*H*t2*M.rho,y:H/2,d:D/2}); });
+    /* dos : couche arrière, percée par la découpe du fronton ; bords coupés au-dessus de la boîte */
+    const xa=GL?0:r, xb=GL?W-r:W, uB=(x,y)=>[1-x/W,y/HT], Tp=T?T.map(([u,h])=>[Math.max(0.01,Math.min(0.99,u))*W,h]).sort((p,q)=>0):null;
+    if(HT>Hb+0.3){ pan(rect(xa,xb,0,Hb),dv,VER,uB,false).position.z=-D; if(GL||!GL){const e=GL?[0,0.04]:[W-0.04,W]; pan(rect(e[0],e[1],0,Hb),dv,VER,uB,true).position.z=-D;}
+      const pt=[[0,Hb],[W,Hb],[W,HT-rc]]; if(Tp){pt.push([Tp[Tp.length-1][0],HT-rc]); Tp.slice().reverse().forEach(([x,h])=>{if(h>0.4) pt.push([x,HT-(h-0.35)]);}); pt.push([Tp[0][0],HT-rc]);} pt.push([0,HT-rc]);
+      const bk=pan(poly(pt),dv,VER,uB,true); bk.position.z=-D;
+      /* fronton : le dos redescend devant, la tête se dresse au-dessus du pli */
+      const ft=[[0,Hb],[W,Hb],[W,HT-rc]]; if(Tp){ft.push([Tp[Tp.length-1][0],HT-rc]); Tp.slice().reverse().forEach(([x,h])=>ft.push([x,HT+Math.max(-rc,h)])); ft.push([Tp[0][0],HT-rc]);} ft.push([0,HT-rc]);
+      const fp=pan(poly(ft),VER,fr,(x,y)=>[uF(x),(y-Hb)/(HF-Hb)],true); fp.position.z=-(D-t);
+      (Tp?[[0,Tp[0][0]],[Tp[Tp.length-1][0],W]]:[[0,W]]).forEach(([a,b])=>{if(b-a>0.1) foldStrip(core,V3(a+0.005,HT-rc,D),V3(b-0.005,HT-rc,D),new THREE.Vector3(0,0,1),new THREE.Vector3(0,1,0),top,[dv,fr,TR],(p,g)=>g===0?uB(p.x,Math.min(p.y,HT-0.01)):[uF(p.x),(Math.min(p.y,HF)-Hb)/(HF-Hb)]);});
+      seg([V3(0,Hb,D+0.012),V3(W,Hb,D+0.012),V3(0,Hb,D-t2-0.012),V3(W,Hb,D-t2-0.012)],crease);
+    } else pan(rect(xa,xb,0,H),dv,VER,uB,true).position.z=-D;
+    /* doublure du dos, coins du bas arrondis */
+    const RI=Math.min(P.rabI,Hb-t); if(RI>0.5){ const a=t2+0.02, b=W-t2-0.02, y0=Hb-RI, R=Math.min(4,RI/2,(b-a)/3), s=new THREE.Shape(); s.moveTo(a,Hb); s.lineTo(a,y0+R); s.quadraticCurveTo(a+R*0.05,y0+R*0.05,a+R,y0); s.lineTo(b-R,y0); s.quadraticCurveTo(b-R*0.05,y0+R*0.05,b,y0+R); s.lineTo(b,Hb); s.closePath();
+      pan(s,VER,di,(x,y)=>[(x-0.15)/(W-0.3),Math.max(0,1-(Hb-y)/P.rabI)],true).position.z=-(D-t); const yc=Hb-8.75; if(yc>y0+1) seg([V3(a,yc,D-t2-0.012),V3(b,yc,D-t2-0.012)],crease); }
+    /* fond automatique : volets collés, à plat une fois la boîte ouverte */
+    const fv=vis(V.fondV,W,D); K.box(core,0.01,W-0.01,-0.01,t,-D+0.01,-0.01,[VER,VER,lam({color:VER.color.clone().multiplyScalar(0.86)}),fv||BL,VER,VER],null);
+    if(!fv){const e=-0.02; seg([V3(0,e,0),V3(W/2,e,W/2),V3(W,e,0),V3(W/2,e,W/2),V3(0,e,D),V3(W/2,e,D-W/2),V3(W,e,D),V3(W/2,e,D-W/2),V3(W/2,e,W/2),V3(W/2,e,D-W/2)],lineP);}
+    parts.push({m:W*(HT*2+H+D*2)*t*M.rho,y:H*0.6,d:D*0.7});
+    if(!V.joueG&&!V.joueD&&!V.facade){const o=0.012; seg([V3(-o,0,r),V3(-o,H,r),V3(W+o,0,r),V3(W+o,H,r),V3(-o,H,r),V3(-o,H,D-r),V3(W+o,H,r),V3(W+o,H,D-r),V3(-o,0,D),V3(-o,Hb,D),V3(W+o,0,D),V3(W+o,Hb,D),V3(0,0,-o),V3(W,0,-o)],lineP);}
+    /* livres */
+    const Wi=W-2*t2, Di=D-t-t2, bw=P.bw/10, bh=P.bh/10, bt=P.bt/10, st=P.pose==='debout', books=new THREE.Group(); books.visible=G.showBooks; books.userData.isBooks=true; core.add(books);
+    const nP=Math.max(1,Math.floor((Wi+0.3)/(bw+0.3)+1e-6)), cap=Math.max(0,Math.floor((st?Di:H-t)/bt+1e-6)), per=P.auto?cap:Math.min(P.qty|0,Math.floor((st?Di:HT)/bt)), clash=bw>Wi+0.05||(!st&&bh>Di+0.05);
+    const rs=m=>{if(!m||!m.map) return m; K._rs=K._rs||new Map(); if(!K._rs.has(m)){const c=m.clone(); c.map=m.map.clone(); c.map.needsUpdate=true; c.map.center.set(.5,.5); c.map.rotation=Math.PI/2; K._rs.set(m,c);} return K._rs.get(m);};
+    for(let p=0;p<nP;p++){const x0=W/2-(nP*bw+(nP-1)*0.3)/2+p*(bw+0.3); for(let i=0;i<per;i++){const f=K.bookFace(i+p*3,bw,bh);
+      if(st) K.box(books,x0,x0+bw,t+0.02,t+bh,-(D-t2-0.03-i*bt),-(D-t2-0.03-(i+1)*bt+0.04),clash?K.mat.clash:f,K.mat.bookEdge);
+      else K.box(books,x0,x0+bw,t+0.02+i*bt,t+(i+1)*bt-0.02,-Math.max(D-t2-0.05,t+0.05+bh),-Math.max(D-t2-0.05,t+0.05+bh)+bh,clash?K.mat.clash:[PAGES.v,rs(f[1]),f[4],f[5],PAGES.v,PAGES.v],K.mat.bookEdge);}
+      if(per) parts.push({m:bw*bh*bt*per*0.75,y:t+(st?bh/2:per*bt/2),d:D/2});}
+    let mt=0,cy=0,cd=0; parts.forEach(p=>{mt+=p.m;cy+=p.m*p.y;cd+=p.m*p.d;}); cy/=mt||1; cd/=mt||1; const back=Math.atan2(D-cd,cy)*180/Math.PI, fwd=Math.atan2(cd,cy)*180/Math.PI;
+    const sz=Math.max(1.6,Math.max(W,D,HF)/24), o=sz*1.6, dims=new THREE.Group(); dims.userData.isDims=true; dims.visible=G.showDims; core.add(dims);
+    K.dim(dims,[0,0,o],[W,0,o],[0,0,1],fmt(W)+' cm',[W/2,0,o+sz*1.4],sz); K.dim(dims,[W+o,0,0],[W+o,0,-D],[1,0,0],fmt(D)+' cm',[W+o+sz*2.6,0,-D/2],sz);
+    K.dim(dims,[-o,0,-D],[-o,HF,-D],[1,0,0],fmt(HF)+' cm',[-o-sz*2.6,HF/2,-D],sz); if(G.dimsDetail!==false) K.dim(dims,[W+o*0.6,0,0],[W+o*0.6,H,0],[0,0,1],'boîte '+fmt(H),[W+o*0.6+sz*2.4,H/2,0],sz*0.8);
+    const al=[]; if(bw>Wi+0.05) al.push(`Livres trop larges : ${fmt(bw)} cm pour ${fmt(Wi)} cm entre les joues doublées.`); if(!st&&bh>Di+0.05) al.push(`Livres trop longs à plat : ${fmt(bh)} cm pour ${fmt(Di)} cm de profondeur utile.`);
+    if(!P.auto&&(P.qty|0)>cap) al.push(st?`Seulement ${cap} livres tiennent debout.`:`La pile dépasse de la boîte au-delà de ${cap} livres.`); if(back<15) al.push(`Bascule arrière dès ${Math.round(back)}°.`);
+    return {core,fill:{per,cap,facings:nP,total:per*nP,unit:'pile',units:'Piles'},slotSizes:{fronton:[W,Math.max(1,HF-Hb)],dosI:[W-0.3,Math.max(1,P.rabI)],facade:[W,H],joueG:[D,H],joueD:[D,H],dosV:[W,HT],fondV:[W,D],covers:[bw,bh]},
+      bounds:{x0:0,x1:W,z0:-D,z1:0,yBase:0,Htot:HF},pad:{right:o+sz*5+6,left:o+sz*3+6,front:o+4},
+      kv:[['Hors-tout L × P × H',`${fmt(W)} × ${fmt(D)} × ${fmt(HF)}`,true],['Intérieur L × P',`${fmt(Wi)} × ${fmt(Di)}`],['Livres / pile',`${per} <small>max ${cap}</small>`],['Volumes',`${per*nP}`],['Poids chargé',`${fmt(mt/1000)} kg`],['Bascule arr./av.',`${Math.round(back)}° / ${Math.round(fwd)}°`]],
+      measures:[['Hors-tout',`${fmt(W)} × ${fmt(D)} × ${fmt(HF)} cm`],['Boîte',`${fmt(H)} cm de haut, seuil de façade ${fmt(P.oH)} cm`],['Intérieur',`${fmt(Wi)} × ${fmt(Di)} cm`],['Fronton',`${fmt(P.Hd)} cm${T?` + découpe ${fmt(hT)} cm`:''}`],['Fond','automatique, volets pré-collés']],alerts:al};
+  }
+};
+
 /* ---------- Assemblage sur mesure : PLV décrite pièce par pièce dans la simulation (contour, position, visuels) ---------- */
 MODELS['assemblage-decoupe']={
   cat:'comptoir', label:'Assemblage sur mesure', desc:'PLV décrite pièce par pièce (contours relevés sur le tracé)',
@@ -2684,7 +2772,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}};
 const curP=()=>ST.P[ST.type], G=ST.G;
 
 /* Visuels : images importées (mémorisées dans le navigateur via IndexedDB) */
-const VIS={'assemblage-decoupe':{covers:[]},'silhouette-table':{covers:[]},'tourniquet-moulinet':{covers:[],frontonSame:true},'tourniquet-paniers':{covers:[],frontonSame:true},'tourniquet-1001':{covers:[],frontonSame:true},'tourniquet-hannecke-u':{covers:[]},'tourniquet-metal':{covers:[],frontonSame:true},'stoprayon-carte':{covers:[]},'colonne-jade-4':{covers:[]},'porteflyer-30':{covers:[]},'colonne-xd-4':{covers:[]},'comptoir-bois':{covers:[],decals:[]},'comptoir-carton':{covers:[],decals:[]},'tourniquet-bois':{covers:[],frontonSame:true}};
+const VIS={'boite-fond-auto':{covers:[]},'assemblage-decoupe':{covers:[]},'silhouette-table':{covers:[]},'tourniquet-moulinet':{covers:[],frontonSame:true},'tourniquet-paniers':{covers:[],frontonSame:true},'tourniquet-1001':{covers:[],frontonSame:true},'tourniquet-hannecke-u':{covers:[]},'tourniquet-metal':{covers:[],frontonSame:true},'stoprayon-carte':{covers:[]},'colonne-jade-4':{covers:[]},'porteflyer-30':{covers:[]},'colonne-xd-4':{covers:[]},'comptoir-bois':{covers:[],decals:[]},'comptoir-carton':{covers:[],decals:[]},'tourniquet-bois':{covers:[],frontonSame:true}};
 const curV=()=>VIS[ST.type]||(VIS[ST.type]={covers:[]});
 const IDB={
   db:null,
