@@ -502,7 +502,7 @@ input[type=range]::-moz-range-progress{background:var(--accent)}
 </style>
 
 <header class="topbar">
-  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.8l5.5 3.1v6.2L8 14.2l-5.5-3.1V4.9z"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2"/></svg></span><h1>Configurateur PLV</h1><span class="appver" title="Version du configurateur">v. 17/12 · 20h00</span></div>
+  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.8l5.5 3.1v6.2L8 14.2l-5.5-3.1V4.9z"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2"/></svg></span><h1>Configurateur PLV</h1><span class="appver" title="Version du configurateur">v. 21/12 · 22h00</span></div>
   <label class="cursim" title="Passer d'une simulation enregistrée à l'autre"><span class="lab">Simulation</span><select id="simSel" aria-label="Simulation affichée"></select><span class="curSave" id="curSave" hidden></span></label>
   <span class="sp"></span>
   <div class="histbtns" role="group" aria-label="Historique" style="display:flex;gap:6px"><button type="button" class="tb icon" id="undoBtn" title="Annuler (Ctrl+Z)" aria-label="Annuler" disabled><svg viewBox="0 0 16 16"><path d="M5.5 3.5L2 7l3.5 3.5M2.5 7H10a4 4 0 010 8H8"/></svg></button><button type="button" class="tb icon" id="redoBtn" title="Rétablir (Ctrl+Maj+Z)" aria-label="Rétablir" disabled><svg viewBox="0 0 16 16"><path d="M10.5 3.5L14 7l-3.5 3.5M13.5 7H6a4 4 0 000 8h2"/></svg></button></div>
@@ -1014,17 +1014,26 @@ const FLUTE_BY=Object.fromEntries(FLUTES.map(f=>[f[0],{id:f[0],label:f[1],t:f[2]
 MODELS['comptoir-carton']={
   cat:'comptoir', label:'Comptoir carton', desc:'Bac carton ondulé, joues inclinées, dos-fronton', orient:true, fams:['Carton ondulé'],
   defaults:{W:30,Dp:20,N:1,stepH:8,Hf:8,Hs:18,Hb:42,Hsoc:0,backR:2,F:1,divH:6,sepOn:false,sepMode:'equal',sepPos:[],t:4.5,
-    book:'poche',bw:110,bh:178,bt:18,orient:'face',auto:true,qty:6,mat_caisson:'cn-EB',mat_dos:'cn-EB',mat_sep:'cn-EB',dosVerso:'idem'},
+    book:'poche',bw:110,bh:178,bt:18,orient:'face',auto:true,qty:6,mat_caisson:'cn-EB',mat_dos:'cn-EB',mat_sep:'cn-EB',dosVerso:'idem',
+    plDos:'plis',plJoue:'double',plFac:'rapportee',colInt:'',rabF:0,rabH:0,fauxDos:0,dosRab:0,colDos:''},
   parts:[{key:'caisson',label:'Bac : fonds, façades, joues',short:'bac',use:'panel'},{key:'dos',label:'Dos-fronton',short:'dos',use:'panel'}],
-  slots:[{key:'fronton',label:'Dos-fronton',sub:'face avant du dos',short:'fronton'},{key:'dosV',label:'Dos – face arrière',sub:'extérieur du dos + verso du fronton (facultatif)',short:'dos arrière'},{key:'trottoir',label:'Façade',sub:'avant du bac',short:'façade'},{key:'joues',label:'Joues',sub:'les deux côtés, ou la droite si la gauche est remplie',short:'joues'},{key:'jouesG',label:'Joue gauche',sub:'facultatif, vue de l\'extérieur',short:'joue gauche'},{key:'jouesI',label:'Joue droite – intérieur',sub:'facultatif : face côté livres (doublure repliée), même cadrage que la joue',short:'joue dr. int.'},{key:'jouesIG',label:'Joue gauche – intérieur',sub:'facultatif : face côté livres, même cadrage que la joue gauche',short:'joue g. int.'}],
+  slots:[{key:'fronton',label:'Dos-fronton',sub:'face avant du dos',short:'fronton'},{key:'dosV',label:'Dos – face arrière',sub:'extérieur du dos + verso du fronton (facultatif)',short:'dos arrière'},{key:'trottoir',label:'Façade',sub:'avant du bac',short:'façade'},{key:'joues',label:'Joues',sub:'les deux côtés, ou la droite si la gauche est remplie',short:'joues'},{key:'jouesG',label:'Joue gauche',sub:'facultatif, vue de l\'extérieur',short:'joue gauche'},{key:'jouesI',label:'Joue droite – intérieur',sub:'facultatif : face côté livres (doublure repliée), même cadrage que la joue',short:'joue dr. int.'},{key:'jouesIG',label:'Joue gauche – intérieur',sub:'facultatif : face côté livres, même cadrage que la joue gauche',short:'joue g. int.'},{key:'calage',label:'Faux dos (calage)',sub:'facultatif : panneau plié devant le dos, côté livres',short:'faux dos'},{key:'rabG',label:'Fronton – rabat gauche',sub:'facultatif : retour plié vers l\'arrière',short:'rabat g.'},{key:'rabD',label:'Fronton – rabat droit',sub:'facultatif : retour plié vers l\'arrière',short:'rabat dr.'}],
   structure(ui){
     const P=curP(), f=FLUTE_BY[(CAT_BY[P.mat_caisson]||{}).flute]||FLUTE_BY.EB;
     const c=ui.group('Carton',[]);
     const n=document.createElement('p'); n.className='note'; n.style.margin='10px 16px'; n.textContent=`Cannelure ${f.label}, ${fmt(f.t)} mm — à choisir dans l'onglet Matériaux. Toutes les cotes saisies sont intérieures ; la façade est en double paroi repliée.`; c.appendChild(n);
-    ui.group('Bac (cotes intérieures)',[F_('W','Largeur intérieure',10,120,0.5,'cm'),F_('Dp','Profondeur intérieure par étage',5,60,0.5,'cm')]);
+    ui.group('Bac (cotes intérieures)',[F_('W','Largeur intérieure',10,120,0.5,'cm','Hors doublure : hors-tout = cette cote + 2 épaisseurs. Des joues doublées prennent encore 1 épaisseur de chaque côté.'),F_('Dp','Profondeur intérieure par étage',5,60,0.5,'cm')]);
     ui.group('Étages',[F_('N','Nombre d\'étages',1,6,1,'','Gradins : chaque étage a son fond et sa façade.'),F_('F','Facings par étage',1,8,1,'','Piles de livres côte à côte sur chaque marche, réparties sur la largeur.'),F_('stepH','Élévation entre étages',0,40,0.5,'cm','Hauteur de marche d\'un étage au suivant.')]);
     ui.group('Hauteurs',[F_('Hf','Façade de chaque étage',2,40,0.5,'cm','Depuis le dessus du fond de l\'étage.'),F_('Hs','Joues à l\'arrière',2,80,0.5,'cm','Les joues montent en pente de la façade jusqu\'à cette hauteur contre le dos.'),
       F_('Hb','Dos-fronton',5,150,0.5,'cm','Hauteur totale du dos depuis le dessus du fond du bas, fronton compris.'),F_('Hsoc','Socle sous le 1er étage',0,120,0.5,'cm','0 = comptoir. Au-delà : box posé au sol, façade, joues et dos descendent jusqu\'au sol.'),F_('backR','Arrondi des coins du fronton',0,15,0.5,'cm','0 = angles droits.')]);
+    const pg=ui.group('Plis et tranches (à lire sur le tracé)',[]);
+    ui.choice(pg,'plDos',[['plis','Dos / joues : 2 plis'],['collD','Pli à gauche, collé à droite'],['collG','Pli à droite, collé à gauche'],['chants','Pièces séparées (tranches visibles)']]);
+    ui.choice(pg,'plJoue',[['double','Haut des joues replié (doublées)'],['simple','Joues simples (tranche visible)']]);
+    ui.choice(pg,'plFac',[['plis','Façade / joues : plis'],['rapportee','Façade par-dessus les joues']]);
+    ui.group('Pièces pliées en plus',[F_('rabF','Rabats du fronton',0,10,0.1,'cm','Retours pliés vers l\'arrière sur les côtés du fronton. 0 = aucun.'),F_('rabH','Hauteur de ces rabats',0,80,0.1,'cm'),F_('dosRab','Rabat en haut du dos',0,60,0.1,'cm','Replié vers l\'intérieur : son côté imprimé se voit au-dessus des livres.'),F_('fauxDos','Faux dos : avancée',0,20,0.1,'cm','Panneau plié posé devant le dos, qui pousse les livres vers l\'avant. 0 = aucun.')]);
+    { const cg=ui.group('Impression visible à l\'intérieur',[]); [['colInt','Doublure des joues, façade et marches'],['colDos','Rabat du haut du dos']].forEach(([k,lab])=>{ const w=document.createElement('div'); w.style.cssText='display:flex;align-items:center;gap:8px;padding:6px 16px;font-size:13px';
+        const l=document.createElement('label'); l.textContent=lab; l.style.flex='1'; l.htmlFor='f-'+k; const c=document.createElement('input'); c.type='color'; c.id='f-'+k; c.value=P[k]||'#ffffff'; const b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent='Blanc';
+        c.addEventListener('input',()=>{curP()[k]=c.value; changed();}); b.addEventListener('click',()=>{curP()[k]=''; c.value='#ffffff'; changed();}); w.append(l,c,b); cg.appendChild(w); }); }
     const vg=ui.group('Dos du fronton',[]); ui.choice(vg,'dosVerso',[['idem','Comme le carton'],['kraft','Fronton : dos en kraft brut (au-dessus du bac)']]);
   },
   specs:P=>{const f=FLUTE_BY[(CAT_BY[P.mat_caisson]||{}).flute]||FLUTE_BY.EB, t=f.t/10, N=Math.max(1,P.N|0);
@@ -1044,66 +1053,109 @@ MODELS['comptoir-carton']={
     const Hs=MR?Math.max(1,+P.Hs||0):Math.max(P.Hs,hsMin, yk(N-1)+1), DT=Array.isArray(P.dosTop)&&P.dosTop.length>2?P.dosTop:null, Hb=DT?Hs+Math.max(...DT.map(q=>+q[1]||0)):Math.max(Hs,P.Hb);
     const core=new THREE.Group(), parts=[];
     const box=(x0,x1,y0,y1,d0,d1,mat,M)=>K.box(core,x0,x1,y0,y1,-d1,-d0,mat,M.edge,{parts,rho:M.rho});
-    const tm=K.img(V.trottoir,W,Hf-yJ);
-    if(B>0){ box(t,W-t,yJ,yJ+t,dF,Dtot-t,MC.top,MC);                        // fond du socle (au sol)
-      for(let k=0;k<N;k++) box(t,W-t,-B-t,-t,fl(k)[0],fl(k)[1],MC.top,MC); } // calage sous les marches
+    const tm=K.img(V.trottoir,W,Hf-yJ), PLN=new THREE.MeshLambertMaterial({color:MC.top.color?MC.top.color.getHex():0xF6F5F1,map:MC.top.map||null}) /* carton replié : jamais de tranche sur les petits côtés */, MAR=P.colInt?new THREE.MeshLambertMaterial({color:new THREE.Color(P.colInt)}):PLN; /* marches : même impression que l'intérieur */
+    if(B>0){ box(t,W-t,yJ,yJ+t,dF,Dtot-t,PLN,MC);                        // fond du socle (au sol)
+      for(let k=0;k<N;k++) box(t,W-t,-B-t,-t,fl(k)[0],fl(k)[1],PLN,MC); } // calage sous les marches
     for(let k=0;k<N;k++){const y=yk(k), [a,b]=rz(k), [c,d]=fl(k);
-      box(t,W-t,y-t,y,c,d,MC.top,MC);                                       // fond
-      if(MR){ if(k>0){const y0=yk(k-1), dz=b-a, dy=y-y0, L=Math.hypot(dz,dy), g=new THREE.BoxGeometry(W-2*t,L,t), m=new THREE.Mesh(g,MC.top); /* contremarche inclinée, comme sur le tracé */
+      box(t,W-t,y-t,y,c,d,MAR,MC);                                       // fond
+      if(MR){ if(k>0){const y0=yk(k-1), dz=b-a, dy=y-y0, L=Math.hypot(dz,dy), g=new THREE.BoxGeometry(W-2*t,L,t), m=new THREE.Mesh(g,MAR); /* contremarche inclinée, comme sur le tracé */
           m.position.set(W/2,(y0+y)/2-t/2,-(a+b)/2); m.rotation.x=-Math.atan2(dz,dy); core.add(m); const e=new THREE.LineSegments(new THREE.EdgesGeometry(g),MC.edge); e.position.copy(m.position); e.rotation.copy(m.rotation); core.add(e);
           parts.push({m:(W-2*t)*L*t*MC.rho,y:(y0+y)/2,d:(a+b)/2});}
-        if(k===0) box(0,W,yJ,y+Hf,a,b,tm?K.faces(MC.top,{4:tm}):MC.top,MC); continue; }
-      if(k>0) box(t,W-t,-t,y-t,c,d,MC.top,MC);                              // fermeture sous la marche
-      box(k===0?0:t,k===0?W:W-t,k===0?yJ:-t,k===0?y+Hf:y,a,b,k===0&&tm?K.faces(MC.top,{4:tm}):MC.top,MC);   // façade (rebord seulement au 1er étage ; au-dessus, contremarche à fleur du fond)
+        continue; }
+      if(k>0) box(t,W-t,-t,y-t,c,d,PLN,MC);                              // fermeture sous la marche
+      if(k>0) box(t,W-t,-t,y,a,b,MAR,MC);   // contremarche à fleur du fond
     }
-    // joues en pente : de Hf (avant) à Hs (arrière)
-    const WB=P.intBlanc?new THREE.MeshLambertMaterial({color:0xF1EFE9}):null; /* faces intérieures : carton blanc non couché, non imprimé */
-    [0,W-t].forEach((x,i)=>{ const jt=K.tex(i===0&&V.jouesG?V.jouesG:V.joues,Dtot-dF,Hs-yJ);
-      const sh=new THREE.Shape(); sh.moveTo(dF,yJ); sh.lineTo(dB,yJ); sh.lineTo(dB,Hs); sh.lineTo(dF,Hf); sh.lineTo(dF,yJ);
-      const geo=new THREE.ExtrudeGeometry(sh,{depth:t,bevelEnabled:false});
-      let mats=K.woodExtrude(geo,t,MC);
-      if(jt){const tx=jt.clone(); tx.needsUpdate=true; tx.wrapS=tx.wrapT=THREE.ClampToEdgeWrapping; const uv=geo.attributes.uv,pos=geo.attributes.position,g0=geo.groups[0];
-        for(let k=g0.start;k<g0.start+g0.count;k++) uv.setXY(k,i===0?1-(pos.getX(k)-dF)/(dB-dF):(pos.getX(k)-dF)/(dB-dF),(pos.getY(k)-yJ)/(Hs-yJ)); uv.needsUpdate=true; mats=[new THREE.MeshLambertMaterial({map:tx}),mats[1]];
-        const IS=i===0?(V.jouesIG||V.jouesI):(V.jouesI||V.jouesIG), it=IS?K.tex(IS,Dtot-dF,Hs-yJ):null, IM=it?(()=>{const q=it.clone(); q.needsUpdate=true; q.wrapS=q.wrapT=THREE.ClampToEdgeWrapping; return new THREE.MeshLambertMaterial({map:q});})():WB; /* face intérieure : visuel propre (même cadrage que la face extérieure) ou blanc */
-        if(IM){const h=g0.count/2, gS=geo.groups[1]; geo.clearGroups(); geo.addGroup(g0.start,h,i===0?0:2); geo.addGroup(g0.start+h,h,i===0?2:0); geo.addGroup(gS.start,gS.count,1); mats.push(IM);}} /* z=0 : extérieur à gauche, intérieur à droite */
-      const m=new THREE.Mesh(geo,mats); m.rotation.y=Math.PI/2; m.position.set(x,0,0); core.add(m);
-      const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo,20),MC.edge); e.rotation.copy(m.rotation); e.position.copy(m.position); core.add(e);
-      parts.push({m:(dB-dF)*((Hf+Hs)/2-yJ)*t*MC.rho,y:(Hs+yJ)/2,d:(dF+dB)/2});
+    /* ===== Enveloppe pliée. Lecture des tracés : dos, joues, fond et façade sont UNE feuille → pli arrondi, l'impression tourne, aucune tranche.
+       Haut des joues et de la façade : replié à 180° (doublure) → arrondi, aucune tranche. Vraies tranches : contour du fronton, bouts de la façade rapportée, bord collé du dos. */
+    const DBL=P.plJoue!=='simple', FP=P.plFac==='plis', tj=DBL?2*t:t, r=t, PL=[P.plDos!=='chants'&&P.plDos!=='collG',P.plDos!=='chants'&&P.plDos!=='collD'];
+    const d0=FP?0:t, LJ=Dtot-d0, HJ=Hs-yJ, HD=Hb-yJ, FD=Math.max(0,Math.min(+P.fauxDos||0,Di-1));
+    const lam=o=>new THREE.MeshLambertMaterial(o), clampM=tx=>{const q=tx.clone(); q.needsUpdate=true; q.wrapS=q.wrapT=THREE.ClampToEdgeWrapping; return lam({map:q});};
+    const INT=P.colInt?lam({color:new THREE.Color(P.colInt)}):null, WB=P.intBlanc?lam({color:0xF1EFE9}):null, DIN=DBL?(INT||PLN):(WB||MC.top); /* face vue de l'intérieur : la doublure repliée montre le côté imprimé */
+    const V3=(x,y,d)=>new THREE.Vector3(x,y,-d);
+    const lines=(pts,M)=>{const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pts.flatMap(v=>[v.x,v.y,v.z]),3)); core.add(new THREE.LineSegments(g,M.edge));};
+    /* plaque : contour [x,y], épaisseur t vers l'arrière ; faces avant/arrière et tranche au choix */
+    const plate=(sp,dFront,front,backM,side,uF,uB,vv)=>{const geo=new THREE.ExtrudeGeometry(sp,{depth:t,bevelEnabled:false,curveSegments:16}), w=K.woodExtrude(geo,t,MD), g0=geo.groups[0], gS=geo.groups[1], h=g0.count/2, uv=geo.attributes.uv, pos=geo.attributes.position;
+      for(let k=g0.start;k<g0.start+g0.count;k++){const bk=k<g0.start+h, fn=bk?uB:uF; if(fn) uv.setXY(k,fn(pos.getX(k)),vv(pos.getY(k)));} uv.needsUpdate=true;
+      geo.clearGroups(); geo.addGroup(g0.start,h,2); geo.addGroup(g0.start+h,h,0); if(side!==false) geo.addGroup(gS.start,gS.count,1);
+      const me=new THREE.Mesh(geo,[front||w[0],side||w[1],backM||w[0]]); me.position.z=-dFront-t; core.add(me); return me;};
+    const rect=(x0,x1,y0,y1)=>{const q=new THREE.Shape(); q.moveTo(x0,y0); q.lineTo(x1,y0); q.lineTo(x1,y1); q.lineTo(x0,y1); q.closePath(); return q;};
+    /* dos-fronton : matières des 2 faces (mêmes cadrages qu'avant) */
+    const vD=y=>(y-yJ)/HD, fm=K.img(V.fronton,W,HD); let bmD=null, uFr=fm?(x=>x/W):null, uBk=null;
+    if(P.dosVerso==='kraft'){ const ppc=8, cw=Math.max(8,Math.round(W*ppc)), chh=Math.max(8,Math.round(HD*ppc)), cv=document.createElement('canvas'); cv.width=cw; cv.height=chh; const x=cv.getContext('2d');
+      const kb=kraftBrut().map.image; x.fillStyle=x.createPattern(kb,'repeat'); x.save(); x.scale(ppc*30/kb.width,ppc*30/kb.height); x.fillRect(0,0,cw/(ppc*30/kb.width),chh/(ppc*30/kb.height)); x.restore();
+      const yS=Math.round((Hb-Hs)*ppc); x.fillStyle='#'+((MD.top&&MD.top.color)?MD.top.color.getHexString():'eceae5'); x.fillRect(0,yS,cw,chh-yS);
+      const tx=new THREE.CanvasTexture(cv); tx.anisotropy=8; bmD=lam({map:tx}); uBk=x=>x/W; }
+    else if(V.dosV){bmD=K.img(V.dosV,W,HD); uBk=x=>1-x/W;}
+    else if(fm){bmD=fm; uBk=x=>x/W;}
+    const bmO=bmD||MD.top, hx=[PL[0]?r:0,PL[1]?W-r:W];
+    { plate(rect(hx[0],hx[1],yJ,Hs),dB,fm,bmD,P.plDos==='chants'?null:(Hb>Hs+0.05?false:MD.top),uFr,uBk,vD);
+      if(P.plDos==='collD'||P.plDos==='collG'){const x0=P.plDos==='collD'?W-0.05:0; plate(rect(x0,x0+0.05,yJ,Hs-0.02),dB,fm,bmD,null,uFr,uBk,vD); } } /* bord collé : seule vraie tranche verticale du dos */
+    const RF=Math.max(0,+P.rabF||0), RH=RF>0?Math.max(0.5,Math.min(+P.rabH||0,Hb-Hs)):0;
+    if(Hb>Hs+0.05){ const sp=new THREE.Shape(), rr=Math.max(0,Math.min(+P.backR||0,W/2-0.01,Hb-Hs)), hr=RF>0?r:0;
+      if(hr){sp.moveTo(0,Hs+RH); sp.lineTo(hr,Hs+RH); sp.lineTo(hr,Hs); sp.lineTo(W-hr,Hs); sp.lineTo(W-hr,Hs+RH); sp.lineTo(W,Hs+RH);} else {sp.moveTo(0,Hs); sp.lineTo(W,Hs);}
+      if(DT) DT.slice().reverse().forEach(([u,h])=>sp.lineTo(Math.max(0,Math.min(1,+u))*W,Hs+Math.max(+h||0,RH))); /* découpe du fronton relevée sur le tracé */
+      else {sp.lineTo(W,Hb-rr); if(rr>0.05) sp.quadraticCurveTo(W,Hb,W-rr,Hb); else sp.lineTo(W,Hb); sp.lineTo(rr,Hb); if(rr>0.05) sp.quadraticCurveTo(0,Hb,0,Hb-rr); else sp.lineTo(0,Hb);}
+      sp.closePath(); const h=plate(sp,dB,fm,bmD,null,uFr,uBk,vD);
+      const e=new THREE.LineSegments(new THREE.EdgesGeometry(h.geometry,20),MD.edge); e.position.copy(h.position); core.add(e); }
+    parts.push({m:W*HD*t*MD.rho,y:(Hb+yJ)/2,d:dB+t/2});
+    /* façade du 1er étage : panneau avant + retour intérieur, haut replié */
+    const vF=y=>(y-yJ)/(Hf-yJ), rc=t*0.6, fMat=tm||MC.top, uX=x=>x/W;
+    plate(rect(FP?r:0,FP?W-r:W,yJ,Hf-rc),0,tm,MC.top,false,tm?uX:null,null,vF);
+    if(!FP) [0,W-0.05].forEach(x=>plate(rect(x,x+0.05,yJ,Hf-rc-0.02),0,tm,MC.top,null,tm?uX:null,null,vF)); /* bouts coupés */
+    K.box(core,tj,W-tj,yJ,Hf-rc,-dF,-t,K.faces(PLN,{5:DIN}),null);
+    /* profil d'un haut replié d'épaisseur w : arrondi, plat, arrondi. s : 0 = extérieur → w = intérieur ; n : au-dessus de la base du pli */
+    const topProf=w=>{const q=[], S=6; for(let k=0;k<=S;k++){const an=k/S*Math.PI/2; q.push({s:rc-rc*Math.cos(an),n:rc*Math.sin(an),ns:-Math.cos(an),nn:Math.sin(an),g:0});}
+      q.push({s:w/2,n:rc,ns:0,nn:1,g:0}); q.push({s:w/2,n:rc,ns:0,nn:1,g:1}); for(let k=S;k>=0;k--){const an=k/S*Math.PI/2; q.push({s:w-rc+rc*Math.cos(an),n:rc*Math.sin(an),ns:Math.cos(an),nn:Math.sin(an),g:1});} return q;};
+    foldStrip(core,V3(FP?r:0.01,Hf-rc,0),V3(FP?W-r:W-0.01,Hf-rc,0),V3(0,0,1),V3(0,1,0),topProf(dF),[fMat,DIN,FP?fMat:lam({color:0xA58A66})],(p)=>[p.x/W,Math.min(0.999,vF(p.y))]);
+    parts.push({m:W*(Hf-yJ)*2*t*MC.rho,y:(Hf+yJ)/2,d:t});
+    /* dessous : le fond se replie depuis le dos et les joues, aucune tranche vue de dessous */
+    K.box(core,0.01,W-0.01,yJ-0.02,yJ+0.01,-Dtot+0.01,-0.01,PLN,null);
+    /* joues */
+    [0,1].forEach(i=>{ const out=i?1:-1, xo=i?W:0, xi=i?W-tj:tj, uJ=d=>i?(d-d0)/LJ:1-(d-d0)/LJ, vJ=y=>(y-yJ)/HJ;
+      const jt=K.tex(i===0&&V.jouesG?V.jouesG:V.joues,LJ,HJ), jm=jt?clampM(jt):MC.top;
+      const IS=i===0?(V.jouesIG||V.jouesI):(V.jouesI||V.jouesIG), it=IS?K.tex(IS,LJ,HJ):null, im=it?clampM(it):(jt||INT?DIN:MC.top);
+      const da=d0+(FP||P.plDos!=='chants'?r:0), db=PL[i]?Dtot-r:dB, yt=d=>Hf+(Hs-Hf)*(d-da)/(db-da), L=Math.hypot(db-da,Hs-Hf), nd=-(Hs-Hf)/L, ny=(db-da)/L, k0=DBL?rc/ny:0; /* le corps s'arrête sous l'arrondi du haut */
+      const sh=new THREE.Shape(); sh.moveTo(da,yJ); sh.lineTo(db,yJ); sh.lineTo(db,Hs-k0); sh.lineTo(da,Hf-k0); sh.closePath();
+      const geo=new THREE.ExtrudeGeometry(sh,{depth:tj,bevelEnabled:false}), w=K.woodExtrude(geo,t,MC), g0=geo.groups[0], gS=geo.groups[1], h=g0.count/2, uv=geo.attributes.uv, pos=geo.attributes.position;
+      if(jt||it) for(let k=g0.start;k<g0.start+g0.count;k++) uv.setXY(k,uJ(pos.getX(k)),vJ(pos.getY(k))); uv.needsUpdate=true;
+      geo.clearGroups(); geo.addGroup(g0.start,h,i?2:0); geo.addGroup(g0.start+h,h,i?0:2); if(!DBL) geo.addGroup(gS.start,gS.count,1); /* doublée : tous les bords sont des plis */
+      const me=new THREE.Mesh(geo,[jm,DBL?MC.top:w[1],im]); me.rotation.y=Math.PI/2; me.position.x=i?W-tj:0; core.add(me);
+      if(DBL) foldStrip(core,V3(xo,Hf-k0,da),V3(xo,Hs-k0,db),V3(-out,0,0),V3(0,ny,nd),topProf(tj),[jm,im,jm],p=>[uJ(-p.z),Math.min(0.999,vJ(p.y))]);
+      else lines([V3(xo,Hf,da),V3(xo,Hs,db),V3(xi,Hf,da),V3(xi,Hs,db)],MC);
+      /* angles pliés : quart de rond, moitié joue / moitié panneau voisin, l'impression tourne */
+      const arc=(g)=>{const q=[]; for(let k=0;k<=8;k++){const an=k/8*Math.PI/2, o={s:r-r*Math.cos(an),n:r*Math.sin(an),ns:-Math.cos(an),nn:Math.sin(an)}; if(k<=4) q.push(Object.assign({g:0},o)); if(k>=4) q.push(Object.assign({g:1},o));} return q;};
+      const S=V3(-out,0,0);
+      if(PL[i]) foldStrip(core,V3(xo,yJ,Dtot-r),V3(xo,Hs,Dtot-r),S,V3(0,0,1),arc(),[jm,bmO,jm],(p,g)=>g===0?[uJ(-p.z),vJ(p.y)]:[(uBk||(x=>x/W))(p.x),vD(p.y)],true);
+      else if(P.plDos==='chants') lines([V3(xo,yJ,dB),V3(xo,Hs,dB)],MC);
+      if(FP) foldStrip(core,V3(xo,yJ,r),V3(xo,Hf,r),S,V3(0,0,-1),arc(),[jm,fMat,jm],(p,g)=>g===0?[uJ(-p.z),vJ(p.y)]:[p.x/W,vF(p.y)],true);
+      else if(P.plDos!=='chants') foldStrip(core,V3(xo,yJ,d0+r),V3(xo,Hf-0.01,d0+r),S,V3(0,0,-1),arc(),[jm,jm,jm],p=>[uJ(-p.z),vJ(p.y)],true); /* patte de la joue pliée derrière la façade */
+      parts.push({m:(db-da)*((Hf+Hs)/2-yJ)*tj*MC.rho,y:(Hs+yJ)/2,d:(da+db)/2});
+      /* rabat du fronton, plié vers l'arrière */
+      if(RF>0&&Hb>Hs+0.05){ const rs=V[i?'rabD':'rabG'], rm=rs?K.img(rs,RF,RH):null, fo=rm||fm||MD.top, q=rect(0,RF-r,Hs,Hs+RH), g=new THREE.ExtrudeGeometry(q,{depth:t,bevelEnabled:false}), ww=K.woodExtrude(g,t,MD), a0=g.groups[0], a1=g.groups[1], hh=a0.count/2, u=g.attributes.uv, ps=g.attributes.position;
+        for(let k=a0.start;k<a0.start+a0.count;k++){const f=(r+ps.getX(k))/RF; if(rm||fm) u.setXY(k,rm?(i?f:1-f):(i?0.999:0.001),rm?(ps.getY(k)-Hs)/RH:vD(ps.getY(k)));} u.needsUpdate=true;
+        const bl=lam({color:0xF1EFE9}); g.clearGroups(); g.addGroup(a0.start,hh,i?2:0); g.addGroup(a0.start+hh,hh,i?0:2); g.addGroup(a1.start,a1.count,1);
+        const rb=new THREE.Mesh(g,[fo,ww[1],bl]); rb.rotation.y=Math.PI/2; rb.position.set(i?W-t:0,0,-(dB+r)); core.add(rb);
+        foldStrip(core,V3(xo,Hs,dB+r),V3(xo,Hs+RH,dB+r),S,V3(0,0,-1),arc(),[fo,fm||MD.top,MD.top],(p,gg)=>gg===0&&rm?[i?(-p.z-dB)/RF:1-(-p.z-dB)/RF,(p.y-Hs)/RH]:[p.x/W,vD(p.y)],true); }
     });
-    // dos-fronton pleine largeur, coins du haut arrondis
-    {const r=Math.max(0,Math.min(+P.backR||0,W/2-0.01,Hb-Hs-0.01>0?Hb:Hb)), sp=new THREE.Shape(), y1=Hb;
-      sp.moveTo(0,yJ); sp.lineTo(W,yJ);
-      if(DT){ /* découpe du fronton relevée sur le tracé : [part de la largeur 0→1 vue de face, hauteur au-dessus des joues] */
-        DT.slice().reverse().forEach(([u,h])=>sp.lineTo(Math.max(0,Math.min(1,+u))*W,Hs+(+h||0))); sp.lineTo(0,yJ);}
-      else{ sp.lineTo(W,y1-r); if(r>0.05) sp.quadraticCurveTo(W,y1,W-r,y1); else sp.lineTo(W,y1);
-      sp.lineTo(r,y1); if(r>0.05) sp.quadraticCurveTo(0,y1,0,y1-r); else sp.lineTo(0,y1); sp.lineTo(0,yJ);}
-      const geo=new THREE.ExtrudeGeometry(sp,{depth:t,bevelEnabled:false,curveSegments:16}); let mats=K.woodExtrude(geo,t,MD);
-      const fm=K.img(V.fronton,W,Hb-yJ);
-      { const g0=geo.groups[0], half=g0.count/2, KB=P.dosVerso==='kraft';
-        if(fm||KB){const uv=geo.attributes.uv,pos=geo.attributes.position; for(let k=g0.start;k<g0.start+g0.count;k++) uv.setXY(k,pos.getX(k)/W,(pos.getY(k)-yJ)/(Hb-yJ)); uv.needsUpdate=true;}
-        if(KB){ /* face arrière : bac comme le carton, fronton (au-dessus des joues) en kraft brut */
-          const ppc=8, cw=Math.max(8,Math.round(W*ppc)), chh=Math.max(8,Math.round((Hb-yJ)*ppc)), cv=document.createElement('canvas'); cv.width=cw; cv.height=chh; const x=cv.getContext('2d');
-          const kb=kraftBrut().map.image; x.fillStyle=x.createPattern(kb,'repeat'); x.save(); x.scale(ppc*30/kb.width,ppc*30/kb.height); x.fillRect(0,0,cw/(ppc*30/kb.width),chh/(ppc*30/kb.height)); x.restore();
-          const yS=Math.round((Hb-Hs)*ppc); x.fillStyle='#'+((MD.top&&MD.top.color)?MD.top.color.getHexString():'eceae5'); x.fillRect(0,yS,cw,chh-yS);
-          x.fillStyle='rgba(0,0,0,.18)'; x.fillRect(0,yS-1,cw,2);
-          const tx=new THREE.CanvasTexture(cv); tx.anisotropy=8; const bm=new THREE.MeshLambertMaterial({map:tx});
-          const gS=geo.groups[1]; geo.clearGroups(); geo.addGroup(g0.start,half,2); geo.addGroup(g0.start+half,half,0); geo.addGroup(gS.start,gS.count,1); mats=[fm||mats[0],mats[1],bm];} /* z=0 : face arrière */
-        else if(V.dosV){ /* face arrière imprimée à part (ex. dos imprimé + verso du fronton non couché) */
-          const bm=K.img(V.dosV,W,Hb-yJ), uv=geo.attributes.uv,pos=geo.attributes.position;
-          if(!fm) for(let k=g0.start;k<g0.start+g0.count;k++) uv.setXY(k,pos.getX(k)/W,(pos.getY(k)-yJ)/(Hb-yJ));
-          for(let k=g0.start;k<g0.start+half;k++) uv.setXY(k,1-pos.getX(k)/W,(pos.getY(k)-yJ)/(Hb-yJ)); uv.needsUpdate=true;
-          const gS=geo.groups[1]; geo.clearGroups(); geo.addGroup(g0.start,half,2); geo.addGroup(g0.start+half,half,0); geo.addGroup(gS.start,gS.count,1); mats=[fm||mats[0],mats[1],bm||mats[0]];}
-        else if(fm) mats=[fm,mats[1]]; }
-      const m=new THREE.Mesh(geo,mats); m.position.z=-Dtot; core.add(m);
-      const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo,20),MD.edge); e.position.copy(m.position); core.add(e);
-      parts.push({m:W*(Hb-yJ)*t*MD.rho,y:(Hb+yJ)/2,d:dB+t/2});}
+    if(!(V.joues||V.jouesG)&&!P.colInt){ const cl={edge:K._pliL||(K._pliL=new THREE.LineBasicMaterial({color:0xC9C4BA}))}, e=0.02; /* carton blanc : plis et angles soulignés, sinon illisibles */
+      const J=[]; [[0,-1],[W,1]].forEach(([x,o])=>{const xi=x-o*tj; J.push(V3(x+o*e,Hf,d0+r),V3(x+o*e,Hs,dB),V3(xi-o*e,Hf,dF),V3(xi-o*e,Hs,dB),V3(xi-o*e,yk(N-1),dB-e),V3(xi-o*e,Hs,dB-e),V3(x+o*e,yJ,dB+t/2),V3(x+o*e,Hs,dB+t/2)); if(FP) J.push(V3(x+o*e,yJ,r),V3(x+o*e,Hf,r));});
+      J.push(V3(tj,Hf+e,dF),V3(W-tj,Hf+e,dF),V3(0,Hf-rc,-e),V3(W,Hf-rc,-e),V3(tj,yk(N-1)+e,dB-e),V3(W-tj,yk(N-1)+e,dB-e),V3(tj,Hs,dB-e),V3(W-tj,Hs,dB-e)); lines(J,cl); }
+    /* haut du dos : rabat replié à l'intérieur, côté imprimé visible au-dessus des livres */
+    {const DR=Math.min(+P.dosRab||0,Hs-yk(N-1)); if(DR>0.2) K.box(core,t,W-t,Hs-DR,Hs,-dB,-dB+t*0.8,P.colDos?lam({color:new THREE.Color(P.colDos)}):(INT||PLN),null);}
+    /* faux dos : panneau debout devant le dos, rabat du haut plié vers l'arrière */
+    if(FD>t){ const cm=K.img(V.calage,W-2*tj,Hs-0.1), y1=Hs-0.1, xa=tj+0.05, xb=W-tj-0.05, y0=yk(N-1), wF=dB-FD, uC=x=>(x-xa)/(xb-xa), vC=y=>(y-y0)/(y1-y0), q=rect(xa,xb,y0,y1-r);
+      const g=new THREE.PlaneGeometry(xb-xa,y1-r-y0), u=g.attributes.uv; for(let k=0;k<u.count;k++) u.setY(k,u.getY(k)*(y1-r-y0)/(y1-y0)); const pm=new THREE.Mesh(g,cm||MC.top); pm.position.set((xa+xb)/2,(y0+y1-r)/2,-wF); core.add(pm);
+      const q1=[]; for(let k=0;k<=8;k++){const an=k/8*Math.PI/2; q1.push({s:r-r*Math.cos(an),n:r*Math.sin(an),ns:-Math.cos(an),nn:Math.sin(an),g:0});}
+      foldStrip(core,V3(xa,y1-r,wF),V3(xb,y1-r,wF),V3(0,0,1),V3(0,1,0),q1,[cm||MC.top,MC.top,MC.top],p=>[uC(p.x),Math.min(0.999,vC(p.y))]);
+      K.box(core,xa,xb,y1-t,y1,-dB,-(wF+r),cm?lam({color:(()=>{try{const cv=document.createElement('canvas'); cv.width=cv.height=1; const x=cv.getContext('2d'), I=cm.map.image; x.drawImage(I,0,0,I.width,Math.max(1,I.height*0.03),0,0,1,1); const q=x.getImageData(0,0,1,1).data; return new THREE.Color(q[0]/255,q[1]/255,q[2]/255);}catch(e){return MC.top.color.clone();}})()}):PLN,null);
+      parts.push({m:(xb-xa)*(y1-y0+2*FD)*t*MC.rho,y:(y0+y1)/2,d:wF}); }
     const F=Math.max(1,P.F|0), fwF=Wi/F, widths=Array(F).fill(fwF);
     const bw=P.bw/10, bh=P.bh/10, bt=P.bt/10;
-    const capK=k=>{const dk=fl(k)[1]-fl(k)[0]; return P.orient==='face'?Math.max(0,Math.floor(dk/bt+1e-6)):Math.max(0,Math.floor(Wi/bt+1e-6));}, perK=k=>P.auto?capK(k):Math.min(P.qty|0,capK(k));
+    const capK=k=>{const dk=fl(k)[1]-fl(k)[0]-(k===N-1?FD:0); return P.orient==='face'?Math.max(0,Math.floor(dk/bt+1e-6)):Math.max(0,Math.floor(Wi/bt+1e-6));}, perK=k=>P.auto?capK(k):Math.min(P.qty|0,capK(k));
     const cap=Math.max(...Array.from({length:N},(_,k)=>capK(k))), per=Math.max(...Array.from({length:N},(_,k)=>perK(k)));
     const clashW=P.orient==='face'?bw>fwF+1e-6:bw>Di+1e-6;
     const books=new THREE.Group(); books.visible=G.showBooks; books.userData.isBooks=true; core.add(books);
-    for(let k=0;k<N;k++){const y=yk(k), back=fl(k)[1], per=perK(k);
+    for(let k=0;k<N;k++){const y=yk(k), back=fl(k)[1]-(k===N-1?FD:0), per=perK(k);
      for(let j=0;j<F;j++){const cx=t+fwF*(j+0.5), fi=k*F+j; /* plusieurs facings : une pile = un titre (couverture n° fi) */
       for(let i=0;i<per;i++){
         if(P.orient==='face') K.box(books,cx-bw/2,cx+bw/2,y+0.02,y+bh,-(back-i*bt-0.03),-(back-(i+1)*bt+0.03),clashW?K.mat.clash:K.bookFace(F>1?fi:i+k*5,bw,bh),K.mat.bookEdge);
@@ -1124,13 +1176,14 @@ MODELS['comptoir-carton']={
       K.dim(dims,[t,Hf+o*0.5,0],[W-t,Hf+o*0.5,0],[0,1,0],'int. '+fmt(Wi),[W/2,Hf+o*0.5+sd*1.1,0],sd);}
     const al=[];
     if(clashW) al.push(P.orient==='face'?`Les livres (${fmt(bw)} cm) sont plus larges que le facing (${fmt(Math.min(...widths))} cm).`:`Les livres (${fmt(bw)} cm) dépassent la profondeur (${fmt(Di)} cm).`);
+    if(!clashW&&DBL&&P.orient==='face'&&F*bw>W-2*tj+1e-6) al.push(`Joues doublées : ${fmt(W-2*tj)} cm réellement libres pour ${fmt(F*bw)} cm de livres.`);
     if(bh<Hf) al.push('La façade cache entièrement les livres.');
     if(Hs>P.Hs+0.05) al.push(`Joues remontées à ${fmt(Hs)} cm pour couvrir les étages.`);
     if(back<20) al.push(`Bascule arrière dès ${Math.round(back)}° : instable.`);
     const MEAS=[['Hors-tout largeur',fmt(W)+' cm'],['Hors-tout profondeur',fmt(Dtot)+' cm'],['Hors-tout hauteur',fmt(Hstruct)+' cm'],['Intérieur',`${fmt(Wi)} × ${fmt(Di)} cm`],
       ['Façade / joues / dos',`${fmt(Hf)} / ${fmt(Hs)} / ${fmt(Hb)} cm`],...(B>0?[['Socle',fmt(B)+' cm'],['1er étage à',fmt(-yJ)+' cm du sol']]:[]),['Cannelure',`${f.id} · ${fmt(f.t)} mm`],['Étages',N>1?`${N}, marche ${fmt(sh)} cm`:'1']];
     return {core,measures:MEAS,fill:{per,cap,facings:N*F,total},widths,
-      slotSizes:{fronton:[W,Hb-yJ],trottoir:[W,Hf-yJ],joues:[Dtot-dF,Hs-yJ],jouesG:[Dtot-dF,Hs-yJ],jouesI:[Dtot-dF,Hs-yJ],jouesIG:[Dtot-dF,Hs-yJ],dosV:[W,Hb-yJ],covers:[bw,bh]},
+      slotSizes:{fronton:[W,Hb-yJ],trottoir:[W,Hf-yJ],joues:[LJ,HJ],jouesG:[LJ,HJ],jouesI:[LJ,HJ],jouesIG:[LJ,HJ],calage:[W-2*tj,Hs-0.1],rabG:[Math.max(RF,1),Math.max(RH,1)],rabD:[Math.max(RF,1),Math.max(RH,1)],dosV:[W,Hb-yJ],covers:[bw,bh]},
       bounds:{x0:0,x1:W,z0:-Dtot,z1:0,yBase:yJ,Htot},floor:B>0,
       pad:{right:o+sz*5+6,left:Math.max(8,o+5)+sz*1.5,front:Math.max(8,o+6)},
       kv:[['Hors-tout L × P × H',`${fmt(W)} × ${fmt(Dtot)} × ${fmt(Hstruct)}`,true],['Intérieur L × P',`${fmt(Wi)} × ${fmt(Di)}`],['Étages',`${N}`],
@@ -1141,8 +1194,8 @@ MODELS['comptoir-carton']={
 /* ---------- BOX carton de sol : le bac à gradins du comptoir carton posé sur un socle (façade, joues et dos jusqu'au sol) ---------- */
 MODELS['box-sol']=Object.assign({},MODELS['comptoir-carton'],{
   cat:'sol', label:'BOX carton à gradins', desc:'Box de sol microbis : socle, gradins (marches sur mesure possibles), joues inclinées, dos-fronton', floor:true,
-  slots:[{key:'fronton',label:'Dos-fronton',sub:'face avant du dos (intérieur + fronton)',short:'fronton'},{key:'dosV',label:'Dos – face arrière',sub:'extérieur du dos + verso du fronton',short:'dos arrière'},{key:'trottoir',label:'Façade',sub:'avant du box, jusqu\'au sol',short:'façade'},{key:'joues',label:'Joue droite',sub:'ou les deux si la gauche est vide',short:'joue droite'},{key:'jouesG',label:'Joue gauche',sub:'côté gauche, vu de l\'extérieur',short:'joue gauche'}],
-  defaults:Object.assign({},MODELS['comptoir-carton'].defaults,{W:30.6,Dp:8.6,N:5,F:2,stepH:6,Hf:7,Hs:42.1,Hb:81,Hsoc:47.4,backR:0,intBlanc:true,t:3,book:'gf',bw:140,bh:205,bt:20,mat_caisson:'mb-ee',mat_dos:'mb-ee',mat_sep:'mb-ee'})
+  slots:[{key:'fronton',label:'Dos-fronton',sub:'face avant du dos (intérieur + fronton)',short:'fronton'},{key:'dosV',label:'Dos – face arrière',sub:'extérieur du dos + verso du fronton',short:'dos arrière'},{key:'trottoir',label:'Façade',sub:'avant du box, jusqu\'au sol',short:'façade'},{key:'joues',label:'Joue droite',sub:'ou les deux si la gauche est vide',short:'joue droite'},{key:'jouesG',label:'Joue gauche',sub:'côté gauche, vu de l\'extérieur',short:'joue gauche'},{key:'jouesI',label:'Joue droite – intérieur',sub:'facultatif : doublure repliée, côté livres',short:'joue dr. int.'},{key:'jouesIG',label:'Joue gauche – intérieur',sub:'facultatif',short:'joue g. int.'}],
+  defaults:Object.assign({},MODELS['comptoir-carton'].defaults,{W:30.6,Dp:8.6,N:5,F:2,stepH:6,Hf:7,Hs:42.1,Hb:81,Hsoc:47.4,backR:0,intBlanc:true,plDos:'collD',plFac:'plis',t:3,book:'gf',bw:140,bh:205,bt:20,mat_caisson:'mb-ee',mat_dos:'mb-ee',mat_sep:'mb-ee'})
 });
 /* ---------- Tourniquet Hannecke « slim line U » (offre PACT 508087) : 7 étages × 8 poches en moulinet, pied bois à roulettes ---------- */
 MODELS['tourniquet-hannecke-u']={
@@ -2255,7 +2308,10 @@ MODELS['colonne-jade-4']={
     // joues : arête avant (pli) = axe s, bas et haut horizontaux une fois le corps incliné
     const Ytop=Hs+Dt*tn, jim=K.img(V.joues,Db,Ytop), jimD=V.jouesD?K.img(V.jouesD,Db,Ytop):jim;
     [-1,1].forEach(sg=>{const pts=[[0,0],[sg*Db,Db*tn],[sg*Dt,Ytop],[0,Hs]];
-      K.box(body,sg<0?-Wo/2-0.08:Wo/2-t2-0.08,sg<0?-Wo/2+t2+0.08:Wo/2+0.08,0,Hs,0,0.04,coat(MS),null); /* arête avant = pli */
+      { const jq=sg<0?jim:jimD, q=[], rc=0.2, e=0.06; /* avant de la joue : 2 rainures sur le tracé, carton replié à 180° → arrondi, l'impression tourne */
+        for(let k=0;k<=6;k++){const an=k/6*Math.PI/2; q.push({s:rc-e-rc*Math.cos(an),n:rc*Math.sin(an),ns:-Math.cos(an),nn:Math.sin(an),g:0});} q.push({s:t2/2,n:rc,ns:0,nn:1,g:0},{s:t2/2,n:rc,ns:0,nn:1,g:1});
+        for(let k=6;k>=0;k--){const an=k/6*Math.PI/2; q.push({s:t2+e-rc+rc*Math.cos(an),n:rc*Math.sin(an),ns:Math.cos(an),nn:Math.sin(an),g:1});}
+        foldStrip(body,new THREE.Vector3(sg*Wo/2,0,0),new THREE.Vector3(sg*Wo/2,Hs,0),new THREE.Vector3(-sg,0,0),new THREE.Vector3(0,0,1),q,[jq?sImg(jq,Db):coatR(MS,1,true),coatR(MS,1),coat(MS)],pp=>jq?[sg<0?0.994:0.006,0.004+0.992*pp.y/Ytop]:[pp.z,pp.y]); }
       cut(body,shape(pts),t2,sg*(Wo/2-t2),sg,MS,sg<0?jim:jimD,Db,Ytop,shape([[0,0],[sg*Dc,Dc*tn],[sg*Dc,Hs+Dc*tn],[0,Hs]])); /* doublure intérieure (pli à 180°) : couché côté cases */ addM(area(pts)*t2*MS.rho,Hs/2,-(Db+Dt)/4);});
     (P.rivets||[]).forEach(([d,s0])=>[-1,1].forEach(sg=>{const r=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,0.25,20),new THREE.MeshPhongMaterial({color:0xf2f2f0,shininess:60})); r.rotation.z=Math.PI/2; r.position.set(sg*(Wo/2+0.12),s0,-d); body.add(r);})); /* rivets plastiques */
     // dos des cases, parallèle à la façade
@@ -2313,6 +2369,10 @@ MODELS['colonne-jade-4']={
     /* dessus du corps : rabat qui ferme la case du haut (on ne voit plus le ciel entre le fronton et le dos) */
     {const a=dbl(MS,[W,t,Dt/c]); a[3]=coatR(MS,W); K.box(core,-W/2,W/2,yT-t,yT-0.02,zT-Dt/c+t,zT,a,MS.edge);}
     const hW=P.hW>0?P.hW:Wo;
+    /* angle plié face / côté du fronton : quart de rond, l'image tourne */
+    const coinF=(g,w,h,f,cs,D)=>[-1,1].forEach(sg=>{const r=t, q=[], c0=cs[sg<0?0:1]; for(let k=0;k<=8;k++){const an=k/8*Math.PI/2, o={s:r-r*Math.cos(an)-0.05,n:r*Math.sin(an),ns:-Math.cos(an),nn:Math.sin(an)}; if(k<=4) q.push(Object.assign({g:0},o)); if(k>=4) q.push(Object.assign({g:1},o));}
+      foldStrip(g,new THREE.Vector3(sg*w/2,0,-r),new THREE.Vector3(sg*w/2,h,-r),new THREE.Vector3(-sg,0,0),new THREE.Vector3(0,0,1),q,[c0?sImg(c0,D):coat(MF),f?sImg(f,w):coat(MF),coat(MF)],(pp,gi)=>gi===0?(c0?[sg<0?0.994:0.006,pp.y/h]:[0.5,pp.y/h]):[(pp.x+w/2)/w,pp.y/h],true);});
+    const faceF=(g,w,h,f)=>{const a=mb(MF,4,f,[w,h,t]); a[2]=chant(w,t,false); a[0]=a[1]=a[4]; const m=K.box(g,-w/2+t,w/2-t,0,h,-t,0,a,null), u=m.geometry.attributes.uv; if(f) for(let k=16;k<20;k++) u.setX(k,(t+u.getX(k)*(w-2*t))/w); u.needsUpdate=true;};
     if(hH>0.2&&(P.hMode==='decoupe'||P.hMode==='rect')){ /* fronton à découpe libre : 3 faces planes, contour donné par la transparence des visuels */
       const hg=new THREE.Group(); hg.position.set(0,yT,zT); core.add(hg);
       const fim=K.img(V.fronton,Wo,hH), cim=K.img(V.frontonC,hD,hH), cimD=V.frontonCD?K.img(V.frontonCD,hD,hH):cim;
@@ -2323,7 +2383,7 @@ MODELS['colonne-jade-4']={
       const pl=(w,m,x,z,ry)=>{const g=new THREE.PlaneGeometry(w,hH), q=new THREE.Group(); q.add(new THREE.Mesh(g,al(m)||coat(MF))); q.add(new THREE.Mesh(g,back(m))); q.position.set(x,hH/2,z); q.rotation.y=ry; hg.add(q);};
       if(P.hMode==='rect'){ /* fronton boîte 3 faces rectangulaire, en épaisseur ; profondeur = dessus du corps */
         const hD=Dt/c;
-        K.box(hg,-hW/2,hW/2,0,hH,-t,0,fold(mb(MF,4,K.img(V.fronton,hW,hH),[hW,hH,t]),MF,[0,1]),MF.edge);
+        faceF(hg,hW,hH,K.img(V.fronton,hW,hH)); coinF(hg,hW,hH,K.img(V.fronton,hW,hH),[K.img(V.frontonC,hD,hH),V.frontonCD?K.img(V.frontonCD,hD,hH):K.img(V.frontonC,hD,hH)],hD);
         [-1,1].forEach(sg=>K.box(hg,sg<0?-hW/2:hW/2-t,sg<0?-hW/2+t:hW/2,0,hH,-hD,-t,(()=>{const a=mb(MF,sg<0?1:0,null,[t,hH,hD]); return a;})(),MF.edge));
         const ci=K.img(V.frontonC,hD,hH), ciD=V.frontonCD?K.img(V.frontonCD,hD,hH):ci;
         [[-1,ci],[1,ciD]].forEach(([sg,im])=>{if(!im) return; const g=new THREE.PlaneGeometry(hD,hH), m=new THREE.Mesh(g,im); m.rotation.y=sg*Math.PI/2; m.position.set(sg*(hW/2+0.05),hH/2,-hD/2); hg.add(m);});}
@@ -2331,7 +2391,7 @@ MODELS['colonne-jade-4']={
       parts.push({m:(Wo*hH+2*0.8*hD*hH)*t*MF.rho,y:yT+hH/2,d:-zT+hD*0.4}); Htot=yT+hH; zBackH=zT-hD;}
     else if(hH>0.2){const hg=new THREE.Group(); hg.position.set(0,yT,zT); core.add(hg);
       const fim=K.img(V.fronton,Wo,hH), cim=K.img(V.frontonC,hD,hH), cimD=V.frontonCD?K.img(V.frontonCD,hD,hH):cim, kz=hD/24.4, kh=hH/30.2;
-      K.box(hg,-Wo/2,Wo/2,0,hH,-t,0,fold(mb(MF,4,fim,[Wo,hH,t]),MF,[0,1]),MF.edge); /* fronton : plié sur ses côtés */
+      faceF(hg,Wo,hH,fim); coinF(hg,Wo,hH,fim,[cim,cimD],hD); /* fronton : plié sur ses côtés */
       const hw=new THREE.Group(); hw.position.z=-t; hg.add(hw); /* côtés derrière la face (évite le scintillement au pli) */
       [-1,1].forEach(sg=>{const s=new THREE.Shape(), X=v=>sg*v*kz;
         s.moveTo(0,0); s.lineTo(0,hH); s.lineTo(X(9.24),hH); s.quadraticCurveTo(X(12.68),hH,X(14.42),27.23*kh); s.lineTo(X(23.02),12.54*kh);
@@ -3577,6 +3637,21 @@ function woodBox(geo,d,ms){
   uv.needsUpdate=true;
 }
 /* Extrusions (tablettes, joues) : faces en texture à l'échelle, tranches en strates */
+/* Pli : bande arrondie le long de A→B. Profil = points {s,n} dans les axes S (épaisseur) et N (sortie), normales lissées, groupe de matière g. ends : ferme les bouts (matière 2) */
+function foldStrip(g,A,B,S,N,prof,mats,uvf,solid){
+  const P=[],NR=[],UV=[],groups=[0,0,0], bufs=[[],[],[]], at=(E,q)=>E.clone().addScaledVector(S,q.s).addScaledVector(N,q.n), nr=q=>new THREE.Vector3().addScaledVector(S,q.ns).addScaledVector(N,q.nn).normalize();
+  /* petits recouvrements sur les faces voisines : pas de jour aux raccords */
+  const e0=prof[0], e1=prof[prof.length-1], ov=(q,sg)=>Object.assign({},q,{s:q.s+q.ns*0.01+sg*Math.abs(q.nn)*0.12,n:q.n+q.nn*0.01-Math.abs(q.ns)*0.12});
+  const core0=prof; prof=[ov(e0,1),...prof,ov(e1,1)];
+  for(let i=0;i<prof.length-1;i++){const a=prof[i], b=prof[i+1]; if(a.g!==b.g) continue; const p=[at(A,a),at(B,a),at(B,b),at(A,b)], n=[nr(a),nr(a),nr(b),nr(b)];
+    const c=new THREE.Vector3().subVectors(p[1],p[0]).cross(new THREE.Vector3().subVectors(p[2],p[0])), f=c.dot(n[0].clone().add(n[2]))>0?[0,1,2,0,2,3]:[0,2,1,0,3,2]; f.forEach(k=>bufs[a.g].push([p[k],n[k],uvf(p[k],a.g)]));}
+  const dir=new THREE.Vector3().subVectors(B,A).normalize(), last=e1, ctr=solid?{s:last.s,n:e0.n}:{s:(e0.s+last.s)/2,n:0}; /* bouts pleins */
+  [[A,-1],[B,1]].forEach(([E,sg])=>{const n=dir.clone().multiplyScalar(sg), o=at(E,ctr); for(let i=0;i<core0.length-1;i++){const p=at(E,core0[i]), q=at(E,core0[i+1]); if(p.distanceTo(q)<1e-6) continue;
+    const c=new THREE.Vector3().subVectors(p,o).cross(new THREE.Vector3().subVectors(q,o)); (c.dot(n)>0?[o,p,q]:[o,q,p]).forEach(v=>bufs[2].push([v,n,uvf(v,0)]));}});
+  const geo=new THREE.BufferGeometry(); let st=0; bufs.forEach((b,gi)=>{b.forEach(([p,n,u])=>{P.push(p.x,p.y,p.z);NR.push(n.x,n.y,n.z);UV.push(u[0],u[1]);}); if(b.length) geo.addGroup(st,b.length,gi); st+=b.length;});
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); geo.setAttribute('normal',new THREE.Float32BufferAttribute(NR,3)); geo.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2));
+  const m=new THREE.Mesh(geo,mats); g.add(m); return m;
+}
 function woodExtrude(geo,t,M,keepCaps){
   if(!M.wood) return [M.top,M.side];
   const uv=geo.attributes.uv, pos=geo.attributes.position, g0=geo.groups[0];
