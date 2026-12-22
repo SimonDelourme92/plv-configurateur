@@ -587,7 +587,7 @@ aside{overflow:visible}.stephead{padding:15px 18px 9px}.stephead h2{font-size:19
 #amount{color:var(--accent);font-size:15px;margin-left:6px;letter-spacing:0}
 #savesOverlay .btn{border-radius:8px;font-size:12px;padding:9px 13px}
 #newToggle{background:var(--accent);color:white}
-.filters{display:grid;grid-template-columns:1.75fr 1fr 1fr auto;gap:10px}
+.filters{display:grid;grid-template-columns:1.75fr 1fr 1fr auto auto;gap:10px}
 .filters input,.filters select{min-width:0;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--fill);font-size:13px;color:var(--ink)}
 #svList{grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px;align-content:start;scrollbar-width:thin;padding:2px 6px 6px 2px;min-height:220px}
 #svList>button{order:10}#svList .svcard{height:100%;border:1px solid var(--line);background:white;box-shadow:none}
@@ -607,8 +607,38 @@ aside{overflow:visible}.stephead{padding:15px 18px 9px}.stephead h2{font-size:19
 @media(max-width:750px){#savesOverlay .savesbox{padding:14px;gap:9px}#savesOverlay{padding:5px}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.filters button{grid-column:1/-1}#savesTitle{font-size:17px}#savesOverlay .svhead{flex-wrap:wrap}#savesOverlay .svio .note{display:none}#savesOverlay .btn{font-size:11px;padding:7px}#svList{grid-template-columns:repeat(auto-fill,minmax(min(198px,100%),1fr))}}
 @media(min-width:881px) and (max-width:1450px){.topbar:has(#quickSave:not([hidden])) .tl{display:none}.topbar:has(#quickSave:not([hidden])) .cursim{flex:1;min-width:0}}
 .topbar .cursim{overflow:hidden}.topbar .curSave{flex:none}.topbar #simSel{flex:1}.topbar #simSel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-</style><header class="topbar">
-  <div class="brand" title="Atelier PLV · v. 21/12 · 23h00"><div class="emblem"><svg width="35" height="35" viewBox="0 0 32 32"><path fill="#2358ed" d="M1 7 15 0l15 7-14 7z"/><path fill="#153dba" d="m1 11 13 6v15L1 25z"/><path fill="#467cff" d="m18 17 12-6v14l-12 7z"/></svg></div><h1>Atelier PLV</h1></div>
+</style><dialog id="photoDlg">
+<div class="photoHead"><b>Photo studio</b><span id="photoInfo" aria-live="polite"></span><button class="btn" id="photoClose">Fermer</button></div>
+<div class="photoAdjust"><label>Rendu PLV<select id="coat"><option value="auto">Automatique</option><optgroup label="Encre seule"><option value="offset">Offset</option><option value="numerique">Numérique</option><option value="eau">Numérique à l’eau</option><option value="serie">Sérigraphie PMS</option></optgroup><optgroup label="Finition"><option value="mat">Pelliculage mat</option><option value="satine">Satiné</option><option value="brillant">Pelliculage brillant</option><option value="machine">Vernis machine</option><option value="acrylique">Vernis acrylique brillant</option></optgroup></select></label><label>Éclairage<select id="softSide"><option value="1">À gauche</option><option value="-1">À droite</option></select></label></div><div id="printNote"></div>
+<div class="photoFrame"><canvas id="photoOut"></canvas><canvas id="photoRef"></canvas></div>
+<div class="photoTools"><label for="reveal">Studio</label><input id="reveal" type="range" min="0" max="100" value="0" aria-label="Comparer avec le rendu initial"><label for="reveal">Original</label><select id="photoSize" aria-label="Définition"><option value="1200">1 200 px</option><option value="2400">2 400 px</option></select><button class="btn" id="photoRun">Recalculer</button><button class="btn primary" id="photoSave">Enregistrer le PNG</button></div>
+</dialog>
+<style>
+#photoDlg{border:none;background:white;color:#192342;padding:16px;border-radius:16px;box-shadow:0 12px 60px #10203544;width:min(1100px,96vw);max-height:97dvh}
+.photoAdjust{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px;padding:12px 0 0}.photoAdjust label{font-weight:550;display:flex;align-items:center;gap:9px}.photoAdjust select{font:inherit;border:1px solid #dfe4eb;border-radius:8px;padding:8px;color:#192342;background:white}.photoAdjust small{font-size:11px;color:#69748a;margin-left:auto}
+#photoDlg #photoSize,#photoDlg .photoAdjust select{width:auto;min-width:0;max-width:100%}
+#photoDlg .photoAdjust label{white-space:nowrap}
+#photoDlg .photoFrame{width:min(100%,max(300px,calc((96dvh - 219px) * 1.33333)));border:1px solid #e7eaf0}
+#photoDlg .photoFrame canvas{width:100%;min-width:0}
+#photoDlg{overflow:auto}
+@media(min-width:950px){#photoDlg{width:min(1100px,96vw,max(890px,calc((96dvh - 140px) * 1.33333)))}}
+@media(max-width:820px){#photoDlg .photoAdjust small{display:none}#photoDlg .photoTools{gap:7px}#photoDlg .photoFrame{width:min(100%,max(270px,calc((96dvh - 268px) * 1.33333)))}}
+#printNote{font-size:12px;line-height:1.4;margin-top:8px;color:#516280}
+.photoAdjust{justify-content:flex-start}
+#photoDlg .photoFrame{width:min(100%,max(300px,calc((96dvh - 248px)*1.33333)))}
+#svList .cardStamp{display:flex;align-items:baseline;gap:4px;justify-content:space-between;font-size:11px;line-height:1.35;color:#516480;font-variant-numeric:tabular-nums}
+#svList .cardStamp span:first-child{font-weight:620;white-space:nowrap}
+#svList .cardStamp span+span{color:#2456ab;text-align:right}
+#svList .nm{font-size:13px;font-weight:650}
+@media(max-width:750px){.filters #clearFilters{grid-column:auto}.filters #chrono{width:100%}}
+#photoDlg::backdrop{background:#0b1528aa;backdrop-filter:blur(4px)}
+.photoHead,.photoTools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px}.photoHead b{font-size:19px}.photoHead span{color:#60708c}.photoHead button,.photoTools select{margin-left:auto}.photoFrame{position:relative;background:#eff1f4;margin:14px auto;display:grid;place-items:center;overflow:hidden;border-radius:9px}.photoFrame canvas{grid-area:1/1;display:block;width:min(100%,max(300px,calc((96dvh - 212px) * 1.33333)));height:auto;aspect-ratio:4/3}
+#reveal{width:min(20vw,190px)}#photoSize{padding:9px;border-radius:7px;border:1px solid #dfe4eb}
+#photoOpen{background:#1d2c49;color:white;gap:7px;width:auto;padding:0 13px}#photoOpen:hover{background:#2459ed}
+@container(max-width:500px){#photoOpen{padding:0 7px;font-size:11px}.pov select{width:75px}#stage .zoompad{bottom:59px}}
+</style>
+<header class="topbar">
+  <div class="brand" title="Atelier PLV · Photo studio 3 · 22/12"><div class="emblem"><svg width="35" height="35" viewBox="0 0 32 32"><path fill="#2358ed" d="M1 7 15 0l15 7-14 7z"/><path fill="#153dba" d="m1 11 13 6v15L1 25z"/><path fill="#467cff" d="m18 17 12-6v14l-12 7z"/></svg></div><h1>Atelier PLV</h1></div>
   <label class="cursim" title="Passer d'une simulation enregistrée à l'autre"><span class="lab">Projet</span><select id="simSel" aria-label="Simulation affichée"></select><span class="curSave" id="curSave" hidden></span></label>
   <span class="sp"></span>
   <div class="histbtns" role="group" aria-label="Historique" style="display:flex;gap:6px"><button type="button" class="tb icon" id="undoBtn" title="Annuler (Ctrl+Z)" aria-label="Annuler" disabled><svg viewBox="0 0 16 16"><path d="M5.5 3.5L2 7l3.5 3.5M2.5 7H10a4 4 0 010 8H8"/></svg></button><button type="button" class="tb icon" id="redoBtn" title="Rétablir (Ctrl+Maj+Z)" aria-label="Rétablir" disabled><svg viewBox="0 0 16 16"><path d="M10.5 3.5L14 7l-3.5 3.5M13.5 7H6a4 4 0 000 8h2"/></svg></button></div>
@@ -652,7 +682,7 @@ aside{overflow:visible}.stephead{padding:15px 18px 9px}.stephead h2{font-size:19
   <div class="stagewrap">
 <button id="collapse" title="Masquer ou afficher les réglages"><svg class="lucide lucide-panel-left" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M9 3v18" /> </svg> </button>
 <div class="studio"><button id="modeStudio"><svg class="lucide lucide-box" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" > <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /> <path d="m3.3 7 8.7 5 8.7-5" /> <path d="M12 22V12" /> </svg> Studio</button><button id="modeTech"><svg class="lucide lucide-drafting-compass" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" > <path d="m12.99 6.74 1.93 3.44" /> <path d="M19.136 12a10 10 0 0 1-14.271 0" /> <path d="m21 21-2.16-3.84" /> <path d="m3 21 8.02-14.26" /> <circle cx="12" cy="5" r="2" /> </svg> Technique</button><button id="envShop"><svg class="lucide lucide-store" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /> <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /> <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /> </svg> Librairie</button></div>
-<div class="pov"><button id="frame" title="Recadrer"><svg class="lucide lucide-scan" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> </svg> </button><label><svg class="lucide lucide-camera" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /> </svg> <select id="persp" aria-label="Angle de vue"><option value="34">Vue 3/4</option><option value="face">Face</option><option value="side">Profil</option><option value="back">Arrière</option><option value="top">Dessus</option><option value="under">Dessous</option><option value="human">Échelle humaine</option></select></label><button id="previewBooks" title="Afficher ou masquer les livres"><svg class="lucide lucide-book-open" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg> </button></div>
+<div class="pov"><button id="frame" title="Recadrer"><svg class="lucide lucide-scan" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> </svg> </button><label><svg class="lucide lucide-camera" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /> </svg> <select id="persp" aria-label="Angle de vue"><option value="34">Vue 3/4</option><option value="face">Face</option><option value="side">Profil</option><option value="back">Arrière</option><option value="top">Dessus</option><option value="under">Dessous</option><option value="human">Échelle humaine</option></select></label><button id="photoOpen" title="Rendu photo de la vue actuelle">Photo studio</button><button id="previewBooks" title="Afficher ou masquer les livres"><svg class="lucide lucide-book-open" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg> </button></div>
     <div id="stage"><div class="hint">Glisser : tourner · Molette : zoom · Clic droit : déplacer</div>
       <div class="navpad" role="group" aria-label="Déplacer la vue">
         <span></span><button type="button" data-pan="up" aria-label="Monter" title="Monter"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></button><span></span>
@@ -702,7 +732,7 @@ aside{overflow:visible}.stephead{padding:15px 18px 9px}.stephead h2{font-size:19
 <div class="overlay" id="savesOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="savesTitle">
   <div class="savesbox">
     <div class="svhead"><h2 id="savesTitle">Bibliothèque <span id="amount"></span></h2><button class="btn" id="newToggle">Enregistrer sous…</button><button type="button" class="btn" id="savesClose">Fermer</button></div>
-    <div class="filters"><input type="search" id="needle" placeholder="Rechercher une opération, un auteur…" aria-label="Recherche"><select id="family" aria-label="Type de PLV"></select><select id="publisher" aria-label="Éditeur"></select><button class="btn" id="clearFilters">Effacer</button></div>
+    <div class="filters"><input type="search" id="needle" placeholder="Rechercher une opération, un auteur…" aria-label="Recherche"><select id="family" aria-label="Type de PLV"></select><select id="publisher" aria-label="Éditeur"></select><select id="chrono" aria-label="Tri par date de création" title="Date de création de la simulation"><option value="new">Plus récentes</option><option value="old">Plus anciennes</option></select><button class="btn" id="clearFilters">Effacer</button></div>
 <form hidden class="svnew" id="svNew"><label>Enregistrer la simulation actuelle</label>
       <div class="svgrid">
         <label>Nom de l'OP *<input id="svOp" type="text" maxlength="80" placeholder="ex. OP QSJ 2027" autocomplete="off" required></label>
@@ -2133,7 +2163,7 @@ MODELS['stoprayon-carte']={
       if(KC&&!V.dosV){x.globalCompositeOperation='source-in'; x.fillStyle='#'+(MD.top.color?MD.top.color.getHexString():'f8f7f3'); x.fillRect(0,0,cv.width,cv.height);}
       const vt=V.dosV?K.tex(V.dosV,dW,H-y0):null; /* verso imprimé : visuel tel que vu de derrière, recadré par la silhouette du recto */
       if(vt){x.globalCompositeOperation='source-over'; x.clearRect(0,0,cv.width,cv.height); x.save(); x.translate(cv.width,0); x.scale(-1,1); x.drawImage(vt.image,0,0,cv.width,cv.height); x.restore(); x.globalCompositeOperation='destination-in'; x.drawImage(im,0,0);}
-      const tq=new THREE.CanvasTexture(cv); tq.anisotropy=8; return tq;}; if(!HC.has(CK)){if(HC.size>4) HC.clear(); HC.set(CK,mkV());} const vm=HC.get(CK), vt=V.dosV; /* verso calculé une seule fois */
+      if(V.dosV)cv.plvArtwork=V.dosV.id;const tq=new THREE.CanvasTexture(cv); tq.anisotropy=8; return tq;}; if(!HC.has(CK)){if(HC.size>4) HC.clear(); HC.set(CK,mkV());} const vm=HC.get(CK), vt=V.dosV; /* verso calculé une seule fois */
       const bm=(vt||KC)?Object.assign(pel({map:vm}).clone(),{alphaTest:0.5,side:THREE.BackSide}):new THREE.MeshLambertMaterial({map:vm,alphaTest:0.5,side:THREE.BackSide}), g=new THREE.PlaneGeometry(dW,H-y0);
       [[fm,-D],[bm,-D-t]].forEach(([m,z])=>{const q=new THREE.Mesh(g,m); q.position.set(dX,y0+(H-y0)/2,z); core.add(q);});
       parts.push({m:W*H*t*MD.rho*0.6,y:H/2,d:D+t/2}); dRe=fm; dVe=Object.assign(bm.clone(),{side:THREE.FrontSide,alphaTest:0});
@@ -2738,6 +2768,162 @@ MODELS['porteflyer-30']={
 
 /* =================== État =================== */
 const KEY='plvconf-v2';
+/* Le navigateur reconnaît une simulation à partir de son type, de l'identifiant
+   du visuel et de sa date de création. Seuls des réglages de rendu et des
+   empreintes sont intégrés au site public. */
+const printPresets=new Map([
+ ["01ebc294784c6684d9d3cba903f9909a",["mixte","","190de8a27f3e9b54f506859423adbff2"]],
+ ["07de2f0ee8ccd3048fced94f072e65a5",["eau","","196981f0b4f8d860d8321c982f500c5e"]],
+ ["111eb88c014b08441ba8d98bf5480246",["brillant","","ad4308b86477fa2890fabf266989361e"]],
+ ["123e18e38888e35f7fee6847f9441123",["brillant","","bbb959bff88cd199066f05f6ff5896d2"]],
+ ["1605059b1aaa9e8c2ae392a955e67f9f",["mixte","","4660d8b9182d94117968357349f84462"]],
+ ["1df17cb32fbc2327acd42681b7794fec",["offset","fronton","79db5245ee9605b7ad63a6bd3327819e"]],
+ ["3550ae39e2d4b3c0b43c43c058d1a685",["numerique","","f786a99295c9c89495d9f61e0c2f267f"]],
+ ["35eb5a7d2a96f1d8c2e62fcf5726afc2",["offset","","0451c546eda73e500465bc477773b107","2fbc4978843451a081786c430ef5bd91"]],
+ ["3d2c0a9d1f3421c3074b1c5d9bce6402",["mixte","","47b58278630006d5c13ea94d8e1809e2"]],
+ ["4201138c6b0dbed770a778ef0e5db975",["offset","fronton","7b2c3e02736d03e57b774f8c4f6ca257"]],
+ ["46b7537b8210486fe82cf21555211009",["offset","","b0b9d8f3fd528fb0c041b393a52c3a76"]],
+ ["483e2e8b630f9dd526d6a14253fffb03",["numerique","","a323e6da1ddd9a73473930a280e85fe8"]],
+ ["4a4474cbe779f68f622a37925c65d8cb",["offset","fronton","aac7e9417a0192ebc52a9ecc6eeaf49f"]],
+ ["4c1008a68a7e1e529b75ca636209957d",["offset","fronton","970e3d80650430461ee30b802fa89aea"]],
+ ["4d0846d885e7f9f0caba878689e2014c",["acrylique","pms","1b1935fdbcd7de2c11b62f7c03e9e3a7"]],
+ ["51cebdb5e9d5c4949f90cba60b2ff35f",["numerique","","c3ebf40e9a4c8cc9d94331b82b54322a"]],
+ ["68a0b7fa0c067630d9bffcc15220877a",["mat","","a58212777d05af2893079028d73d9c8a"]],
+ ["8377a9df8f8ac92848e8f210184e2e15",["offset","blanc","f32880dbe71df87c21ad23c55ba8dc8d"]],
+ ["8529e7278abcf62069e797cff69ab77b",["brillant","","efd261fe8f378bd3a1a63d37afbc76e3"]],
+ ["8909bfca93e4f3290e597336b8d96bcc",["mat","","274fcff0dcb7d1fac8caeb155fa25580"]],
+ ["8934d3007f1e9f7d9646dce2742d170f",["mat","","f18b885532abc9059865c95952a2d83e","ba9151448c3f7e2cee7be8011bcbf98d"]],
+ ["8e258f1ea17f5a91df662cf74faa6bd6",["mat","","a0ccff5cf7217e30206e01996e61e6d2"]],
+ ["ac6e6759a9495dbccee6ae42bf22fc7a",["numerique","","663b4c41bac86c6110ad5b8339dd62f6"]],
+ ["bd2de5eb6158aec54d7f8305e60c883e",["mat","","6fbe5f977b599f0f36e218b752b3a622"]],
+ ["d3901f6a93dd9b0880cc0235aa0531cc",["offset","emeraude","2d8bbfc015545376fa9ddb5696b3b0ef"]],
+ ["d4a54744be9454cf10b57b3361352415",["brillant","","a748581743885263f1de967534757057","1ec39501da2389224e1d1f7fd7bc50ca"]],
+ ["db5b29474f23f07265b06be483738d97",["numerique","nisha","e635b31bcd69b8ce2c2129838c2e07e1"]],
+ ["db68ebd73f4546dcec0ad36c9dfde0f2",["offset","","64407429e056955f67a338f920df140b"]],
+ ["e0fedeb707b947ab86919ad3c1b1f40f",["mat","","eab949749154a226c5f9a286e09c8101"]],
+ ["ec5172dcbe129d2e95fcfe414ccccfdc",["offset","adhesif","4729754a7e3eaee5f5d64edfbe0fa534"]],
+ ["f30902dd1b061656e2870af7cf968cfa",["mixte","","4660d8b9182d94117968357349f84462"]],
+ ["f73918a7bb039dd56b41c85827c0e1de",["mixte","","d253a00d91d234960c3af00c30955e2e"]]
+]);
+const printOrders=new Map(), profileCache=new Map();
+const localRefsKey=KEY+'-print-refs';
+let printRefs={};
+try{printRefs=JSON.parse(localStorage.getItem(localRefsKey)||'{}')||{}}catch{}
+async function localKey(value){
+ const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));
+ return Array.from(new Uint8Array(bytes).subarray(0,16),n=>n.toString(16).padStart(2,'0')).join('');
+}
+async function withPrintSettings(list){
+ if(!globalThis.crypto?.subtle)return list;
+ return Promise.all(list.map(async d=>{
+  if(!d.created||!d.V)return d;
+  const ids=[...(d.V.decals||[]),...Object.values(d.V)].filter(v=>v?.id).map(v=>d.type+'|'+v.id);
+  for(const id of new Set(ids)){
+   const signature=id+'|'+d.created;
+   if(!profileCache.has(signature))profileCache.set(signature,localKey(signature).then(k=>printPresets.get(k)));
+   const preset=await profileCache.get(signature);
+   if(!preset)continue;
+   const [key,zone,order,legacy]=preset;
+   printOrders.set(id,[key,printRefs[order]||'',zone]);
+   // Corriger uniquement les versions initiales. Une finition modifiée reste prioritaire.
+   if(legacy&&d.P&&await localKey(signature+'|'+d.updated+'|'+d.P.pel)===legacy){
+    const pel=key==='mat'||key==='brillant'?key:'aucun';
+    const info=key==='offset'&&typeof d.info?.materiel==='string'
+      ?{...d.info,materiel:d.info.materiel.replace(/,\s*pelliculage mat$/i,'')}:d.info;
+    return {...d,P:{...d.P,pel},info};
+   }
+   break;
+  }
+  return d;
+ }));
+}
+// Lecture facultative des références. Aucune commande complète n'est conservée.
+async function linkOrderRefs(orders){
+ if(!globalThis.crypto?.subtle)throw {msg:'Ouvre le site en HTTPS pour lire les références.'};
+ const known=new Set(Array.from(printPresets.values(),p=>p[2])),refs={};
+ await Promise.all(orders.map(async d=>{
+  if(typeof d?.id!=='string'||typeof d.displayRef!=='string')return;
+  const id=await localKey('print|'+d.id);
+  if(known.has(id))refs[id]=d.displayRef.slice(0,80);
+ }));
+ const n=Object.keys(refs).length;
+ if(n){const next={...printRefs,...refs};localStorage.setItem(localRefsKey,JSON.stringify(next));printRefs=next}
+ return n;
+}
+const surfaces={
+ offset:['Offset',.18],numerique:['Numérique',.43],eau:['Numérique à l’eau',.285],
+ mat:['Pelliculage mat',.042],brillant:['Pelliculage brillant',.96],
+ satine:['Satiné',.55],machine:['Vernis machine',.35],acrylique:['Vernis acrylique brillant',.78],
+ serie:['Sérigraphie PMS',.32],mixte:['Vernis machine et sérigraphie',.35]
+};
+function printInfo(type,V={},P={}){
+ const slots=new Map();
+ for(const dc of V.decals||[])if(dc?.id)slots.set(dc.id,'decal');
+ for(const [key,val] of Object.entries(V))if(val?.id)slots.set(val.id,key);
+ const found=new Set();
+ for(const id of slots.keys()){const rec=printOrders.get(type+'|'+id);if(rec)found.add(rec)}
+ const [original,ref,zone]=found.size===1?[...found][0]:['offset','',''];
+ const pel=original==='mat'||original==='brillant'?original:'aucun';
+ let key=original;
+ if(P.pel!==undefined&&P.pel!==pel)key=({mat:'mat',brillant:'brillant',aucun:['mat','brillant'].includes(original)?'offset':original})[P.pel]||'offset';
+ const manual=key!==original;
+ const tag=surfaces[key][0]+(key==='offset'?' par défaut':'');
+ let text=tag;
+ if(key==='mixte')text='Vernis machine sur le fronton et la face avant · Sérigraphie PMS sur les côtés';
+ if(zone==='nisha')text='Fronton numérique · Bac et escalier sans impression';
+ if(zone==='fronton')text='Fronton quadri · '+tag;
+ if(zone==='emeraude')text='Blanc de soutien et émeraude · '+tag;
+ if(zone==='adhesif')text='Adhésifs quadri · '+tag;
+ if(zone==='blanc')text='Blanc de soutien et quadri · '+tag;
+ if(zone==='pms')text='PMS · '+tag+' recto';
+ return {key,ref,zone,tag,slots,detail:(manual?'Réglage manuel':ref?'Bon '+ref:found.size===1?'Selon la commande':'Sans commande associée')+' · '+text};
+}
+function activePrint(){return printInfo(ST.type,curV(),curP())}
+function setPrintLook(p,key,turn){
+ const g=surfaces[key][1];
+ if(p.isMeshPhongMaterial){
+  p.shininess=6+98*g*g;
+  p.specular.setScalar(.002+.081*g*g);
+  p.emissive.setScalar(key==='mat'?.029:0);
+  p.color.setScalar(key==='mat'?.945:1);
+  p.envMap=null;
+ }else if(p.isMeshStandardMaterial){
+  p.roughness=.91-.76*g;p.envMapIntensity=.18+g*1.04;
+ }
+ lightCards(p,g,turn,false,key)
+}
+function printModel(core,type,V,P){
+ const info=printInfo(type,V,P),cache=new Map();
+ function adapt(m){
+  if(!m?.map)return m;
+  const slot=info.slots.get(m.map.image?.plvArtwork||m.map.plvArtwork);
+  if(!slot)return m;
+  if(cache.has(m))return cache.get(m);
+  if((info.zone==='nisha'||info.zone==='fronton')&&!slot.startsWith('fronton'))return m;
+  let key=info.key;
+  if(key==='mixte')key=slot.startsWith('joues')?'serie':'machine';
+  if(key==='acrylique'&&slot.endsWith('V'))key='offset';
+  const p=m.isMeshStandardMaterial||m.isMeshPhongMaterial?m.clone():new THREE.MeshPhongMaterial({
+    map:m.map,side:m.side,transparent:m.transparent,opacity:m.opacity,alphaTest:m.alphaTest,
+    depthWrite:m.depthWrite,polygonOffset:m.polygonOffset,polygonOffsetFactor:m.polygonOffsetFactor,polygonOffsetUnits:m.polygonOffsetUnits
+  });
+  p.userData.printEffect=key;
+  setPrintLook(p,key,1);cache.set(m,p);return p;
+ }
+ function visit(obj){
+  if(obj.userData.isBooks)return;
+  if(obj.isMesh)obj.material=Array.isArray(obj.material)?obj.material.map(adapt):adapt(obj.material);
+  for(const child of obj.children)visit(child)
+ }
+ visit(core)
+}
+function printCaption(){
+ const manual=$id('coat').value;
+ const desc=manual!=='auto'?'Essai visuel · '+surfaces[manual][0]+' · Simulation inchangée':R?.cmp?'Chaque PLV conserve sa finition':activePrint().detail;
+ $id('printNote').textContent=desc;
+}
+
+
 let ST; try{ST=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){ST=null;}
 if(!ST){ST={type:'comptoir-bois',demoBooks:true,G:{},P:{}};
   try{const old=JSON.parse(localStorage.getItem('plvconf-comptoir')||'null'); if(old) ST.P.comptoir=old;}catch(e){}}
@@ -3766,7 +3952,7 @@ function partMat(id,teinte,mdfc,vernis,okv){
 const imgCache={}, texCache={}, imgMatCache={};
 const decalTexCache={}, decalMatCache={};
 function decalTex(dc){const k=dc.id+'|'+dc.url.length; if(decalTexCache[k]) return decalTexCache[k];
-  const tx=new THREE.TextureLoader().load(dc.url,()=>{try{changed();}catch(e){}}); tx.anisotropy=8; return decalTexCache[k]=tx;}
+  const tx=new THREE.TextureLoader().load(dc.url,()=>{try{changed();}catch(e){}}); tx.plvArtwork=dc.id;tx.anisotropy=8; return decalTexCache[k]=tx;}
 function decalMat(tx){return decalMatCache[tx.uuid]||(decalMatCache[tx.uuid]=new THREE.MeshLambertMaterial({map:tx,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4}));}
 function getImg(sl){
   if(!sl) return null;
@@ -3792,7 +3978,7 @@ function tex(sl,w,h){
   const s=(sl.fit==='contain'?Math.min:Math.max)(c.width/im.width,c.height/im.height)*(sl.fit==='contain'||sl.alpha?1:1.015), dw=im.width*s, dh=im.height*s; /* +1,5 % : rogne les liserés blancs / traits de tracé aux plis */
   x.drawImage(im,(c.width-dw)/2,(c.height-dh)/2,dw,dh);
   const t=new THREE.CanvasTexture(c); t.anisotropy=renderer.capabilities.getMaxAnisotropy?Math.min(16,renderer.capabilities.getMaxAnisotropy()):4;
-  return texCache[key]=t;
+  c.plvArtwork=sl.id;return texCache[key]=t;
 }
 function imgMat(sl,w,h){
   const t=tex(sl,w,h); if(!t) return null;
@@ -3965,7 +4151,7 @@ function buildPerson(){
   part(new THREE.CylinderGeometry(5,5,10,16),0,153); part(new THREE.SphereGeometry(11,24,18),0,164);
   return g;
 }
-function disposeTree(o){o.traverse(c=>{if(c.userData.keepGPU) return; if(c.geometry) c.geometry.dispose(); if(c.isSprite&&c.material.map) c.material.map.dispose();
+function disposeTree(o){o.traverse(c=>{if(c.userData.keepGPU) return; for(const m of Array.isArray(c.material)?c.material:[c.material])if(m?.userData?.printEffect)m.dispose(); if(c.geometry) c.geometry.dispose(); if(c.isSprite&&c.material.map) c.material.map.dispose();
   if(c.material&&!Array.isArray(c.material)&&c.material.map&&!c.isSprite&&!Object.values(texCache).includes(c.material.map)) c.material.map.dispose();});}
 
 let root=null, R=null, FLOORY=0;
@@ -3973,6 +4159,7 @@ function build(){
   if(root){scene.remove(root); disposeTree(root);}
   root=new THREE.Group(); scene.add(root);
   R=(typeof CMP!=='undefined'&&CMP.on&&CMP.items.length)?buildCompare():MODELS[ST.type].build(curP(),G,K,curV());
+  if(!R.cmp)printModel(R.core,ST.type,curV(),curP());
   root.add(R.core);
   const b=R.bounds, cxm=(b.x0+b.x1)/2, czm=(b.z0+b.z1)/2, sz=Math.max(1.6,b.Htot/40);
   const NOM=!!R.cmp; /* comparaison : ni cotes ni repères d'échelle */
@@ -4322,6 +4509,7 @@ sCopy.addEventListener('click',()=>{
 buildPanel(); build(); goView('34',true);
 IDB.open().then(async db=>{
   if(!db) return; const v=await IDB.get('vis');
+  try{await withPrintSettings(Object.values(svLocal.read()))}catch{}
   if(v&&typeof v==='object'){Object.entries(RENAME).forEach(([o,n])=>{if(v[o]&&!v[n]) v[n]=v[o];});}
   if(v&&typeof v==='object') Object.keys(VIS).forEach(k=>{if(v[k]) Object.assign(VIS[k],v[k]); if(!Array.isArray(VIS[k].covers)) VIS[k].covers=[];});
   buildPanel(); changed();
@@ -4336,9 +4524,9 @@ const svLocal={read(){try{return JSON.parse(localStorage.getItem(SV_LS)||'{}')||
 (async()=>{try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]); if(db&&user){const id=await user.id(); if(id){SV={db,uid:id,mode:'db'};}}}catch(e){} try{refreshSimSel();}catch(e){} })();
 const svCol=()=>SV.db.collection('data/users/'+SV.uid);
 async function svList(){
-  if(SV.mode==='db'){const q=await svCol().get(); return q.docs.map(d=>Object.assign({id:d.id},d.data()));}
+  if(SV.mode==='db'){const q=await svCol().get(); return withPrintSettings(q.docs.map(d=>Object.assign({id:d.id},d.data())));}
   await svMigrate();
-  return Object.entries(svLocal.read()).map(([id,d])=>Object.assign({id},d));
+  return withPrintSettings(Object.entries(svLocal.read()).map(([id,d])=>Object.assign({id},d)));
 }
 /* Anciennes sauvegardes locales : images déplacées de localStorage (5 Mo max) vers IndexedDB, une seule fois */
 let svMigrated=false;
@@ -4460,7 +4648,17 @@ function svSync(){
 const fmtDate=iso=>{try{return new Date(iso).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});}catch(e){return '';}};
 let svInfo=null;
 const simName=i=>[i.op,i.materiel].filter(Boolean).join(' – ');
-const simDate=d=>{const t=d&&(d.created||d.updated); if(!t) return ''; const x=new Date(t); return x.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'});};
+const timeOf=d=>{for(const t of [d.created,d.updated]){if(!t)continue;const n=Date.parse(t);if(Number.isFinite(n))return n}return null};
+const simDate=d=>{const t=timeOf(d);return t===null?'Sans date':new Date(t).toLocaleDateString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric'})};
+const chrono=document.getElementById('chrono');
+try{if(localStorage.getItem(KEY+'-sort')==='old')chrono.value='old'}catch{}
+function byCreation(a,b){
+ const x=timeOf(a),y=timeOf(b);
+ if(x===null||y===null)return (x===null)-(y===null);
+ return (chrono.value==='old'?1:-1)*(x-y)||String(a.name||'').localeCompare(b.name||'','fr',{numeric:true})
+}
+chrono.onchange=()=>{try{localStorage.setItem(KEY+'-sort',chrono.value)}catch{}svRender()};
+
 const $id=k=>document.getElementById(k);
 const edName=d=>d.info?.editeur||(typeof d.info==='string'?d.info.split(' – ')[0]:'Non renseigné');
 const kind=d=>({comptoir:'Comptoir',tourniquet:'Tourniquet',stoprayon:'Stop-pile',sol:'Présentoir de sol',silhouette:'Silhouette'}[MODELS[d.type]?.cat]||MODELS[d.type]?.label||d.type);
@@ -4489,7 +4687,7 @@ for(const k of ['needle','family','publisher'])$id(k).oninput=applyFilters;
 async function svRender(){
   svListEl.innerHTML='<p class="svempty">Chargement…</p>';
   let L=[]; try{L=await svList();}catch(e){svListEl.innerHTML='<p class="svempty">Impossible de lire les sauvegardes pour le moment.</p>'; return;}
-  L.sort((a,b)=>(b.updated||'').localeCompare(a.updated||''));
+  L.sort(byCreation);
   setupFilters(L);svListEl.innerHTML=''; {const miss=L.filter(d=>!d.thumb&&MODELS[d.type]).length; if(miss&&!thumbBusy){const b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.style.cssText='margin:0 0 10px;grid-column:1/-1;justify-self:start'; b.textContent=`Créer les aperçus manquants (${miss})`; b.addEventListener('click',()=>{b.disabled=true; fillThumbs();}); svListEl.appendChild(b);}
     if(!miss&&L.length&&!thumbBusy){const b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.style.cssText='margin:0 0 10px;grid-column:1/-1;justify-self:start'; b.textContent=`Refaire tous les aperçus (${L.length})`; b.addEventListener('click',()=>{b.disabled=true; fillThumbs(null,true);}); svListEl.appendChild(b);}}
   if(!L.length){$id('amount').textContent='0';svListEl.innerHTML='<p class="svempty">Aucune sauvegarde pour l\'instant. Clique sur « Enregistrer sous… » ou importe un fichier JSON.</p>'; return;}
@@ -4502,7 +4700,10 @@ async function svRender(){
     c.dataset.find=norm([d.name,typeof d.info==='string'?d.info:'',d.info?.op,d.info?.materiel,edName(d),kind(d),MODELS[d.type]?.label].join(' '));
     c.dataset.kind=kind(d);c.dataset.ed=edName(d);
     const more=document.createElement('button');more.innerText='•••';more.title='Autres actions';more.setAttribute('aria-label','Autres actions');more.onclick=()=>c.classList.toggle('editing');c.querySelector('.acts').append(more);
-    c.querySelector('.sub').textContent=[edName(d),kind(d),simDate(d)].join(' · ');
+    c.querySelector('.sub').textContent=[edName(d),kind(d)].join(' · ');
+    const cardPrint=printInfo(d.type,d.V,d.P),stamp=document.createElement('div'),day=document.createElement('span'),tag=document.createElement('span');
+    stamp.className='cardStamp';day.textContent=simDate(d);day.title='Date de création';tag.textContent=cardPrint.key==='mixte'?'Vernis + sérigraphie':cardPrint.tag;tag.title=cardPrint.detail;
+    stamp.append(day,tag);c.querySelector('.meta').prepend(stamp);c.dataset.find+=' '+norm(cardPrint.detail+' '+day.textContent);
     const go=c.querySelector('.go');go.onclick=async()=>{go.disabled=true;try{await svOpen(d.id);closeSaves()}finally{go.disabled=false}};
     if(d.thumb)c.querySelector('img').onclick=()=>go.click();
     const ow=c.querySelector('.ow'); ow.addEventListener('click',async()=>{if(ow.dataset.ok!=='1'){ow.dataset.ok='1'; ow.textContent='Confirmer ?'; return;} ow.disabled=true; await svWrite(d.id,d.name); svRender();});
@@ -4554,7 +4755,13 @@ document.getElementById('svExport').addEventListener('click',async()=>{
 /* Import multiple : chaque simulation devient directement une sauvegarde de « Mes simulations » */
 async function importMany(files){let n=0,bad=0,why=''; const now=new Date().toISOString(), newIds=[];
   for(const f of files){svMsg.textContent=`Import… ${n+bad+1} / ${files.length}`;
-    try{const d=JSON.parse(await f.text()); if(d&&d.format==='plvconf-bundle'){await importBundle(d); n++; continue;}
+    try{const d=JSON.parse(await f.text());
+      if(Array.isArray(d?.orders)&&!d.format){
+        const matched=await linkOrderRefs(d.orders);
+        if(files.length===1){await svRender();svMsg.textContent=matched?matched+' références de commande reconnues dans ce navigateur.':'Aucune référence reconnue. Les simulations sont inchangées.';return []}
+        n++;continue;
+      }
+      if(d&&d.format==='plvconf-bundle'){await importBundle(d); n++; continue;}
       regMats(d); if(!d||d.format!=='plvconf-simulation') throw 0; if(!MODELS[d.type]) throw {msg:'Ce fichier demande une version plus récente du configurateur : recharge la page (Cmd + Maj + R) puis réimporte.'};
       {const M=MODELS[d.type], known=new Set((M.slots||[]).map(x=>x.key)); if(Object.keys(d.slots||{}).some(k=>!known.has(k))) throw {msg:'Ce fichier utilise des réglages que cette version ne connaît pas : recharge la page (Cmd + Maj + R) puis réimporte.'};}
       const V={covers:[]}, imgs={};
@@ -4588,7 +4795,7 @@ function buildCompare(){
   const grp=new THREE.Group(), keepT=ST.type, keepD=G.showDims, gap=25, TH=75, TMAX=170, tgap=12;
   const keepB=G.showBooks; G.showDims=false; G.showBooks=CMP.books!==false; const built=[];
   CMP.items.forEach(it=>{const t=it.d.type, keepV=VIS[t]; ST.type=t; VIS[t]=it.V;
-    let r; try{r=MODELS[t].build(it.P,G,K,it.V);}catch(e){console.warn(e); VIS[t]=keepV; return;}
+    let r; try{r=MODELS[t].build(it.P,G,K,it.V);printModel(r.core,t,it.V,it.P);}catch(e){console.warn(e); VIS[t]=keepV; return;}
     VIS[t]=keepV; r.core.traverse(o=>{if(o.userData&&o.userData.isDims) o.visible=false;});
     const b=r.bounds, h=b.Htot-b.yBase; built.push({it,r,b,w:b.x1-b.x0,h,small:!MODELS[t].floor||h<50});});
   ST.type=keepT; G.showDims=keepD; G.showBooks=keepB;
@@ -4612,7 +4819,7 @@ function buildCompare(){
     kv:[['Comparaison',`${CMP.items.length} PLV`,true],['Tables',`${tops.length}`]],measures:[],alerts:[],fill:null};}
 const cmpOv=document.getElementById('cmpOverlay'), cmpList=document.getElementById('cmpList'), cmpExit=document.getElementById('cmpExit');
 let cmpSel=[]; // ordre choisi (ids)
-async function cmpRender(){let L=[]; try{L=await svList();}catch(e){} L.sort((a,b)=>(b.updated||'').localeCompare(a.updated||''));
+async function cmpRender(){let L=[]; try{L=await svList();}catch(e){} L.sort(byCreation);
   const byId=Object.fromEntries(L.map(d=>[d.id,d])); cmpSel=cmpSel.filter(id=>byId[id]);
   const rows=cmpSel.map(id=>byId[id]).concat(L.filter(d=>!cmpSel.includes(d.id)));
   cmpList.innerHTML=''; if(!rows.length){cmpList.innerHTML='<p class="svempty">Aucune simulation enregistrée.</p>'; return;}
@@ -4630,7 +4837,7 @@ function cmpQuit(){CMP={on:false,items:[]}; cmpExit.hidden=true; document.getEle
 document.getElementById('cmpBtn').addEventListener('click',()=>{cmpOv.hidden=false; if(!cmpSel.length&&CMP.items.length) cmpSel=CMP.items.map(i=>i.id); cmpRender();});
 document.getElementById('cmpClose').addEventListener('click',()=>{cmpOv.hidden=true;});
 cmpOv.addEventListener('click',e=>{if(e.target===cmpOv) cmpOv.hidden=true;});
-document.getElementById('cmpAll').addEventListener('click',async()=>{const L=await svList(); cmpSel=L.sort((a,b)=>(b.updated||'').localeCompare(a.updated||'')).map(d=>d.id); cmpRender();});
+document.getElementById('cmpAll').addEventListener('click',async()=>{const L=await svList(); cmpSel=L.sort(byCreation).map(d=>d.id); cmpRender();});
 document.getElementById('cmpNone').addEventListener('click',()=>{cmpSel=[]; cmpRender();});
 document.getElementById('cmpGo').addEventListener('click',cmpShow);
 try{if(localStorage.getItem('plvconf-cmp-books')==='0') document.getElementById('cmpBooks').checked=false;}catch(e){}
@@ -4641,7 +4848,7 @@ cmpExit.addEventListener('click',cmpQuit);
 const simSel=document.getElementById('simSel'); let simList=[];
 function simSelSync(){const v=curSave?curSave.id:''; if(simSel.value!==v) simSel.value=[...simSel.options].some(o=>o.value===v)?v:'';}
 async function refreshSimSel(){
-  try{simList=(await svList()).sort((a,b)=>(b.updated||'').localeCompare(a.updated||''));}catch(e){simList=[];}
+  try{simList=(await svList()).sort(byCreation);}catch(e){simList=[];}
   simSel.innerHTML='';
   const add=(v,t,dis)=>{const o=document.createElement('option'); o.value=v; o.textContent=t; if(dis) o.disabled=true; simSel.appendChild(o); return o;};
   add('','Sans titre');
@@ -4754,6 +4961,287 @@ elStudio('previewBooks').onclick=()=>{G.showBooks=!G.showBooks;buildPanel();chan
 tabsEl.addEventListener('click',()=>{document.body.classList.remove('compact');if(innerWidth<=880)document.querySelector('.stephead').scrollIntoView({block:'nearest'})})
 
 document.querySelectorAll('.topbar button').forEach(b=>{if(b.title&&!b.getAttribute('aria-label'))b.setAttribute('aria-label',b.title)});
+/* Le livre est construit dans le repère de la boîte de départ. Le feuilletage
+   est en retrait, le dos est arrondi et le mors est marqué sur les deux plats. */
+function reliure(geom,flat,variant){
+ const {width:w,height:h,depth:d}=geom.parameters;
+ const H=flat?d:h,T=flat?h:d,W=w,A=W*.5,B=H*.5,C=T*.5;
+ const paper=Math.min(.036,T*.065), radius=Math.min(.155,C*.42);
+ const pos=[],uv=[],norm=[],ix=[],res=new THREE.BufferGeometry();
+ function xyz(x,y,z){return flat?[x,z,-y]:[x,y,z]}
+ function face(id,X,Y,point){
+  const n=pos.length/3,start=ix.length;
+  for(let j=0;j<Y.length;j++)for(let i=0;i<X.length;i++){
+   const [x,y,z,nx,ny,nz,u,v]=point(X[i],Y[j]);
+   pos.push(...xyz(x,y,z));norm.push(...xyz(nx,ny,nz));uv.push(u,v);
+   if(j&&i){let a=n+(j-1)*X.length+i-1,b=a+1,c=a+X.length;ix.push(a,b,c,b,c+1,c)}
+  }
+  res.addGroup(start,ix.length-start,id)
+ }
+ const steps=[-B,-B+.04,-B+.12,0,B-.12,B-.04,B];
+ const Z=[-C,-C+paper,-C+paper+.012,-C+paper+.036,0,C-paper-.036,C-paper-.012,C-paper,C];
+ const lip=z=>Math.min(1,Math.max(0,(Math.abs(z)-(C-paper-.012))/.012));
+ const X=[-A,-A+radius,-A+.35,0,A-.08,A];
+ const yedge=y=>Math.max(0,1-(B-Math.abs(y))/.041);
+ const bevel=z=>Math.sign(z)*Math.max(0,1-(C-Math.abs(z))/paper);
+ const N=(x,y,z)=>{let r=Math.hypot(x,y,z);return [x/r,y/r,z/r]};
+ const dx=z=>A-.052*(1-lip(z));
+ const dy=z=>B-.045*(1-lip(z));
+ const spineInset=z=>radius-Math.sqrt(Math.max(0,radius*radius-Math.pow(Math.max(0,Math.abs(z)-C+radius),2)));
+ face(0,Z.slice().reverse(),steps,(z,y)=>[dx(z),y*dy(z)/B,z,...N(1,Math.sign(y)*yedge(y)*.28,bevel(z)*.21),.5-z/T,.5+y/H]);
+ const spine=[];
+ for(let j=0;j<=6;j++)spine.push(-C+radius-radius*Math.cos(j*Math.PI/12));
+ spine.push(0,...spine.slice().reverse().map(v=>-v));
+ face(1,spine,steps,(z,y)=>{const a=Math.max(0,(Math.abs(z)-C+radius)/radius);
+ return [-A+spineInset(z),y,z,...N(-Math.sqrt(Math.max(0,1-a*a)),Math.sign(y)*yedge(y)*.36,Math.sign(z)*a),flat?.5-y/H:.5+z/T,flat?.5+z/T:.5+y/H]});
+ for(const sign of [1,-1]){
+   face(flat?(sign>0?5:4):(sign>0?2:3),X,sign>0?Z.slice().reverse():Z,(x,z)=>{
+    const u=.5+x/W,low=-A+spineInset(z);
+    return [low+u*(dx(z)-low),dy(z)*sign,z,...N(u>.999?.4:u<.001?-.32:0,sign,bevel(z)*.24),flat&&sign>0?1-u:u,.5+(flat?1:-sign)*z/T]
+   });
+   const cols=[-A+radius,-A+.24,-A+.38,-A+.46,-A+.50,-A+.54,-A+.58,-A+.64,-A+.78,-A+1.12,-A+2,0,A-1.6,A-.32,A-.06,A].filter((x,i,l)=>x>=-A+radius&&x<=A).sort((a,b)=>a-b);
+   face(flat?(sign>0?2:3):(sign>0?4:5),sign>0?cols:cols.slice().reverse(),steps,(x,y)=>{
+    const m=x+A-.531,fall=Math.exp(-m*m/.005),edge=x>A-.059?1:0;
+    const curve=.014*Math.cos((y/B)*1.8+variant*.4)*Math.sin(Math.PI*(.5+x/W));
+    return [x,y,sign*(C-.028*fall-.009*edge-.009*yedge(y)-.014+curve),...N(-11*m*fall+edge*.32+.012*Math.sin(1.5*x+variant),Math.sign(y)*yedge(y)*.24+.009*Math.sin(y+variant),sign),.5+sign*x/W,.5+(flat?sign:1)*y/H]
+   });
+ }
+ res.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));res.setAttribute('normal',new THREE.Float32BufferAttribute(norm,3));res.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));res.setIndex(ix);return res
+}
+/* Les reflets des panneaux lumineux varient selon le point de vue. */
+function lightCards(p,degree,turn,paper,ink=''){
+ p.customProgramCacheKey=()=> 'card2026-'+degree+'-'+turn+'-'+paper+'-'+ink;
+ p.onBeforeCompile=shader=>{
+ shader.uniforms.coatValue={value:degree};shader.uniforms.lightSide={value:turn};
+ shader.fragmentShader='uniform float coatValue; uniform float lightSide;\n'+shader.fragmentShader;
+ const gloss=`
+ vec3 eyeRay=normalize(vViewPosition);
+ vec3 rn=reflect(-eyeRay,normal);
+ float shine=coatValue;
+ // Sur encre nue la brillance varie avec la densité imprimée.
+ float density=1.-clamp(dot(diffuseColor.rgb,vec3(.2126,.7152,.0722)),0.,1.);
+ ${ink==='numerique'?'shine*=.52+.78*density;':ink==='eau'?'shine*=.68+.46*density;':ink==='offset'?'shine*=.88+.20*density;':ink==='serie'?'shine*=.66+.63*density;':''}
+ 
+ vec2 panelUV=rn.xy*vec2(lightSide,1.);
+ float fuzz=mix(.28,.047,shine);
+ float band=1.-smoothstep(.067,.067+fuzz,abs(panelUV.x+.43+.21*panelUV.y));
+ band*=1.-smoothstep(.38,.60,abs(panelUV.y-.14));
+ float sideCard=1.-smoothstep(.08,.09+fuzz,abs(panelUV.x-.85));
+ float topCard=1.-smoothstep(.05,.06+fuzz,abs(panelUV.y-.81));
+ float fres=pow(1.-clamp(dot(eyeRay,normal),0.,1.),4.);
+ float power=(.01+.19*shine*shine)*(band+.46*sideCard+.56*topCard)+fres*(.055+.16*shine);
+ ${ink?`
+ // Seconde boîte à lumière, configurée pour les surfaces plastifiées au trois-quarts.
+ float lightStrip=abs(panelUV.x+.713-.52*(panelUV.y+.44));
+ float stripe=1.-smoothstep(.006,.036+.093*(1.-shine),lightStrip);
+ stripe*=1.-smoothstep(.115,.275,abs(panelUV.y+.45));
+ power+=stripe*shine*shine*.184;
+ `:''}
+ outgoingLight=mix(outgoingLight,vec3(1.,.992,.982),clamp(power,0.,.42));
+ `;
+ if(paper)shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+  float edgeU=min(vUv.x,1.-vUv.x);
+  float tooth=sin(187.2*vUv.x+sin(17.*vUv.y)*.45)*.012;
+  diffuseColor.rgb *= (.98+tooth)*(1.-.26*exp(-edgeU*32.));
+ `);
+ else shader.fragmentShader=shader.fragmentShader.replace('#include <output_fragment>',gloss+'\n#include <output_fragment>').replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );',gloss+'\n gl_FragColor = vec4( outgoingLight, diffuseColor.a );');
+ };
+}
+/* Occlusion de proximité dans l'espace écran. Les distances sont exprimées
+   dans l'unité de la scène, indépendamment de la résolution d'export. */
+function studioAO(gpu,world,lens,floor,ctx,w,h,span,release){
+ const rt=release(new THREE.WebGLRenderTarget(w,h,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,depthBuffer:true}));
+ const range=lens.far*.27;
+ lens.near=span*.6;lens.far=range;lens.updateProjectionMatrix();
+ const pass=release(new THREE.ShaderMaterial({
+  uniforms:{extent:{value:range}},side:THREE.DoubleSide,
+  vertexShader:`varying vec3 vn;varying float vz;
+  void main(){vec4 p=modelViewMatrix*vec4(position,1.);vn=normalMatrix*normal;vz=-p.z;gl_Position=projectionMatrix*p;}`,
+  fragmentShader:`varying vec3 vn;varying float vz;uniform float extent;
+  void main(){
+   vec3 n=normalize(vn)*(gl_FrontFacing?1.:-1.);
+   float z=clamp(vz/extent,.0001,.99999)*255.;
+   gl_FragColor=vec4(floor(z)/255.,fract(z),n.xy*.5+.5);
+  }`}));
+ world.overrideMaterial=pass;gpu.setRenderTarget(rt);gpu.setClearColor(0,0);
+ try{gpu.render(world,lens)}finally{gpu.setRenderTarget(null);world.overrideMaterial=null}
+ const quad=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,-1,0,2);
+ const ao=release(new THREE.ShaderMaterial({
+  uniforms:{posTex:{value:rt.texture},extent:{value:range},xy:{value:new THREE.Vector2(2/lens.projectionMatrix.elements[0],2/lens.projectionMatrix.elements[5])},px:{value:new THREE.Vector2(1/w,1/h)},radius:{value:Math.min(4.5,span*.061)}},
+  vertexShader:`varying vec2 q; void main(){q=uv; gl_Position=vec4(position.xy,0.,1.);}`,
+  fragmentShader:`varying vec2 q;
+  uniform sampler2D posTex; uniform float extent;uniform vec2 xy;uniform vec2 px;uniform float radius;
+  float depth(vec4 a){return (a.r+a.g/255.)*extent;}
+  vec3 rec(vec2 st,float z){return vec3((st-.5)*xy*z,-z);}
+  void main(){
+   vec4 cc=texture2D(posTex,q);float z=depth(cc);
+   if(z<=0.){gl_FragColor=vec4(1.);return;}
+   vec3 center=rec(q,z);vec2 v=cc.ba*2.-1.;vec3 n=normalize(vec3(v,sqrt(max(0.,1.-dot(v,v)))));
+   float start=6.2831853*fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+   float oc=0.;float bias=max(extent*.000031,z*xy.y*px.y*.29);
+   for(int i=0;i<36;i++){
+    float f=(float(i)+.5)/36.;float a=start+float(i)*2.399963;
+    vec2 ss=q+vec2(cos(a),sin(a))*(radius*(.036+.964*f*f))/(xy*z);
+    ss=(floor(ss/px)+.5)*px;vec4 sampleData=texture2D(posTex,ss);float other=depth(sampleData);
+    if(other<=0.||distance(cc.ba,sampleData.ba)<0.012||ss.x<=0.||ss.y<=0.||ss.x>=1.||ss.y>=1.)continue;
+    vec3 r=rec(ss,other)-center;float len=length(r);
+    oc+=max(0.,(dot(n,r)-bias)/max(.0001,len)-.035)*(1.-smoothstep(.0,radius*1.35,len));
+   }
+   float atten=max(.54,1.-1.61*oc/36.);
+   atten=mix(1.,atten,smoothstep(.0,.015,min(min(q.x,1.-q.x),min(q.y,1.-q.y))));
+   gl_FragColor=vec4(atten,atten,atten,1.);
+  }`}));
+ quad.add(new THREE.Mesh(release(new THREE.PlaneGeometry(2,2)),ao));gpu.render(quad,cam);
+ ctx.save();ctx.globalCompositeOperation='multiply';ctx.filter='blur('+Math.max(.7,w/1200)+'px)';ctx.drawImage(gpu.domElement,0,0);ctx.restore()
+}
+/* Photographie : un studio indépendant. Les matériaux et les maillages de travail restent intacts. */
+const photoDlg=$id('photoDlg'),photoOut=$id('photoOut'),photoRef=$id('photoRef'),photoInfo=$id('photoInfo');
+let shotToken=0, photoGPU;
+function photoPaper(){
+ const c=document.createElement('canvas');c.width=512;c.height=192;
+ const ctx=c.getContext('2d');let seed=157;
+ const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ for(let i=0;i<512;i++){
+  const d=Math.min(i,511-i),v=223+rand()*19-(i%13===0?22:0)-98*Math.exp(-d/14)-43*Math.exp(-d/2);
+  ctx.fillStyle='rgb('+v+','+(v-4)+','+(v-13)+')';ctx.fillRect(i,0,1,192)
+ }
+ for(let i=0;i<4200;i++){ctx.fillStyle='rgba(92,72,48,'+rand()*.16+')';ctx.fillRect(512*rand(),192*rand(),1,rand()*17)}
+ return [0,1].map(k=>{const tex=new THREE.CanvasTexture(c);tex.anisotropy=8;tex.center.set(.5,.5);tex.rotation=k*Math.PI/2;return tex})
+}
+const photoSheets=photoPaper();
+function photoCamera(obj,w,h){
+ const box=new THREE.Box3();obj.updateMatrixWorld(true);
+ obj.traverseVisible(o=>{if(o.isMesh){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();box.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld))}});
+ if(box.isEmpty())throw Error('Modèle vide');
+ const center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3()),span=size.length(),dir=camera.position.clone().sub(controls.target).normalize();
+ const lens=new THREE.PerspectiveCamera(20,w/h,span*.02,span*55);
+ const point=r=>{lens.position.copy(center).addScaledVector(dir,r);lens.lookAt(center);lens.updateMatrixWorld()};
+ let r=span*4;for(let i=0;i<4;i++){point(r);let m=0;for(let k=0;k<8;k++){const a=box.min,b=box.max,p=new THREE.Vector3(k&1?a.x:b.x,k&2?a.y:b.y,k&4?a.z:b.z).project(lens);m=Math.max(m,Math.abs(p.x),Math.abs(p.y))}r*=m/.805}
+ point(r);return {center,size,span,dir,lens,box}
+}
+async function photograph(){
+ const ticket=++shotToken;
+ const turn=Number($id('softSide').value),finish=$id('coat').value;
+ printCaption();
+ const flavour=[$id('coat'),$id('softSide'),$id('photoSize')];
+ flavour.forEach(i=>i.disabled=true);
+ const w=+$id('photoSize').value,h=w*.75,N=w>1500?48:24;
+ const btn=$id('photoSave'),run=$id('photoRun'),roll=$id('reveal');
+ btn.disabled=run.disabled=roll.disabled=true;photoInfo.textContent='Préparation du modèle…';roll.value=0;roll.oninput();
+ const trash=new Set(),release=o=>{trash.add(o);return o};
+ try{
+  await svSettle();if(ticket!==shotToken)return;
+  if(!photoGPU)photoGPU=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:true});
+  const gpu=photoGPU;gpu.setSize(w,h,false);gpu.setClearColor(0xeff1f4,1);
+  const sceneP=new THREE.Scene(),item=R.core.clone(true);
+  sceneP.add(item);
+  item.traverse(o=>{if(o.isSprite||o.isLine&&!o.isLineSegments||o.userData.views!==undefined)o.visible=false});
+  const {center,size,span,dir,lens,box}=photoCamera(item,w,h);
+  const lamp=new THREE.DirectionalLight(0xffffff,.36),bounce=new THREE.DirectionalLight(0xffffff,.20),dome=new THREE.HemisphereLight(0xfffaf2,0xe2ded6,1);
+  sceneP.add(lamp,lamp.target,bounce,dome);lamp.position.set(70,160,110);bounce.position.set(-90,50,-80);
+  const pad=baseShadow.clone();pad.position.copy(center);pad.position.y=box.min.y-.001;pad.scale.set(size.x*1.51,size.z*1.51,1);pad.visible=dir.y>0;sceneP.add(pad);
+  for(const canvas of [photoRef,photoOut]){canvas.width=w;canvas.height=h}
+  const out=photoOut.getContext('2d',{alpha:false}),ref=photoRef.getContext('2d',{alpha:false});
+  gpu.shadowMap.enabled=false;gpu.render(sceneP,lens);ref.drawImage(gpu.domElement,0,0);out.drawImage(photoRef,0,0);
+  const cache=new Map(),edges=new Map(),covers=new Map();
+  function surface(m,isCover=false){const mats=isCover?covers:cache;
+   if(!m)return m;if(mats.has(m))return mats.get(m);
+   let p=m.clone();
+   if(m.map===PAGES.u.map||m.map===PAGES.v.map)p.map=photoSheets[m.map===PAGES.v.map?1:0];
+   if(m.isMeshLambertMaterial&&m.map&&!m.transparent){
+    p.dispose();p=new THREE.MeshPhongMaterial({map:p.map,color:m.color,side:m.side,specular:m.userData.wood?0x0b0907:0x101010,shininess:m.userData.wood?18:32,polygonOffset:m.polygonOffset,polygonOffsetUnits:m.polygonOffsetUnits,polygonOffsetFactor:m.polygonOffsetFactor});
+   }
+   if(m.isMeshBasicMaterial&&editions.includes(m)){p.dispose();p=new THREE.MeshPhongMaterial({map:m.map,shininess:35,specular:0x131313})}
+   const paper=m.map===PAGES.u.map||m.map===PAGES.v.map;
+   const photoCoat=isCover?.56:.25;
+   if(paper&&p.map){p.color.multiplyScalar(.94);lightCards(p,0,turn,true)}
+   else if(m.userData.printEffect){setPrintLook(p,finish==='auto'?m.userData.printEffect:finish,turn)}
+   else if(p.map&&!m.userData.wood&&(p.isMeshPhongMaterial||p.isMeshStandardMaterial)){
+     if(p.isMeshPhongMaterial){p.shininess=10+photoCoat*70;p.specular.setScalar(.012+.056*photoCoat)}
+     
+     lightCards(p,photoCoat,turn,false)
+   }else if(p.isMeshPhongMaterial&&!p.map&&p.shininess>=50&&!p.transparent){
+     lightCards(p,.93,turn,false)
+   }
+   p.shadowSide=THREE.DoubleSide;mats.set(m,p);return release(p)
+  }
+  item.traverse(o=>{if(o.isLine)o.visible=false;if(!o.isMesh)return;
+   let parent=o.parent;while(parent&&!parent.userData.isBooks)parent=parent.parent;
+   let coverId=-1;
+   if(parent&&Array.isArray(o.material)&&o.material.length===6&&o.geometry.type==='BoxGeometry'){
+    const [a,b,c,,e]=o.material;
+    const {width:w,height:h,depth:d}=o.geometry.parameters;
+    const paper=m=>m&&(m.map===PAGES.u.map||m.map===PAGES.v.map);
+    const flat=paper(a)&&paper(e)&&!paper(c)&&!paper(b);
+    if((flat||paper(a)&&paper(c)&&!paper(e))&&Math.min(w,flat?d:h)>4&&(flat?h:d)>.14&&(flat?h:d)<.54*w){
+      const shape=[w,h,d,flat,edges.size%4].join(':');
+      if(!edges.has(shape))edges.set(shape,release(reliure(o.geometry,flat,edges.size%4)));
+      o.geometry=edges.get(shape);coverId=flat?2:4;
+    }
+   }
+   o.castShadow=o.receiveShadow=true;o.material=Array.isArray(o.material)?o.material.map((m,i)=>surface(m,i===coverId)):surface(o.material);
+   if(!Array.isArray(o.material)&&o.material.transparent&&o.material.opacity<.6)o.castShadow=false
+  });
+  const floor=new THREE.Mesh(release(new THREE.PlaneGeometry(span*12,span*12)),release(new THREE.ShadowMaterial({opacity:.22,color:0x253448})));
+  floor.rotation.x=-Math.PI*.5;floor.position.copy(center);floor.position.y=box.min.y-span*.00028;floor.receiveShadow=true;floor.visible=dir.y>.01;sceneP.add(floor);
+  pad.material=release(pad.material.clone());pad.material.opacity=.76;pad.position.y=box.min.y-span*.0001;pad.renderOrder=3;
+  gpu.shadowMap.enabled=true;gpu.shadowMap.type=THREE.PCFSoftShadowMap;lamp.castShadow=true;
+  const sm=lamp.shadow;sm.mapSize.set(2048,2048);sm.bias=-.00015;sm.normalBias=span*.00065;
+  const d=span*.535;Object.assign(sm.camera,{left:-d,right:d,top:d,bottom:-d,near:span*.75,far:span*3});sm.camera.updateProjectionMatrix();lamp.target.position.copy(center);
+  dome.color.setHex(0xfffdfb);dome.groundColor.setHex(0xe4e7ef);dome.intensity=.49;
+  lamp.color.setHex(0xfffcf8);lamp.intensity=.8;
+  bounce.color.setHex(0xe9f1ff);bounce.position.set(.9*turn,.38,-.55);bounce.intensity=.24;
+  const front=new THREE.DirectionalLight(0xfffbf4,.185);front.position.set(.25,.05,1);sceneP.add(front);
+  const key=new THREE.Vector3(-.82*turn,1.18,1.12).normalize(),u=new THREE.Vector3(1,0,0).cross(key).normalize(),v=key.clone().cross(u);
+  for(let i=0;i<N;i++){
+   if(ticket!==shotToken)break;
+   const theta=i*2.39996323,r=Math.sqrt(((i*13)%N+.5)/N)*.78;
+   const light=key.clone().addScaledVector(u,r*Math.sin(theta)).addScaledVector(v,r*Math.cos(theta)).normalize();
+   lamp.position.copy(center).addScaledVector(light,span*1.85);
+   lens.setViewOffset(w,h,((i*7)%N+.5)/N-.5,((i*11)%N+.5)/N-.5,w,h);
+   gpu.render(sceneP,lens);
+   out.globalAlpha=1/(i+1);out.drawImage(gpu.domElement,0,0);out.globalAlpha=1;
+   photoInfo.textContent='Calcul des ombres · '+(i+1)+' / '+N;
+   if(i===0)roll.disabled=false;
+   await nextFrame();
+  }
+  if(ticket===shotToken&&floor.visible){
+   // Diffusion de l’ombre sur le fond uniquement. Le modèle garde tout son piqué.
+   const backdrop=document.createElement('canvas');backdrop.width=w;backdrop.height=h;
+   const mix=backdrop.getContext('2d');mix.fillStyle='#eff1f4';mix.fillRect(0,0,w,h);
+   mix.drawImage(photoOut,0,0);
+   floor.visible=pad.visible=false;lamp.castShadow=false;gpu.shadowMap.enabled=false;
+   gpu.setClearColor(0,0);lens.clearViewOffset();sceneP.overrideMaterial=release(new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));
+   gpu.render(sceneP,lens);
+   mix.globalCompositeOperation='destination-out';mix.drawImage(gpu.domElement,0,0);
+   mix.globalCompositeOperation='destination-over';mix.fillStyle='#eff1f4';mix.fillRect(0,0,w,h);
+   const blur=document.createElement('canvas');blur.width=w;blur.height=h;const soft=blur.getContext('2d');soft.fillStyle='#eff1f4';soft.fillRect(0,0,w,h);
+   soft.filter='blur('+Math.round(w*.012)+'px)';soft.drawImage(backdrop,0,0);
+   mix.globalCompositeOperation='source-over';mix.drawImage(blur,0,0);
+   mix.globalCompositeOperation='destination-out';
+   for(const [x,y] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]])mix.drawImage(gpu.domElement,x,y);
+   mix.globalCompositeOperation='source-atop';
+   const light=mix.createRadialGradient(w*.38,h*.26,w*.04,w*.38,h*.26,w*.86);
+   light.addColorStop(0,'rgba(255,255,255,.38)');light.addColorStop(.52,'rgba(255,255,255,.01)');light.addColorStop(1,'rgba(100,115,137,.16)');mix.fillStyle=light;mix.fillRect(0,0,w,h);
+   out.drawImage(backdrop,0,0)
+  }
+  if(ticket===shotToken){
+   floor.visible=dir.y>.01;pad.visible=false;lamp.castShadow=false;gpu.shadowMap.enabled=false;lens.clearViewOffset();
+   try{studioAO(gpu,sceneP,lens,floor,out,w,h,span,release)}catch(e){console.warn('Ombres de contact indisponibles',e)}
+  }
+  if(sm.map)sm.map.dispose();
+  if(ticket===shotToken){btn.disabled=false;photoInfo.textContent=w+' × '+h+' px · '+N+' échantillons'}
+ }catch(error){console.warn(error);photoInfo.textContent='Rendu indisponible. Réessaie en 1 200 px.'}
+ finally{for(const r of trash)r.dispose();if(ticket===shotToken){run.disabled=false;flavour.forEach(i=>i.disabled=false)}}
+}
+$id('reveal').oninput=e=>{photoRef.style.clipPath='inset(0 '+(100-Number($id('reveal').value))+'% 0 0)'};
+$id('photoOpen').onclick=()=>{if(WALK.on)walkSet(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$id('coat').value='auto';photoDlg.showModal();photograph()};
+$id('photoClose').onclick=()=>photoDlg.close();
+photoDlg.onclose=()=>{shotToken++;for(const k of ['photoRun','softSide','photoSize','coat'])$id(k).disabled=false;};
+$id('photoRun').onclick=photograph;
+for(const id of ['softSide','coat','photoSize'])$id(id).onchange=()=>{printCaption();photoInfo.textContent='Clique sur Recalculer pour appliquer les réglages.';$id('photoSave').disabled=true};
+$id('photoSave').onclick=()=>photoOut.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='Studio-'+ST.type+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),8000)},'image/png');
+
 const clock=new THREE.Clock();
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 (function loop(now){
