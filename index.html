@@ -655,7 +655,7 @@ aside{overflow:visible}.stephead{padding:15px 18px 9px}.stephead h2{font-size:19
 @container(max-width:500px){#photoOpen{padding:0 7px;font-size:11px}.pov select{width:75px}#stage .zoompad{bottom:59px}}
 </style>
 <header class="topbar">
-  <div class="brand" title="Atelier PLV · Carton et métal · 22/12"><div class="emblem"><svg width="35" height="35" viewBox="0 0 32 32"><path fill="#2358ed" d="M1 7 15 0l15 7-14 7z"/><path fill="#153dba" d="m1 11 13 6v15L1 25z"/><path fill="#467cff" d="m18 17 12-6v14l-12 7z"/></svg></div><h1>Atelier PLV</h1></div>
+  <div class="brand" title="Atelier PLV · Reliure et tranches · 22/12"><div class="emblem"><svg width="35" height="35" viewBox="0 0 32 32"><path fill="#2358ed" d="M1 7 15 0l15 7-14 7z"/><path fill="#153dba" d="m1 11 13 6v15L1 25z"/><path fill="#467cff" d="m18 17 12-6v14l-12 7z"/></svg></div><h1>Atelier PLV</h1></div>
   <label class="cursim" title="Passer d'une simulation enregistrée à l'autre"><span class="lab">Projet</span><select id="simSel" aria-label="Simulation affichée"></select><span class="curSave" id="curSave" hidden></span></label>
   <span class="sp"></span>
   <div class="histbtns" role="group" aria-label="Historique" style="display:flex;gap:6px"><button type="button" class="tb icon" id="undoBtn" title="Annuler (Ctrl+Z)" aria-label="Annuler" disabled><svg viewBox="0 0 16 16"><path d="M5.5 3.5L2 7l3.5 3.5M2.5 7H10a4 4 0 010 8H8"/></svg></button><button type="button" class="tb icon" id="redoBtn" title="Rétablir (Ctrl+Maj+Z)" aria-label="Rétablir" disabled><svg viewBox="0 0 16 16"><path d="M10.5 3.5L14 7l-3.5 3.5M13.5 7H6a4 4 0 000 8h2"/></svg></button></div>
@@ -1080,7 +1080,7 @@ MODELS['comptoir-bois']={
         parts.push({m:bw*bh*bt*per*0.75,y:y0+bh/2,d:dB-per*bt/2});
       } else {
         const x0=cx-per*bt/2;
-        if(detailed) for(let i=0;i<per;i++){const ci=(i+f*3+k*5)%8; box(books,x0+i*bt+0.03,x0+(i+1)*bt-0.03,y0,y0+bh,dB-bw,dB,clash?K.mat.clash:K.bookSpine(ci),edges);}
+        if(detailed) for(let i=0;i<per;i++){const ci=i+f*3+k*5; box(books,x0+i*bt+0.03,x0+(i+1)*bt-0.03,y0,y0+bh,dB-bw,dB,clash?K.mat.clash:K.bookSpine(ci,bw,bh),edges);}
         else box(books,x0,x0+per*bt,y0,y0+bh,dB-bw,dB,clash?K.mat.clash:K.mat.pages,K.mat.bookEdge);
         parts.push({m:bw*bh*bt*per*0.75,y:y0+bh/2,d:dB-bw/2});
       }
@@ -1318,7 +1318,7 @@ MODELS['comptoir-carton']={
      for(let j=0;j<F;j++){const cx=t+fwF*(j+0.5), fi=k*F+j; /* plusieurs facings : une pile = un titre (couverture n° fi) */
       for(let i=0;i<per;i++){
         if(P.orient==='face') K.box(books,cx-bw/2,cx+bw/2,y+0.02,y+bh,-(back-i*bt-0.03),-(back-(i+1)*bt+0.03),clashW?K.mat.clash:K.bookFace(F>1?fi:i+k*5,bw,bh),K.mat.bookEdge);
-        else {const x0=cx-per*bt/2+i*bt; K.box(books,x0+0.03,x0+bt-0.03,y+0.02,y+bh,-back,-(back-bw),clashW?K.mat.clash:K.bookSpine((i+k*3)%8),K.mat.bookEdge);}
+        else {const x0=cx-per*bt/2+i*bt; K.box(books,x0+0.03,x0+bt-0.03,y+0.02,y+bh,-back,-(back-bw),clashW?K.mat.clash:K.bookSpine(i+k*3,bw,bh),K.mat.bookEdge);}
       }
       if(per) parts.push({m:bw*bh*bt*per*0.75,y:y+bh/2,d:back-Di/2});}}
     let total=0; for(let k=0;k<N;k++) total+=perK(k)*F; const Hstruct=Hb-yJ, Htot=Math.max(Hstruct,G.showBooks&&per?yk(N-1)+bh-yJ:0);
@@ -1451,7 +1451,7 @@ MODELS['tourniquet-hannecke-u']={
         for(let i=0;i<per;i++){const fm=K.bookFace(i+q*3+k*5,bw,bh);
           const z1=R-w-0.05-i*bt, z0=z1-bt+0.06; K.box(bg,cx-bw/2,cx+bw/2,y+0.02,y+bh,z0,z1,fm,K.mat.bookEdge);
           const fm2=K.bookFace(i+q*3+k*5+2,bw,bh), xs1=R-w-0.1, zz1=zc-0.05-i*bt, zz0=zz1-bt+0.06;
-          K.box(bg,xs1-bw,xs1,y+0.02,y+bh,zz0,zz1,[fm2[1],fm2[0],fm2[2],fm2[3],fm2[4],fm2[5]],K.mat.bookEdge);}
+          K.box(bg,xs1-bw,xs1,y+0.02,y+bh,zz0,zz1,Object.assign(fm2,{binding:'right'}),K.mat.bookEdge);}
       }
       mPl+=((2*R)**2-2*(R-zc)*(R-x1b))*w*1.2;
       if(per) parts.push({m:bw*bh*bt*per*8*0.75,y:y+bh/2});
@@ -2064,10 +2064,12 @@ MODELS['tourniquet-metal']={
     }
     let nCases=0;
     const sw=C<=1?(+P.sw||0):0, Ds=bw+2*rr+0.6;
+    let perSpine=0;
     if(sw>0){
       /* Moulinet à 2 cases par face : case facing (couvertures) + case dos (livres tranche vers l'extérieur).
          Bloc local (face +z) : x ∈ [H-L, H], case dos côté intérieur, case facing côté bord ; son extrémité montre les tranches sur la face voisine. */
       const L=cw+sw, H=(L+dz)/2, nS=Math.max(0,Math.floor((sw-2*rr-0.3)/bt+1e-6));
+      perSpine=nS;
       const wcase=(g,y,xa,xb,za,zb)=>{
         rod(g,V3(xa,y,za),V3(xb,y,za)); rod(g,V3(xa,y,zb),V3(xb,y,zb)); rod(g,V3(xa,y,za),V3(xa,y,zb)); rod(g,V3(xb,y,za),V3(xb,y,zb));
         [1/3,2/3].forEach(f=>{const x=xa+(xb-xa)*f; rod(g,V3(x,y,za),V3(x,y,zb));});
@@ -2085,14 +2087,14 @@ MODELS['tourniquet-metal']={
           const cx=fxb-0.25-bw/2;
           for(let i=0;i<per;i++){
             const z0=fza+rr+0.15+i*bt, fm=K.bookFace(i+q*3+k*5,bw,bh);
-            K.box(bg,cx-bw/2,cx+bw/2,y+rr,y+rr+bh,z0+0.03,z0+bt-0.03,clash?K.mat.clash:[fm[1],fm[1],fm[2],fm[3],fm[4],fm[5]],K.mat.bookEdge);
+            K.box(bg,cx-bw/2,cx+bw/2,y+rr,y+rr+bh,z0+0.03,z0+bt-0.03,clash?K.mat.clash:fm,K.mat.bookEdge);
           }
           // case dos (intérieur)
           const sxa=H-L+rr, sxb=H-cw-rr, sza=H-Ds, szb=H;
           wcase(g,y,sxa,sxb,sza,szb);
           for(let i=0;i<nS;i++){
-            const x0=sxa+rr+0.15+i*bt, ci=(i*3+q*5+k*7)%8;
-            K.box(bg,x0+0.03,x0+bt-0.03,y+rr,y+rr+bh,szb-0.3-bw,szb-0.3,clash?K.mat.clash:K.bookSpine(ci),K.mat.bookEdge);
+            const x0=sxa+rr+0.15+i*bt, ci=i*3+q*5+k*7;
+            K.box(bg,x0+0.03,x0+bt-0.03,y+rr,y+rr+bh,szb-0.3-bw,szb-0.3,clash?K.mat.clash:K.bookSpine(ci,bw,bh),K.mat.bookEdge);
           }
           if(per>0) parts.push({m:bw*bh*bt*per*0.75,y:y+bh/2});
           if(nS>0) parts.push({m:bw*bh*bt*nS*0.75,y:y+bh/2});
@@ -2116,7 +2118,7 @@ MODELS['tourniquet-metal']={
         const cx=xb-0.25-bw/2;
         for(let i=0;i<per;i++){
           const z0=za+rr+0.15+i*bt, fm=K.bookFace(i+q*3+k*5+Math.round(cl.cx+cl.cz),bw,bh);
-          const mats=clash?K.mat.clash:[fm[1],fm[1],fm[2],fm[3],fm[4],fm[5]];
+          const mats=clash?K.mat.clash:fm;
           K.box(bg,cx-bw/2,cx+bw/2,y+rr,y+rr+bh,z0+0.03,z0+bt-0.03,mats,K.mat.bookEdge);
         }
         if(per>0) parts.push({m:bw*bh*bt*per*0.75,y:y+bh/2});
@@ -2124,6 +2126,8 @@ MODELS['tourniquet-metal']={
       }));
     }
     const perLevel=nCases/Math.max(1,N);
+    // Chaque paire comprend une case de face et une case de dos, de capacités distinctes.
+    const bookCount=sw>0?nCases/2*(per+perSpine):nCases*per;
     parts.push({m:wireLen*Math.PI*rr*rr*7.8,y:P.y1+(N-1)*Hl/2});
     // fronton
     let Htot=mastTop;
@@ -2159,12 +2163,12 @@ MODELS['tourniquet-metal']={
     if(P.backH<bh*0.35) al.push('Dossier bas : les livres risquent de basculer en arrière dans la case.');
     if(2*E>P.Bd*1.25) al.push(`Les cases (${fmt(2*E)} cm) débordent largement du piètement (${fmt(P.Bd)} cm) : stabilité à vérifier.`);
     if(tip<10) al.push(`Bascule dès ${Math.round(tip)}° : piètement trop petit pour la hauteur.`);
-    return {core,spinner:rot,fill:{per,cap,facings:nCases,total:per*nCases,unit:'case',units:'Cases'},
+    return {core,spinner:rot,fill:{per,cap,facings:nCases,total:bookCount,unit:'case',units:'Cases',...(sw>0?{perSpine}:{})},
       slotSizes:P.fType==='couronne'?{frontonA:[C<=1?2*Ec:C*pitch,P.fh],frontonB:[C<=1?2*Ec:C*pitch,P.fh],covers:[bw,bh]}:{frontonA:[P.fw,P.fh],frontonB:[P.fw,P.fh],covers:[bw,bh]},
       bounds:{x0:-E2,x1:E2,z0:-E2,z1:E2,yBase:0,Htot},
       pad:{right:o+sz*5+6,left:o+sz*3+6,front:o+4},
       kv:[['Hors-tout L × P × H',`${fmt(2*E2)} × ${fmt(2*E2)} × ${fmt(Htot)}`,true],['Cases',`${nCases} <small>${perLevel}×${N}</small>`],
-        ['Livres / case',`${per} <small>max ${cap}</small>`],['Volumes',`${per*nCases}`],['Poids chargé',`${fmt(mt/1000)} kg`],['Bascule',`${Math.round(tip)}°`]],
+        sw>0?['Par case (face / dos)',`${per} / ${perSpine}`]:['Livres / case',`${per} <small>max ${cap}</small>`],['Volumes',`${bookCount}`],['Poids chargé',`${fmt(mt/1000)} kg`],['Bascule',`${Math.round(tip)}°`]],
       alerts:al};
   }
 };
@@ -2297,10 +2301,9 @@ MODELS['stoprayon-carte']={
     for(let p=0;p<nP;p++){
       const xa=x0+p*(fx+gap), xb=xa+fx, dB=D, dA=D-fz;
       for(let i=0;i<per;i++){
-        const ya=yb0+i*bt, yb=yb0+(i+1)*bt-0.04, ci=i+p*3, fm=K.bookFace(ci,fx,fz);
+        const ya=yb0+i*bt, yb=yb0+(i+1)*bt-0.04, ci=i+p*3, fm=K.bookFace(ci,P.bw/10,P.bh/10);
         /* livre à plat : feuilles horizontales sur les 3 tranches, couverture dessus, 4e dessous, dos à gauche (portrait) ou au fond (paysage) */
-        const PV=PAGES.v, rs=m=>{if(!m||!m.map) return m; K._rs=K._rs||new Map(); if(!K._rs.has(m)){const c=m.clone(); c.map=m.map.clone(); c.map.needsUpdate=true; c.map.center.set(.5,.5); c.map.rotation=Math.PI/2; K._rs.set(m,c);} return K._rs.get(m);};
-        const mats=clash?K.mat.clash:(land?[PV,PV,fm[4],fm[5],PV,fm[1]]:[PV,rs(fm[1]),fm[4],fm[5],PV,PV]);
+        const mats=clash?K.mat.clash:Object.assign(fm,{binding:land?'land':'flat'});
         box(books,xa,xb,ya,yb,dA,dB,mats,per*nP<=400?K.mat.bookEdge:null);
       }
       parts.push({m:fx*fz*bt*per*0.75,y:yF+per*bt/2,d:D-fz/2});
@@ -2403,10 +2406,9 @@ MODELS['boite-fond-auto']={
     /* livres */
     const Wi=W-2*t2, Di=D-t-t2, bw=P.bw/10, bh=P.bh/10, bt=P.bt/10, st=P.pose==='debout', books=new THREE.Group(); books.visible=G.showBooks; books.userData.isBooks=true; core.add(books);
     const nP=Math.max(1,Math.floor((Wi+0.3)/(bw+0.3)+1e-6)), cap=Math.max(0,Math.floor((st?Di:H-t)/bt+1e-6)), per=P.auto?cap:Math.min(P.qty|0,Math.floor((st?Di:HT)/bt)), clash=bw>Wi+0.05||(!st&&bh>Di+0.05);
-    const rs=m=>{if(!m||!m.map) return m; K._rs=K._rs||new Map(); if(!K._rs.has(m)){const c=m.clone(); c.map=m.map.clone(); c.map.needsUpdate=true; c.map.center.set(.5,.5); c.map.rotation=Math.PI/2; K._rs.set(m,c);} return K._rs.get(m);};
     for(let p=0;p<nP;p++){const x0=W/2-(nP*bw+(nP-1)*0.3)/2+p*(bw+0.3); for(let i=0;i<per;i++){const f=K.bookFace(i+p*3,bw,bh);
       if(st) K.box(books,x0,x0+bw,t+0.02,t+bh,-(D-t2-0.03-i*bt),-(D-t2-0.03-(i+1)*bt+0.04),clash?K.mat.clash:f,K.mat.bookEdge);
-      else K.box(books,x0,x0+bw,t+0.02+i*bt,t+(i+1)*bt-0.02,-Math.max(D-t2-0.05,t+0.05+bh),-Math.max(D-t2-0.05,t+0.05+bh)+bh,clash?K.mat.clash:[PAGES.v,rs(f[1]),f[4],f[5],PAGES.v,PAGES.v],K.mat.bookEdge);}
+      else K.box(books,x0,x0+bw,t+0.02+i*bt,t+(i+1)*bt-0.02,-Math.max(D-t2-0.05,t+0.05+bh),-Math.max(D-t2-0.05,t+0.05+bh)+bh,clash?K.mat.clash:Object.assign(f,{binding:'flat'}),K.mat.bookEdge);}
       if(per) parts.push({m:bw*bh*bt*per*0.75,y:t+(st?bh/2:per*bt/2),d:D/2});}
     let mt=0,cy=0,cd=0; parts.forEach(p=>{mt+=p.m;cy+=p.m*p.y;cd+=p.m*p.d;}); cy/=mt||1; cd/=mt||1; const back=Math.atan2(D-cd,cy)*180/Math.PI, fwd=Math.atan2(cd,cy)*180/Math.PI;
     const sz=Math.max(1.6,Math.max(W,D,HF)/24), o=sz*1.6, dims=new THREE.Group(); dims.userData.isDims=true; dims.visible=G.showDims; core.add(dims);
@@ -2937,7 +2939,7 @@ function setPrintLook(p,key,turn){
  }else if(p.isMeshStandardMaterial){
   p.roughness=.91-.76*g;p.envMapIntensity=.18+g*1.04;
  }
- lightCards(p,g,turn,false,key)
+ lightCards(p,g,turn,key)
 }
 function printModel(core,type,V,P){
  const info=printInfo(type,V,P),cache=new Map();
@@ -2962,7 +2964,7 @@ function printModel(core,type,V,P){
   if(obj.isMesh)obj.material=Array.isArray(obj.material)?obj.material.map(adapt):adapt(obj.material);
   for(const child of obj.children)visit(child)
  }
- visit(core);finishSurfaces(core,type,P)
+ visit(core);finishSurfaces(core,type,P);finishBooks(core)
 }
 function printCaption(){
  const manual=$id('coat').value;
@@ -3344,6 +3346,9 @@ const ui={
     p.textContent=V.covers.length?`${V.covers.length} couverture${V.covers.length>1?'s':''} réparties sur les livres${sz?` · format ${fmt(sz[0])} × ${fmt(sz[1])} cm`:''}.`:'Ajoute une ou plusieurs couvertures : elles seront réparties sur les livres de face.';
     c.appendChild(p);
     if(V.covers.length){
+      if(V.covers.some(sl=>!sl.spineUrl&&!sl.spine)){
+        const note=document.createElement('p');note.className='note';note.textContent='En l’absence de visuel ou de teinte du dos, le rendu utilise la couleur de la couverture et le titre disponible.';c.appendChild(note)
+      }
       const g=document.createElement('div'); g.className='covers';
       V.covers.forEach((sl,i)=>{const d=document.createElement('div'); d.className='cv'; d.innerHTML=`<img alt="${sl.name}" src="${sl.url}"><button type="button" aria-label="Retirer ${sl.name}">×</button>`;
         d.querySelector('button').addEventListener('click',()=>{dropSlot(sl); V.covers.splice(i,1); saveVis(); changed(); buildPanel();}); g.appendChild(d);});
@@ -3352,12 +3357,12 @@ const ui={
     const acts=document.createElement('div'); acts.className='sacts';
     acts.innerHTML=`<label class="btn">Ajouter des couvertures<input type="file" accept="image/*" multiple></label>${V.covers.length?'<button type="button" class="btn sm" id="cvexp">Exporter les couvertures (.json)</button>':''}<label class="btn sm">Importer des couvertures (.json)<input type="file" accept=".json,application/json" id="cvimp"></label>${V.covers.length?'<button type="button" class="btn sm" id="cvclear">Tout retirer</button>':''}`;
     const cx=acts.querySelector('#cvexp'); if(cx) cx.addEventListener('click',async()=>{
-      const data=JSON.stringify({format:'plvconf-covers',version:1,exported:new Date().toISOString(),count:V.covers.length,covers:V.covers.map(x=>({id:x.id,name:x.name,fit:x.fit,url:x.url}))});
+      const data=JSON.stringify({format:'plvconf-covers',version:1,exported:new Date().toISOString(),count:V.covers.length,covers:V.covers.map(x=>({id:x.id,name:x.name,fit:x.fit,url:x.url,spine:x.spine,spineUrl:x.spineUrl,spineW:x.spineW,edge:x.edge}))});
       const fn=`PLV_couvertures_${V.covers.length}_${new Date().toISOString().slice(0,10)}.json`;
       if(downloads){try{await downloads.save({filename:fn,data});}catch(e){}} else {const l=document.createElement('a'); l.href=URL.createObjectURL(new Blob([data],{type:'application/json'})); l.download=fn; l.click();}});
     acts.querySelector('#cvimp').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f) return;
       try{const d=JSON.parse(await f.text()); const L=d&&d.format==='plvconf-covers'?d.covers:(d&&Array.isArray(d.covers)?d.covers:null); if(!L) throw 0;
-        const have=new Set(V.covers.map(x=>x.id)); let n=0; L.forEach(x=>{if(x&&x.url&&!have.has(x.id)){V.covers.push({id:x.id||('cv'+Date.now().toString(36)+n),name:x.name||'Couverture',fit:x.fit||'cover',url:x.url}); have.add(x.id); n++;}});
+        const have=new Set(V.covers.map(x=>x.id)); let n=0; L.forEach(x=>{if(x&&x.url&&!have.has(x.id)){V.covers.push({id:x.id||('cv'+Date.now().toString(36)+n),name:x.name||'Couverture',fit:x.fit||'cover',url:x.url,spine:x.spine,spineUrl:x.spineUrl,spineW:x.spineW,edge:x.edge}); have.add(x.id); n++;}});
         saveVis(); changed(); buildPanel(); p.textContent=`${n} couverture${n>1?'s':''} importée${n>1?'s':''}.`;}catch(err){p.textContent='Fichier de couvertures non reconnu.';}});
     acts.querySelector('input').addEventListener('change',async e=>{for(const f of e.target.files){const sl=await readImage(f); if(sl) V.covers.push(sl);} saveVis(); changed(); buildPanel();});
     const cl=acts.querySelector('#cvclear'); if(cl) cl.addEventListener('click',()=>{V.covers.forEach(dropSlot); V.covers=[]; saveVis(); changed(); buildPanel();});
@@ -4201,7 +4206,7 @@ function getImg(sl){
   return e.ok?e.im:null;
 }
 function dropSlot(sl){
-  if(!sl) return; delete imgCache[sl.id];
+  if(!sl) return; if(sl.spineUrl)dropSlot({id:sl.id+'_dos'}); delete imgCache[sl.id];
   Object.keys(texCache).forEach(k=>{if(k.startsWith(sl.id+'|')){texCache[k].dispose(); delete texCache[k]; delete imgMatCache[k];}});
 }
 function tex(sl,w,h){
@@ -4293,7 +4298,7 @@ const PAGES=(()=>{const c=document.createElement('canvas'); c.width=256; c.heigh
   for(let j=0;j<500;j++){x.fillStyle=`rgba(90,75,55,${0.1+Math.random()*0.3})`; x.fillRect(Math.random()*256,Math.random()*64,1,3+Math.random()*16);}
   const mk=rot=>{const t=new THREE.CanvasTexture(c); t.anisotropy=8; if(rot){t.center.set(.5,.5); t.rotation=Math.PI/2;} return new THREE.MeshLambertMaterial({map:t});};
   return {u:mk(false),v:mk(true)};})();
-let spinAngle=0;
+let leafTexture;const imaginedSpines=new WeakMap();let spinAngle=0;
 const K={
   mat:MAT, roundRect, spinAngle:()=>spinAngle, woodExtrude:(g,t,M,k)=>woodExtrude(g,t,M,k),
   part:(P,key)=>partMat(P['mat_'+key],P.teinte,P.mdfColor,P.mdfVernis,P.okVernis),
@@ -4302,13 +4307,15 @@ const K={
   bookFace(i,bw,bh){
     const ci=((i%8)+8)%8, V=curV(), n=V.covers.length;
     const cv=n?V.covers[((i%n)+n)%n]:null, front=cv?(imgMat(cv,bw,bh)||coverMats[ci]):(ST.type==="comptoir-bois"&&ST.demoBooks?editions[(i+2)%3]:coverMats[ci]);
+    const bind=(spine,back)=>Object.assign([pg.u,spine,pg.v,pg.v,front,back],{binding:'upright'});
     const pg=cv&&cv.edge?jaspage(cv.edge):PAGES; /* jaspage : tranches teintées (or, argent, cuivre…) */
     if(cv&&(cv.spine||cv.spineUrl)){K._sp=K._sp||{}; const sp=K._sp[cv.spine||'#222']||(K._sp[cv.spine||'#222']=new THREE.MeshLambertMaterial({color:cv.spine||'#222'}));
-      const dos=cv.spineUrl?(imgMat({id:cv.id+'_dos',url:cv.spineUrl,fit:'cover'},cv.spineW||bh*0.12,bh)||sp):sp; return [pg.u,dos,pg.v,pg.v,front,sp];} // dos imprimé (image) ou couleur unie // couleur de dos / 4e fixée par la couverture
-    if(!cv&&ST.type==='comptoir-bois'&&ST.demoBooks){let m=backs[(i+2)%3];return [pg.u,m,pg.v,pg.v,front,m]}
- return [pg.u,spineMats[ci],pg.v,pg.v,front,coverMats[ci]];
+      const dos=cv.spineUrl?(imgMat({id:cv.id+'_dos',url:cv.spineUrl,fit:'cover'},cv.spineW||bh*0.12,bh)||sp):sp; return bind(dos,sp);} // dos imprimé (image) ou couleur unie // couleur de dos / 4e fixée par la couverture
+    if(!cv&&ST.type==='comptoir-bois'&&ST.demoBooks){let m=backs[(i+2)%3];return bind(m,m)}
+    const guess=bookPalette(cv,front);
+    return guess?bind(guess.spine,guess.back):bind(spineMats[ci],coverMats[ci]);
   },
-  bookSpine:ci=>[coverMats[ci],coverMats[ci],MAT.pages,MAT.pages,spineMats[ci],MAT.pages],
+  bookSpine:(ci,w,h)=>Object.assign(K.bookFace(ci,w,h),{binding:'side'}),
   box(g,x0,x1,y0,y1,z0,z1,mat,edges,mass){
     if(x1-x0<=0||y1-y0<=0||z1-z0<=0) return null;
     const geo=new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0);
@@ -4316,7 +4323,8 @@ const K={
     if(ms.some(q=>q&&q.userData&&q.userData.wood)){woodBox(geo,[x1-x0,y1-y0,z1-z0],ms); mat=ms;}
     const m=new THREE.Mesh(geo,mat);
     m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2); g.add(m);
-    if(edges){const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),edges); e.position.copy(m.position); g.add(e);}
+    if(mat?.binding)m.userData.binding=mat.binding;
+    if(edges&&!mat?.binding){const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),edges); e.position.copy(m.position); g.add(e);}
     if(mass) mass.parts.push({m:(x1-x0)*(y1-y0)*(z1-z0)*mass.rho,y:(y0+y1)/2+(mass.yoff||0),d:-(z0+z1)/2});
     return m;
   },
@@ -4451,6 +4459,9 @@ function renderFill(){
     wl.innerHTML='<span style="background:none;padding-left:0;color:var(--muted)">Facings</span>'+R.widths.map(w=>`<span class="${bad(w)?'bad':''}">${fmt(w)} cm</span>`).join('');}
   const fi=document.getElementById('fill-info'); if(!fi||!R||!R.fill) return;
   const f=R.fill, auto=curP().auto;
+  if(f.perSpine!=null){
+    fi.innerHTML=`<span>Cases de face</span><b>${f.facings/2} × ${f.per}</b><span>Cases de dos</span><b>${f.facings/2} × ${f.perSpine}</b><span>Total sur la PLV</span><b>${f.total} livres</b>`;return
+  }
   const U=f.unit||'facing', Us=f.units||'Facings';
   fi.innerHTML=`<span>${auto?`Livres par ${U} (max)`:`Livres par ${U}`}</span><b>${f.per}${auto?'':` / ${f.cap} max`}</b><span>${Us}</span><b>× ${f.facings}</b><span>Total sur la PLV</span><b>${f.total} livres</b>`;
 }
@@ -5206,56 +5217,172 @@ elStudio('previewBooks').onclick=()=>{G.showBooks=!G.showBooks;buildPanel();chan
 tabsEl.addEventListener('click',()=>{document.body.classList.remove('compact');if(innerWidth<=880)document.querySelector('.stephead').scrollIntoView({block:'nearest'})})
 
 document.querySelectorAll('.topbar button').forEach(b=>{if(b.title&&!b.getAttribute('aria-label'))b.setAttribute('aria-label',b.title)});
-/* Le livre est construit dans le repère de la boîte de départ. Le feuilletage
-   est en retrait, le dos est arrondi et le mors est marqué sur les deux plats. */
-function reliure(geom,flat,variant){
- const {width:w,height:h,depth:d}=geom.parameters;
- const H=flat?d:h,T=flat?h:d,W=w,A=W*.5,B=H*.5,C=T*.5;
- const paper=Math.min(.036,T*.065), radius=Math.min(.155,C*.42);
- const pos=[],uv=[],norm=[],ix=[],res=new THREE.BufferGeometry();
- function xyz(x,y,z){return flat?[x,z,-y]:[x,y,z]}
- function face(id,X,Y,point){
+/* Motif reproductible sur 16 mm d'épaisseur. Irrégularités du massicot,
+   feuillets et cahiers se fondent progressivement à distance. */
+function cutPages(){
+ if(leafTexture)return leafTexture;
+ const c=document.createElement('canvas'),W=1024,H=256;c.width=W;c.height=H;
+ const ctx=c.getContext('2d'),img=ctx.createImageData(W,H);
+ let seed=8127;const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
+ const sheets=new Float32Array(W);let bundle=0;
+ for(let i=0,k=0;i<W;k++){
+  if(k%12===0)bundle=10*(rnd()-.5);
+  const n=5+Math.floor(4*rnd()),base=230+20*rnd()+bundle,dark=(k%12===0?65:12)+28*rnd();
+  for(let j=0;j<n&&i<W;j++,i++)sheets[i]=base-(j===0?dark:j===1?dark*.54:j===n-1?-5:0)
+ }
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const i=(y*W+x)*4,offset=.81*Math.sin(y*Math.PI/128+x*.07)+.48*Math.sin(y*Math.PI/32+x*.024);
+  const a=Math.floor(x+offset),f=x+offset-a;
+  const t=sheets[(a+W)%W]*(1-f)+sheets[(a+1+W)%W]*f+(rnd()-.5)*12;
+  img.data[i]=img.data[i+1]=img.data[i+2]=t;img.data[i+3]=255
+ }
+ ctx.putImageData(img,0,0);
+ const tex=new THREE.CanvasTexture(c);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.anisotropy=8;
+ return leafTexture=tex
+}
+
+function bookPalette(cv,front){
+ const map=front.map;
+ if(!cv||!map?.image)return null;
+ if(imaginedSpines.has(map))return imaginedSpines.get(map);
+ const sample=document.createElement('canvas');sample.width=10;sample.height=32;
+ const ctx=sample.getContext('2d');
+ let rgb;
+ try{
+  ctx.drawImage(map.image,0,0,10,32);
+  const pixels=ctx.getImageData(0,0,10,32).data;
+  rgb=[0,1,2].map(ch=>{
+   const strip=[];for(let i=2;i<30;i++)strip.push(pixels[i*40+ch],pixels[i*40+4+ch]);
+   return strip.sort((a,b)=>a-b)[28]
+  })
+ }catch(e){return null}
+ const base=new THREE.Color().setRGB(...rgb.map(v=>v/255));
+ const back=new THREE.MeshLambertMaterial({color:base});
+ const data={back,spine:back};imaginedSpines.set(map,data);
+ // N'imprimer ni nom de fichier, ni référence technique à la place du titre.
+ const name=String(cv.name||'').trim();
+ if(!name||/\.(?:png|jpe?g|avif|webp|tiff?|pdf|bmp|gif|svg|heic)$/i.test(name)||/^(?:cover|couverture|image|img|scan|visuel|dsc)[ _-]*\d*$/i.test(name)||!/[a-zÀ-ÿ]{3}/i.test(name))return data;
+ const c=document.createElement('canvas');c.width=96;c.height=1536;
+ const x=c.getContext('2d');
+ x.fillStyle='#'+base.getHexString();x.fillRect(0,0,96,1536);
+ const ink=rgb[0]*.299+rgb[1]*.587+rgb[2]*.114>153?'#18202b':'#fcfbf7';
+ x.fillStyle=ink;x.globalAlpha=.7;x.fillRect(24,118,48,3);x.fillRect(24,1390,48,3);
+ x.globalAlpha=1;x.translate(48,1338);x.rotate(-Math.PI/2);
+ x.textBaseline='middle';x.font='600 55px Arial, sans-serif';x.fillText(name,0,1,1150);
+ const tex=new THREE.CanvasTexture(c);tex.anisotropy=8;
+ data.spine=new THREE.MeshLambertMaterial({map:tex});
+ map.addEventListener('dispose',()=>{tex.dispose();imaginedSpines.delete(map)});
+ return data
+}
+function bookLook(p,kind,turn){
+ const paper=kind==='pages',g=kind==='spine'?.42:.36;
+ p.vertexColors=true;p.specular.setScalar(paper?.005:.024);p.shininess=paper?6:42;
+ if(!paper)lightCards(p,g,turn)
+}
+function finishBooks(core){
+ const books=[],geos=new Map(),mats=new Map();
+ core.traverse(o=>{if(o.userData.binding)books.push(o)});
+ function material(src,kind){
+  const key=kind+src.uuid;
+  if(mats.has(key))return mats.get(key);
+  const paper=kind==='pages',plain=src===PAGES.u||src===PAGES.v;
+  const p=new THREE.MeshPhongMaterial({map:paper?cutPages():src.map,color:paper&&plain?0xfff9ed:src.color});
+  p.userData={bookFinish:kind,detailed:true};bookLook(p,kind,1);
+  mats.set(key,p);return p
+ }
+ books.forEach((o,i)=>{
+  const mode=o.userData.binding,{width:w,height:h,depth:d}=o.geometry.parameters;
+  const [W,H,T]=mode==='flat'?[w,d,h]:mode==='land'?[d,w,h]:mode==='side'?[d,h,w]:[w,h,d];
+  if(W<3||H<3||T<.025||T>.72*W)return;
+  const variant=(i*7+Math.floor(i/5))%4,right=mode==='right';
+  const id=[W.toFixed(5),H.toFixed(5),T.toFixed(5),right,variant].join('|');
+  if(!geos.has(id))geos.set(id,reliure(W,H,T,variant,right,books.length>150));
+  o.geometry.dispose();o.geometry=geos.get(id);
+  if(mode==='side')o.rotation.y=Math.PI/2;
+  if(mode==='flat'||mode==='land')o.rotation.set(-Math.PI/2,mode==='land'?-Math.PI/2:0,0,'YXZ');
+  const m=o.material;
+  o.material=[material(m[0],'pages'),material(m[1],'spine'),null,null,material(m[4],'cover'),material(m[5],'back')];
+  o.material[2]=o.material[3]=o.material[0]
+ })
+}
+/* Broché en cm. Repère du livre ouvert vers le lecteur, dos à gauche.
+   La couverture, le dos et le bloc de pages partagent leur contour. */
+function reliure(W,H,T,variant,right,light){
+ const A=W/2,B=H/2,C=T/2,card=Math.min(.032,T*.087),R=Math.min(.118,T*.23);
+ const pos=[],uv=[],norm=[],ix=[],col=[],g=new THREE.BufferGeometry(),sg=right?-1:1;
+ function grid(id,X,Y,point){
   const n=pos.length/3,start=ix.length;
   for(let j=0;j<Y.length;j++)for(let i=0;i<X.length;i++){
-   const [x,y,z,nx,ny,nz,u,v]=point(X[i],Y[j]);
-   pos.push(...xyz(x,y,z));norm.push(...xyz(nx,ny,nz));uv.push(u,v);
-   if(j&&i){let a=n+(j-1)*X.length+i-1,b=a+1,c=a+X.length;ix.push(a,b,c,b,c+1,c)}
+   const [x,y,z,nx,ny,nz,u,v,tone]=point(X[i],Y[j]);
+   const len=Math.hypot(nx,ny,nz)||1;
+   pos.push(x*sg,y,z);norm.push(sg*nx/len,ny/len,nz/len);
+   uv.push(right&&id!==0?1-u:u,v);col.push(tone,tone,tone);
+   if(j&&i){const a=n+(j-1)*X.length+i-1,b=a+1,c=a+X.length;
+    if(right)ix.push(a,c,b,b,c,c+1);else ix.push(a,b,c,b,c+1,c)
+   }
   }
-  res.addGroup(start,ix.length-start,id)
+  const last=g.groups[g.groups.length-1];
+  if(last&&last.materialIndex===id)last.count+=ix.length-start;else g.addGroup(start,ix.length-start,id)
  }
- const steps=[-B,-B+.04,-B+.12,0,B-.12,B-.04,B];
- const Z=[-C,-C+paper,-C+paper+.012,-C+paper+.036,0,C-paper-.036,C-paper-.012,C-paper,C];
- const lip=z=>Math.min(1,Math.max(0,(Math.abs(z)-(C-paper-.012))/.012));
- const X=[-A,-A+radius,-A+.35,0,A-.08,A];
- const yedge=y=>Math.max(0,1-(B-Math.abs(y))/.041);
- const bevel=z=>Math.sign(z)*Math.max(0,1-(C-Math.abs(z))/paper);
- const N=(x,y,z)=>{let r=Math.hypot(x,y,z);return [x/r,y/r,z/r]};
- const dx=z=>A-.052*(1-lip(z));
- const dy=z=>B-.045*(1-lip(z));
- const spineInset=z=>radius-Math.sqrt(Math.max(0,radius*radius-Math.pow(Math.max(0,Math.abs(z)-C+radius),2)));
- face(0,Z.slice().reverse(),steps,(z,y)=>[dx(z),y*dy(z)/B,z,...N(1,Math.sign(y)*yedge(y)*.28,bevel(z)*.21),.5-z/T,.5+y/H]);
- const spine=[];
- for(let j=0;j<=6;j++)spine.push(-C+radius-radius*Math.cos(j*Math.PI/12));
- spine.push(0,...spine.slice().reverse().map(v=>-v));
- face(1,spine,steps,(z,y)=>{const a=Math.max(0,(Math.abs(z)-C+radius)/radius);
- return [-A+spineInset(z),y,z,...N(-Math.sqrt(Math.max(0,1-a*a)),Math.sign(y)*yedge(y)*.36,Math.sign(z)*a),flat?.5-y/H:.5+z/T,flat?.5+z/T:.5+y/H]});
- for(const sign of [1,-1]){
-   face(flat?(sign>0?5:4):(sign>0?2:3),X,sign>0?Z.slice().reverse():Z,(x,z)=>{
-    const u=.5+x/W,low=-A+spineInset(z);
-    return [low+u*(dx(z)-low),dy(z)*sign,z,...N(u>.999?.4:u<.001?-.32:0,sign,bevel(z)*.24),flat&&sign>0?1-u:u,.5+(flat?1:-sign)*z/T]
-   });
-   const cols=[-A+radius,-A+.24,-A+.38,-A+.46,-A+.50,-A+.54,-A+.58,-A+.64,-A+.78,-A+1.12,-A+2,0,A-1.6,A-.32,A-.06,A].filter((x,i,l)=>x>=-A+radius&&x<=A).sort((a,b)=>a-b);
-   face(flat?(sign>0?2:3):(sign>0?4:5),sign>0?cols:cols.slice().reverse(),steps,(x,y)=>{
-    const m=x+A-.531,fall=Math.exp(-m*m/.005),edge=x>A-.059?1:0;
-    const curve=.014*Math.cos((y/B)*1.8+variant*.4)*Math.sin(Math.PI*(.5+x/W));
-    return [x,y,sign*(C-.028*fall-.009*edge-.009*yedge(y)-.014+curve),...N(-11*m*fall+edge*.32+.012*Math.sin(1.5*x+variant),Math.sign(y)*yedge(y)*.24+.009*Math.sin(y+variant),sign),.5+sign*x/W,.5+(flat?sign:1)*y/H]
-   });
+ const cardEnd=C-card,free=cardEnd-.008,phase=variant*.217;
+ const sheetU=z=>(z+C)/1.6+phase;
+ const rim=z=>Math.max(0,Math.min(1,(Math.abs(z)-free)/.008));
+ const arc=z=>Math.max(0,(Math.abs(z)-C+R)/R);
+ const left=z=>-A+R*(1-Math.sqrt(Math.max(0,1-arc(z)**2)));
+ const bow=z=>(1-(z/cardEnd)**2)*(.016+.006*variant);
+ const fore=z=>A-(1-rim(z))*(.045+bow(z)+.003*Math.sin(z*45+phase*47));
+ const height=z=>B-.034*(1-rim(z));
+ const contact=z=>.99-.36*Math.exp(-Math.max(0,free-Math.abs(z))/.062);
+ const layers=light?[cardEnd,free,0,-free,-cardEnd]:
+  [cardEnd,free,free*.89,free*.53,0,-free*.53,-free*.89,-free,-cardEnd];
+ const Y=light?[-B,0,B]:[-B,-B+.063,0,B-.063,B];
+ const X=light?[0,.08,.92,1]:[0,.021,.063,.33,.74,.98,1];
+ // Feuilles de la gouttière et des deux tranches. UV en cm, indépendants du format.
+ grid(0,layers,Y,(z,y)=>[fore(z),y*height(z)/B,z,1,0,-.055*z/cardEnd+.048*Math.cos(z*45+phase*47),sheetU(z),y/8,contact(z)]);
+ for(const s of [1,-1]){
+  grid(0,X,s>0?layers:layers.slice().reverse(),(u,z)=>{
+   const x=left(z)+u*(fore(z)-left(z));
+   return [x,height(z)*s,z,0,s,0,sheetU(z),x/8,contact(z)*(1-.19*Math.exp(-u*W/.34))]
+  })
  }
- res.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));res.setAttribute('normal',new THREE.Float32BufferAttribute(norm,3));res.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));res.setIndex(ix);return res
+ // Développé du dos imprimé jusqu'aux plats.
+ const Z=[];for(let i=0;i<=(light?2:5);i++)Z.push(-C+R*(1-Math.cos(i*Math.PI/(light?4:10))));
+ Z.push(0,...Z.slice().reverse().map(v=>-v));
+ grid(1,Z,Y,(z,y)=>{
+  const a=arc(z),l=C-R+R*Math.PI/2,u=Math.abs(z)<=C-R?z:Math.sign(z)*(C-R+R*Math.asin(Math.min(1,a)));
+  return [left(z),y,z,-Math.sqrt(Math.max(0,1-a*a)),0,Math.sign(z)*a,.5+u/(2*l),y/H+.5,1-.085*a]
+ });
+ const hinge=Math.min(.54,.075*W),depth=Math.min(.018,.035*T);
+ const columns=[R,hinge-.145,hinge-.056,hinge,hinge+.056,hinge+.145,W*.48,W-.18,W-.034,W]
+   .filter(t=>t>=R&&t<=W).sort((a,b)=>a-b);
+ function groove(t){return Math.exp(-(((t-hinge)/.057)**2))}
+ function outside(t,y){
+  const wave=Math.sin(Math.PI*(t-R)/(W-R))**2;
+  return C-depth*groove(t)-.011*wave*(1+.62*Math.sin(variant*1.53+2.7*y/B))
+ }
+ for(const s of [1,-1]){
+  const id=s>0?4:5,cols=s>0?columns:columns.slice().reverse();
+  const coverU=t=>s>0?t/W:1-t/W;
+  grid(id,cols,Y,(t,y)=>{
+   const k=groove(t),slope=-2*depth*(t-hinge)*k/.057**2;
+   return [t-A,y,s*outside(t,y),slope+(t===W?.31:0),.006*Math.sin(y+variant)+Math.sign(y)*(Math.abs(y)===B?.18:0),s,coverU(t),.5+y/H,1-.116*k]
+  });
+  // Épaisseur colorée de la couverture, y compris au pied et en tête.
+  grid(id,s>0?[1,0]:[0,1],Y,(f,y)=>[A,y,s*(cardEnd+f*(outside(W,y)-cardEnd)),1,0,s*.14,coverU(W-.008),.5+y/H,.81+.13*f]);
+  for(const end of [1,-1]){
+   const y=B*end;
+   grid(id,columns,s*end>0?[1,0]:[0,1],(t,f)=>{
+    const x=t-A-(1-f)*(t===R?R-(left(cardEnd)+A):0);
+    return [x,y,s*(cardEnd+f*(outside(t,y)-cardEnd)),0,end,s*.1,coverU(t),end>0?.999:.001,.86+.13*f]
+   })
+  }
+ }
+ for(const [key,data,n] of [['position',pos,3],['normal',norm,3],['uv',uv,2],['color',col,3]])g.setAttribute(key,new THREE.Float32BufferAttribute(data,n));
+ g.setIndex(ix);return g
 }
 /* Les reflets des panneaux lumineux varient selon le point de vue. */
-function lightCards(p,degree,turn,paper,ink=''){
- p.customProgramCacheKey=()=> 'card2026-'+degree+'-'+turn+'-'+paper+'-'+ink;
+function lightCards(p,degree,turn,ink=''){
+ p.customProgramCacheKey=()=> 'card2026-'+degree+'-'+turn+'-'+ink;
  p.onBeforeCompile=shader=>{
  shader.uniforms.coatValue={value:degree};shader.uniforms.lightSide={value:turn};
  shader.fragmentShader='uniform float coatValue; uniform float lightSide;\n'+shader.fragmentShader;
@@ -5284,12 +5411,7 @@ function lightCards(p,degree,turn,paper,ink=''){
  `:''}
  outgoingLight=mix(outgoingLight,vec3(1.,.992,.982),clamp(power,0.,.42));
  `;
- if(paper)shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
-  float edgeU=min(vUv.x,1.-vUv.x);
-  float tooth=sin(187.2*vUv.x+sin(17.*vUv.y)*.45)*.012;
-  diffuseColor.rgb *= (.98+tooth)*(1.-.26*exp(-edgeU*32.));
- `);
- else shader.fragmentShader=shader.fragmentShader.replace('#include <output_fragment>',gloss+'\n#include <output_fragment>').replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );',gloss+'\n gl_FragColor = vec4( outgoingLight, diffuseColor.a );');
+ shader.fragmentShader=shader.fragmentShader.replace('#include <output_fragment>',gloss+'\n#include <output_fragment>').replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );',gloss+'\n gl_FragColor = vec4( outgoingLight, diffuseColor.a );');
  };
 }
 /* Occlusion de proximité dans l'espace écran. Les distances sont exprimées
@@ -5342,18 +5464,6 @@ function studioAO(gpu,world,lens,floor,ctx,w,h,span,release){
 /* Photographie : un studio indépendant. Les matériaux et les maillages de travail restent intacts. */
 const photoDlg=$id('photoDlg'),photoOut=$id('photoOut'),photoRef=$id('photoRef'),photoInfo=$id('photoInfo');
 let shotToken=0, photoGPU;
-function photoPaper(){
- const c=document.createElement('canvas');c.width=512;c.height=192;
- const ctx=c.getContext('2d');let seed=157;
- const rand=()=>((seed=seed*16807%2147483647)/2147483647);
- for(let i=0;i<512;i++){
-  const d=Math.min(i,511-i),v=223+rand()*19-(i%13===0?22:0)-98*Math.exp(-d/14)-43*Math.exp(-d/2);
-  ctx.fillStyle='rgb('+v+','+(v-4)+','+(v-13)+')';ctx.fillRect(i,0,1,192)
- }
- for(let i=0;i<4200;i++){ctx.fillStyle='rgba(92,72,48,'+rand()*.16+')';ctx.fillRect(512*rand(),192*rand(),1,rand()*17)}
- return [0,1].map(k=>{const tex=new THREE.CanvasTexture(c);tex.anisotropy=8;tex.center.set(.5,.5);tex.rotation=k*Math.PI/2;return tex})
-}
-const photoSheets=photoPaper();
 function photoCamera(obj,w,h,view){
  const box=new THREE.Box3();obj.updateMatrixWorld(true);
  obj.traverseVisible(o=>{if(o.isMesh){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();box.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld))}});
@@ -5397,45 +5507,33 @@ async function photograph(){
   for(const canvas of multi?[photoOut]:[photoRef,photoOut]){canvas.width=w;canvas.height=h}
   const out=photoOut.getContext('2d',{alpha:false}),ref=photoRef.getContext('2d',{alpha:false});
   if(!multi){gpu.shadowMap.enabled=false;gpu.render(sceneP,initial.lens);ref.drawImage(gpu.domElement,0,0);out.drawImage(photoRef,0,0)}
-  const cache=new Map(),edges=new Map(),covers=new Map();
-  function surface(m,isCover=false){const mats=isCover?covers:cache;
+  const cache=new Map();
+  function surface(m){const mats=cache;
    if(!m)return m;if(mats.has(m))return mats.get(m);
    let p=m.clone();
-   if(m.map===PAGES.u.map||m.map===PAGES.v.map)p.map=photoSheets[m.map===PAGES.v.map?1:0];
+   if(m.userData.bookFinish){
+     bookLook(p,m.userData.bookFinish,turn);p.shadowSide=THREE.DoubleSide;
+     mats.set(m,p);return release(p)
+   }
    if(m.isMeshLambertMaterial&&m.map&&!m.transparent&&!m.map.image?.fluteCut){
     p.dispose();p=new THREE.MeshPhongMaterial({map:p.map,color:m.color,side:m.side,specular:m.userData.wood?0x0b0907:0x101010,shininess:m.userData.wood?18:32,polygonOffset:m.polygonOffset,polygonOffsetUnits:m.polygonOffsetUnits,polygonOffsetFactor:m.polygonOffsetFactor});
    }
    if(m.isMeshBasicMaterial&&editions.includes(m)){p.dispose();p=new THREE.MeshPhongMaterial({map:m.map,shininess:35,specular:0x131313})}
-   const paper=m.map===PAGES.u.map||m.map===PAGES.v.map;
-   const photoCoat=isCover?.56:.25;
-   if(paper&&p.map){p.color.multiplyScalar(.94);lightCards(p,0,turn,true)}
-   else if(m.userData.printEffect){setPrintLook(p,finish==='auto'?m.userData.printEffect:finish,turn)}
+   const photoCoat=.25;
+   if(m.userData.printEffect){setPrintLook(p,finish==='auto'?m.userData.printEffect:finish,turn)}
    else if(p.map&&!m.userData.wood&&(p.isMeshPhongMaterial||p.isMeshStandardMaterial)){
      if(p.isMeshPhongMaterial){p.shininess=10+photoCoat*70;p.specular.setScalar(.012+.056*photoCoat)}
      
-     lightCards(p,photoCoat,turn,false)
+     lightCards(p,photoCoat,turn)
    }else if(p.isMeshPhongMaterial&&!p.map&&p.shininess>=50&&!p.transparent){
-     lightCards(p,.93,turn,false)
+     lightCards(p,.93,turn)
    }
    if(m.userData.fibres)paperShader(p,m.userData.fibres);
    if(m.userData.alloy)metalShader(p,m.userData.alloy,turn);
    p.shadowSide=THREE.DoubleSide;mats.set(m,p);return release(p)
   }
   item.traverse(o=>{if(o.isLine)o.visible=false;if(!o.isMesh)return;
-   let parent=o.parent;while(parent&&!parent.userData.isBooks)parent=parent.parent;
-   let coverId=-1;
-   if(parent&&Array.isArray(o.material)&&o.material.length===6&&o.geometry.type==='BoxGeometry'){
-    const [a,b,c,,e]=o.material;
-    const {width:w,height:h,depth:d}=o.geometry.parameters;
-    const paper=m=>m&&(m.map===PAGES.u.map||m.map===PAGES.v.map);
-    const flat=paper(a)&&paper(e)&&!paper(c)&&!paper(b);
-    if((flat||paper(a)&&paper(c)&&!paper(e))&&Math.min(w,flat?d:h)>4&&(flat?h:d)>.14&&(flat?h:d)<.54*w){
-      const shape=[w,h,d,flat,edges.size%4].join(':');
-      if(!edges.has(shape))edges.set(shape,release(reliure(o.geometry,flat,edges.size%4)));
-      o.geometry=edges.get(shape);coverId=flat?2:4;
-    }
-   }
-   o.castShadow=o.receiveShadow=true;o.material=Array.isArray(o.material)?o.material.map((m,i)=>surface(m,i===coverId)):surface(o.material);
+   o.castShadow=o.receiveShadow=true;o.material=Array.isArray(o.material)?o.material.map(surface):surface(o.material);
    if(!Array.isArray(o.material)&&o.material.transparent&&o.material.opacity<.6)o.castShadow=false
   });
   const floor=new THREE.Mesh(release(new THREE.PlaneGeometry(span*12,span*12)),release(new THREE.ShadowMaterial({opacity:.22,color:0x253448})));
