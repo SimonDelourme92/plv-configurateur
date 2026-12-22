@@ -609,9 +609,15 @@ aside{overflow:visible}.stephead{padding:15px 18px 9px}.stephead h2{font-size:19
 .topbar .cursim{overflow:hidden}.topbar .curSave{flex:none}.topbar #simSel{flex:1}.topbar #simSel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style><dialog id="photoDlg">
 <div class="photoHead"><b>Photo studio</b><span id="photoInfo" aria-live="polite"></span><button class="btn" id="photoClose">Fermer</button></div>
-<div class="photoAdjust"><label>Rendu PLV<select id="coat"><option value="auto">Automatique</option><optgroup label="Encre seule"><option value="offset">Offset</option><option value="numerique">Numérique</option><option value="eau">Numérique à l’eau</option><option value="serie">Sérigraphie PMS</option></optgroup><optgroup label="Finition"><option value="mat">Pelliculage mat</option><option value="satine">Satiné</option><option value="brillant">Pelliculage brillant</option><option value="machine">Vernis machine</option><option value="acrylique">Vernis acrylique brillant</option></optgroup></select></label><label>Éclairage<select id="softSide"><option value="1">À gauche</option><option value="-1">À droite</option></select></label></div><div id="printNote"></div>
-<div class="photoFrame"><canvas id="photoOut"></canvas><canvas id="photoRef"></canvas></div>
-<div class="photoTools"><label for="reveal">Studio</label><input id="reveal" type="range" min="0" max="100" value="0" aria-label="Comparer avec le rendu initial"><label for="reveal">Original</label><select id="photoSize" aria-label="Définition"><option value="1200">1 200 px</option><option value="2400">2 400 px</option></select><button class="btn" id="photoRun">Recalculer</button><button class="btn primary" id="photoSave">Enregistrer le PNG</button></div>
+<div class="photoAdjust">
+<div class="studioSwitch" role="group" aria-label="Nombre de vues">
+<button type="button" id="photoSingle" aria-pressed="true">Vue actuelle</button>
+<button type="button" id="photoFour" aria-pressed="false" title="Face, trois-quarts droit, gauche en plongée et dos"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1" y="1" width="5.6" height="5.6" rx="1"/><rect x="9.4" y="1" width="5.6" height="5.6" rx="1"/><rect x="1" y="9.4" width="5.6" height="5.6" rx="1"/><rect x="9.4" y="9.4" width="5.6" height="5.6" rx="1"/></svg>4 vues</button>
+</div><label>Rendu PLV<select id="coat"><option value="auto">Automatique</option><optgroup label="Encre seule"><option value="offset">Offset</option><option value="numerique">Numérique</option><option value="eau">Numérique à l’eau</option><option value="serie">Sérigraphie PMS</option></optgroup><optgroup label="Finition"><option value="mat">Pelliculage mat</option><option value="satine">Satiné</option><option value="brillant">Pelliculage brillant</option><option value="machine">Vernis machine</option><option value="acrylique">Vernis acrylique brillant</option></optgroup></select></label><label>Éclairage<select id="softSide"><option value="1">À gauche</option><option value="-1">À droite</option></select></label></div><div id="printNote"></div>
+<div class="photoFrame"><canvas id="photoOut"></canvas><canvas id="photoRef"></canvas><canvas id="photoBoard" hidden aria-label="Planche des quatre vues"></canvas></div>
+<div class="photoTools"><div id="photoCompare"><label for="reveal">Studio</label><input id="reveal" type="range" min="0" max="100" value="0" aria-label="Comparer avec le rendu initial"><label for="reveal">Original</label></div>
+<label id="photoDelivery" hidden>Export<select id="photoFormat"><option value="board">Planche 2 × 2 (PNG)</option><option value="zip">4 PNG séparés (ZIP)</option></select></label>
+<label id="photoResolution"><span id="sizeName">Largeur</span><select id="photoSize" aria-label="Définition"><option value="1200">1 200 px</option><option value="2400">2 400 px</option></select></label><button class="btn" id="photoRun">Recalculer</button><button class="btn primary" id="photoSave">Enregistrer le PNG</button></div>
 </dialog>
 <style>
 #photoDlg{border:none;background:white;color:#192342;padding:16px;border-radius:16px;box-shadow:0 12px 60px #10203544;width:min(1100px,96vw);max-height:97dvh}
@@ -631,6 +637,17 @@ aside{overflow:visible}.stephead{padding:15px 18px 9px}.stephead h2{font-size:19
 #svList .cardStamp span+span{color:#2456ab;text-align:right}
 #svList .nm{font-size:13px;font-weight:650}
 @media(max-width:750px){.filters #clearFilters{grid-column:auto}.filters #chrono{width:100%}}
+#photoDlg .studioSwitch{display:flex;padding:3px;gap:3px;background:#edf1f7;border-radius:10px}
+.studioSwitch button{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:7px;background:transparent;color:#4d6079;font:600 12.5px system-ui;cursor:pointer;padding:8px 12px}
+.studioSwitch button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #10244320;color:#154eca}
+.studioSwitch button:focus-visible{outline:2px solid #2459ed}
+#photoDlg .photoTools>label,#photoCompare{display:flex;align-items:center;gap:8px}
+#photoResolution{margin-left:auto}
+#photoDlg .photoTools select{width:auto;padding:8px 9px;border-radius:8px;border:1px solid #dfe4eb;background:white;font-size:12px}
+#photoDlg .photoTools button:disabled{opacity:.52;cursor:default}
+#photoDlg .photoFrame{margin:11px auto}
+#photoDlg .photoAdjust{gap:12px}
+@media(max-width:850px){#photoDlg .photoAdjust{gap:6px}#photoDlg .photoFrame{width:min(100%,max(240px,calc((96dvh - 322px)*1.33333)))}#photoResolution{margin-left:0}#photoDlg .photoTools{justify-content:space-between}#photoDlg .photoHead span{order:3;flex-basis:100%}}
 #photoDlg::backdrop{background:#0b1528aa;backdrop-filter:blur(4px)}
 .photoHead,.photoTools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px}.photoHead b{font-size:19px}.photoHead span{color:#60708c}.photoHead button,.photoTools select{margin-left:auto}.photoFrame{position:relative;background:#eff1f4;margin:14px auto;display:grid;place-items:center;overflow:hidden;border-radius:9px}.photoFrame canvas{grid-area:1/1;display:block;width:min(100%,max(300px,calc((96dvh - 212px) * 1.33333)));height:auto;aspect-ratio:4/3}
 #reveal{width:min(20vw,190px)}#photoSize{padding:9px;border-radius:7px;border:1px solid #dfe4eb}
@@ -638,7 +655,7 @@ aside{overflow:visible}.stephead{padding:15px 18px 9px}.stephead h2{font-size:19
 @container(max-width:500px){#photoOpen{padding:0 7px;font-size:11px}.pov select{width:75px}#stage .zoompad{bottom:59px}}
 </style>
 <header class="topbar">
-  <div class="brand" title="Atelier PLV · Photo studio 3 · 22/12"><div class="emblem"><svg width="35" height="35" viewBox="0 0 32 32"><path fill="#2358ed" d="M1 7 15 0l15 7-14 7z"/><path fill="#153dba" d="m1 11 13 6v15L1 25z"/><path fill="#467cff" d="m18 17 12-6v14l-12 7z"/></svg></div><h1>Atelier PLV</h1></div>
+  <div class="brand" title="Atelier PLV · Photo studio 4 vues · 22/12"><div class="emblem"><svg width="35" height="35" viewBox="0 0 32 32"><path fill="#2358ed" d="M1 7 15 0l15 7-14 7z"/><path fill="#153dba" d="m1 11 13 6v15L1 25z"/><path fill="#467cff" d="m18 17 12-6v14l-12 7z"/></svg></div><h1>Atelier PLV</h1></div>
   <label class="cursim" title="Passer d'une simulation enregistrée à l'autre"><span class="lab">Projet</span><select id="simSel" aria-label="Simulation affichée"></select><span class="curSave" id="curSave" hidden></span></label>
   <span class="sp"></span>
   <div class="histbtns" role="group" aria-label="Historique" style="display:flex;gap:6px"><button type="button" class="tb icon" id="undoBtn" title="Annuler (Ctrl+Z)" aria-label="Annuler" disabled><svg viewBox="0 0 16 16"><path d="M5.5 3.5L2 7l3.5 3.5M2.5 7H10a4 4 0 010 8H8"/></svg></button><button type="button" class="tb icon" id="redoBtn" title="Rétablir (Ctrl+Maj+Z)" aria-label="Rétablir" disabled><svg viewBox="0 0 16 16"><path d="M10.5 3.5L14 7l-3.5 3.5M13.5 7H6a4 4 0 000 8h2"/></svg></button></div>
@@ -5109,18 +5126,23 @@ function photoPaper(){
  return [0,1].map(k=>{const tex=new THREE.CanvasTexture(c);tex.anisotropy=8;tex.center.set(.5,.5);tex.rotation=k*Math.PI/2;return tex})
 }
 const photoSheets=photoPaper();
-function photoCamera(obj,w,h){
+function photoCamera(obj,w,h,view){
  const box=new THREE.Box3();obj.updateMatrixWorld(true);
  obj.traverseVisible(o=>{if(o.isMesh){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();box.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld))}});
  if(box.isEmpty())throw Error('Modèle vide');
- const center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3()),span=size.length(),dir=camera.position.clone().sub(controls.target).normalize();
+ const center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3()),span=size.length(),dir=view?.dir||camera.position.clone().sub(controls.target).normalize();
  const lens=new THREE.PerspectiveCamera(20,w/h,span*.02,span*55);
  const point=r=>{lens.position.copy(center).addScaledVector(dir,r);lens.lookAt(center);lens.updateMatrixWorld()};
  let r=span*4;for(let i=0;i<4;i++){point(r);let m=0;for(let k=0;k<8;k++){const a=box.min,b=box.max,p=new THREE.Vector3(k&1?a.x:b.x,k&2?a.y:b.y,k&4?a.z:b.z).project(lens);m=Math.max(m,Math.abs(p.x),Math.abs(p.y))}r*=m/.805}
  point(r);return {center,size,span,dir,lens,box}
 }
 async function photograph(){
- const ticket=++shotToken;
+ const ticket=++shotToken,multi=fourViews,views=multi?studioAngles():[null],files=[];
+ studioResult=null;studioFormat.disabled=false;
+ if(multi){
+  photoBoard.width=1600;photoBoard.height=1200;
+  for(const view of views)studioTile(photoBoard,null,view)
+ }
  const turn=Number($id('softSide').value),finish=$id('coat').value;
  printCaption();
  const flavour=[$id('coat'),$id('softSide'),$id('photoSize')];
@@ -5134,15 +5156,19 @@ async function photograph(){
   if(!photoGPU)photoGPU=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:true});
   const gpu=photoGPU;gpu.setSize(w,h,false);gpu.setClearColor(0xeff1f4,1);
   const sceneP=new THREE.Scene(),item=R.core.clone(true);
+  if(multi&&R.spinner){
+   const path=[];let n=R.spinner;while(n&&n!==R.core){path.unshift(n.parent?.children.indexOf(n));n=n.parent}
+   if(n===R.core)path.reduce((parent,index)=>parent.children[index],item).rotation.y=0;
+  }
   sceneP.add(item);
   item.traverse(o=>{if(o.isSprite||o.isLine&&!o.isLineSegments||o.userData.views!==undefined)o.visible=false});
-  const {center,size,span,dir,lens,box}=photoCamera(item,w,h);
+  const initial=photoCamera(item,w,h,views[0]),{center,size,span,box}=initial;
   const lamp=new THREE.DirectionalLight(0xffffff,.36),bounce=new THREE.DirectionalLight(0xffffff,.20),dome=new THREE.HemisphereLight(0xfffaf2,0xe2ded6,1);
   sceneP.add(lamp,lamp.target,bounce,dome);lamp.position.set(70,160,110);bounce.position.set(-90,50,-80);
-  const pad=baseShadow.clone();pad.position.copy(center);pad.position.y=box.min.y-.001;pad.scale.set(size.x*1.51,size.z*1.51,1);pad.visible=dir.y>0;sceneP.add(pad);
-  for(const canvas of [photoRef,photoOut]){canvas.width=w;canvas.height=h}
+  const pad=baseShadow.clone();pad.position.copy(center);pad.position.y=box.min.y-.001;pad.scale.set(size.x*1.51,size.z*1.51,1);pad.visible=initial.dir.y>0;sceneP.add(pad);
+  for(const canvas of multi?[photoOut]:[photoRef,photoOut]){canvas.width=w;canvas.height=h}
   const out=photoOut.getContext('2d',{alpha:false}),ref=photoRef.getContext('2d',{alpha:false});
-  gpu.shadowMap.enabled=false;gpu.render(sceneP,lens);ref.drawImage(gpu.domElement,0,0);out.drawImage(photoRef,0,0);
+  if(!multi){gpu.shadowMap.enabled=false;gpu.render(sceneP,initial.lens);ref.drawImage(gpu.domElement,0,0);out.drawImage(photoRef,0,0)}
   const cache=new Map(),edges=new Map(),covers=new Map();
   function surface(m,isCover=false){const mats=isCover?covers:cache;
    if(!m)return m;if(mats.has(m))return mats.get(m);
@@ -5183,7 +5209,7 @@ async function photograph(){
    if(!Array.isArray(o.material)&&o.material.transparent&&o.material.opacity<.6)o.castShadow=false
   });
   const floor=new THREE.Mesh(release(new THREE.PlaneGeometry(span*12,span*12)),release(new THREE.ShadowMaterial({opacity:.22,color:0x253448})));
-  floor.rotation.x=-Math.PI*.5;floor.position.copy(center);floor.position.y=box.min.y-span*.00028;floor.receiveShadow=true;floor.visible=dir.y>.01;sceneP.add(floor);
+  floor.rotation.x=-Math.PI*.5;floor.position.copy(center);floor.position.y=box.min.y-span*.00028;floor.receiveShadow=true;floor.visible=initial.dir.y>.01;sceneP.add(floor);
   pad.material=release(pad.material.clone());pad.material.opacity=.76;pad.position.y=box.min.y-span*.0001;pad.renderOrder=3;
   gpu.shadowMap.enabled=true;gpu.shadowMap.type=THREE.PCFSoftShadowMap;lamp.castShadow=true;
   const sm=lamp.shadow;sm.mapSize.set(2048,2048);sm.bias=-.00015;sm.normalBias=span*.00065;
@@ -5192,7 +5218,17 @@ async function photograph(){
   lamp.color.setHex(0xfffcf8);lamp.intensity=.8;
   bounce.color.setHex(0xe9f1ff);bounce.position.set(.9*turn,.38,-.55);bounce.intensity=.24;
   const front=new THREE.DirectionalLight(0xfffbf4,.185);front.position.set(.25,.05,1);sceneP.add(front);
-  const key=new THREE.Vector3(-.82*turn,1.18,1.12).normalize(),u=new THREE.Vector3(1,0,0).cross(key).normalize(),v=key.clone().cross(u);
+  // Un seul modèle figé, avec la même finition et un éclairage orienté par rapport à chaque caméra.
+  const mask=release(new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));
+  try{for(const view of views){
+   if(ticket!==shotToken)return;
+   const {dir,lens}=view && view.i>0 ? photoCamera(item,w,h,view):initial;
+   const axis=new THREE.Vector3(0,1,0),yaw=view?.yaw||0;
+   bounce.position.set(.9*turn,.38,-.55).applyAxisAngle(axis,yaw);
+   front.position.set(.25,.05,1).applyAxisAngle(axis,yaw);
+   sceneP.overrideMaterial=null;floor.visible=dir.y>.01;pad.visible=dir.y>0;
+   lamp.castShadow=true;gpu.shadowMap.enabled=true;gpu.setClearColor(0xeff1f4,1);
+   const key=new THREE.Vector3(-.82*turn,1.18,1.12).normalize().applyAxisAngle(axis,yaw),u=new THREE.Vector3(1,0,0).cross(key).normalize(),v=key.clone().cross(u);
   for(let i=0;i<N;i++){
    if(ticket!==shotToken)break;
    const theta=i*2.39996323,r=Math.sqrt(((i*13)%N+.5)/N)*.78;
@@ -5201,7 +5237,8 @@ async function photograph(){
    lens.setViewOffset(w,h,((i*7)%N+.5)/N-.5,((i*11)%N+.5)/N-.5,w,h);
    gpu.render(sceneP,lens);
    out.globalAlpha=1/(i+1);out.drawImage(gpu.domElement,0,0);out.globalAlpha=1;
-   photoInfo.textContent='Calcul des ombres · '+(i+1)+' / '+N;
+   photoInfo.textContent=multi?'Vue '+(view.i+1)+'/4 · '+view.label+' · '+Math.floor(100*(view.i*N+i+1)/(4*N))+' %':'Calcul des ombres · '+(i+1)+' / '+N;
+   if(multi&&i%4===0)studioTile(photoBoard,photoOut,view);
    if(i===0)roll.disabled=false;
    await nextFrame();
   }
@@ -5211,7 +5248,7 @@ async function photograph(){
    const mix=backdrop.getContext('2d');mix.fillStyle='#eff1f4';mix.fillRect(0,0,w,h);
    mix.drawImage(photoOut,0,0);
    floor.visible=pad.visible=false;lamp.castShadow=false;gpu.shadowMap.enabled=false;
-   gpu.setClearColor(0,0);lens.clearViewOffset();sceneP.overrideMaterial=release(new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));
+   gpu.setClearColor(0,0);lens.clearViewOffset();sceneP.overrideMaterial=mask;
    gpu.render(sceneP,lens);
    mix.globalCompositeOperation='destination-out';mix.drawImage(gpu.domElement,0,0);
    mix.globalCompositeOperation='destination-over';mix.fillStyle='#eff1f4';mix.fillRect(0,0,w,h);
@@ -5223,29 +5260,127 @@ async function photograph(){
    mix.globalCompositeOperation='source-atop';
    const light=mix.createRadialGradient(w*.38,h*.26,w*.04,w*.38,h*.26,w*.86);
    light.addColorStop(0,'rgba(255,255,255,.38)');light.addColorStop(.52,'rgba(255,255,255,.01)');light.addColorStop(1,'rgba(100,115,137,.16)');mix.fillStyle=light;mix.fillRect(0,0,w,h);
-   out.drawImage(backdrop,0,0)
+   out.drawImage(backdrop,0,0);backdrop.width=blur.width=1
   }
   if(ticket===shotToken){
    floor.visible=dir.y>.01;pad.visible=false;lamp.castShadow=false;gpu.shadowMap.enabled=false;lens.clearViewOffset();
-   try{studioAO(gpu,sceneP,lens,floor,out,w,h,span,release)}catch(e){console.warn('Ombres de contact indisponibles',e)}
+   const buffers=[];
+   try{studioAO(gpu,sceneP,lens,floor,out,w,h,span,o=>{buffers.push(o);return o})}
+   catch(e){console.warn('Ombres de contact indisponibles',e)}
+   finally{for(const buffer of buffers)buffer.dispose()}
   }
-  if(sm.map)sm.map.dispose();
-  if(ticket===shotToken){btn.disabled=false;photoInfo.textContent=w+' × '+h+' px · '+N+' échantillons'}
- }catch(error){console.warn(error);photoInfo.textContent='Rendu indisponible. Réessaie en 1 200 px.'}
+   if(ticket!==shotToken)return;
+   if(multi){
+    studioTile(photoBoard,photoOut,view);
+    files.push({name:'0'+(view.i+1)+'-'+view.slug+'.png',blob:await studioPng(photoOut),view});
+   }
+  }}finally{if(sm.map)sm.map.dispose()}
+  if(ticket===shotToken){
+   const name=String(curSave?.name||ST.type).replace(/[^a-zA-ZÀ-ÿ0-9_-]+/g,'-').slice(0,88).replace(/-+$/,'');
+   studioResult={w,h,files,base:'Studio-'+name};btn.disabled=false;studioOutput()
+  }
+ }catch(error){if(ticket!==shotToken)return;console.warn(error);photoInfo.textContent='Rendu indisponible. Réessaie en 1 200 px.'}
  finally{for(const r of trash)r.dispose();if(ticket===shotToken){run.disabled=false;flavour.forEach(i=>i.disabled=false)}}
 }
-$id('reveal').oninput=e=>{photoRef.style.clipPath='inset(0 '+(100-Number($id('reveal').value))+'% 0 0)'};
-$id('photoOpen').onclick=()=>{if(WALK.on)walkSet(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$id('coat').value='auto';photoDlg.showModal();photograph()};
+const photoBoard=$id('photoBoard'),studioSave=$id('photoSave'),studioRun=$id('photoRun'),studioFormat=$id('photoFormat');
+let fourViews=false,studioResult=null;
+function studioAngles(){
+ // Azimut depuis la face avant et hauteur de la caméra en degrés.
+ const category=MODELS[ST.type]?.cat,flat=category==='silhouette',tall=category==='sol',spinner=category==='tourniquet';
+ const specs=[
+  ['Face','face',0,tall||flat?3:8],
+  ['Trois-quarts droit','trois-quarts-droit',spinner?38:33,tall?9:16],
+  [flat?'Trois-quarts gauche':'Plongée côté gauche','gauche',flat?-47:-39,flat?19:tall?24:spinner?32:39],
+  [flat?'Dos':'Trois-quarts arrière','dos',flat?180:151,flat?4:tall?8:14]
+ ];
+ return specs.map(([label,slug,az,el],i)=>{
+  const yaw=az*Math.PI/180,alt=el*Math.PI/180;
+  return {label,slug,yaw,i,dir:new THREE.Vector3(Math.sin(yaw),Math.tan(alt),Math.cos(yaw)).normalize()}
+ });
+}
+function studioTile(board,pic,view){
+ const ctx=board.getContext('2d',{alpha:false}),w=board.width/2,h=board.height/2,k=w/1200;
+ const x=(view.i%2)*w,y=Math.floor(view.i/2)*h;
+ ctx.save();ctx.translate(x,y);
+ ctx.fillStyle='#eff1f4';ctx.fillRect(0,0,w,h);
+ if(pic){ctx.imageSmoothingQuality='high';ctx.drawImage(pic,0,0,w,h)}
+ else{ctx.fillStyle='#c9d1df';ctx.font='500 '+(52*k)+'px system-ui';ctx.textAlign='center';ctx.fillText('0'+(view.i+1),w/2,h*.51)}
+ ctx.textAlign='left';ctx.font='600 '+(26*k)+'px system-ui';ctx.fillStyle='#455876';
+ ctx.fillText(view.label,34*k,h-30*k);
+ ctx.fillStyle='#fff';ctx.fillRect(view.i%2?0:w-5*k,0,5*k,h);ctx.fillRect(0,view.i<2?h-5*k:0,w,5*k);
+ ctx.restore()
+}
+const studioPng=c=>new Promise((resolve,reject)=>c.toBlob(blob=>blob?resolve(blob):reject(Error('PNG indisponible')),'image/png'));
+async function studioBoardPng(result,ticket){
+ const board=document.createElement('canvas');board.width=result.w*2;board.height=result.h*2;
+ try{
+  for(const file of result.files){
+   if(ticket!==shotToken)return;
+   const pic=await createImageBitmap(file.blob);
+   try{studioTile(board,pic,file.view)}finally{pic.close()}
+  }
+  return await studioPng(board)
+ }finally{board.width=board.height=1}
+}
+function studioOutput(){
+ const zipped=fourViews&&studioFormat.value==='zip';
+ studioSave.textContent=!fourViews?'Enregistrer le PNG':zipped?'Enregistrer le ZIP':'Enregistrer la planche';
+ if(studioResult){
+  const {w,h}=studioResult;
+  photoInfo.textContent=!fourViews?w+' × '+h+' px':zipped?'4 PNG de '+w+' × '+h+' px':'Planche de '+(2*w)+' × '+(2*h)+' px';
+ }
+}
+function studioSelect(multi){
+ fourViews=multi;studioResult=null;
+ photoDlg.classList.toggle('four',multi);
+ $id('photoSingle').setAttribute('aria-pressed',String(!multi));
+ $id('photoFour').setAttribute('aria-pressed',String(multi));
+ photoBoard.hidden=!multi;photoRef.hidden=photoOut.hidden=multi;
+ $id('photoCompare').hidden=multi;$id('photoDelivery').hidden=!multi;
+ $id('sizeName').textContent=multi?'Par vue':'Largeur';
+ studioOutput();photograph()
+}
+$id('photoSingle').onclick=()=>{if(fourViews)studioSelect(false)};
+$id('photoFour').onclick=()=>{if(!fourViews)studioSelect(true)};
+studioFormat.onchange=studioOutput;
+$id('reveal').oninput=()=>{photoRef.style.clipPath='inset(0 '+(100-Number($id('reveal').value))+'% 0 0)'};
+$id('photoOpen').onclick=()=>{
+ if(WALK.on)walkSet(false);
+ if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+ $id('coat').value='auto';photoDlg.showModal();studioSelect(false)
+};
 $id('photoClose').onclick=()=>photoDlg.close();
-photoDlg.onclose=()=>{shotToken++;for(const k of ['photoRun','softSide','photoSize','coat'])$id(k).disabled=false;};
-$id('photoRun').onclick=photograph;
-for(const id of ['softSide','coat','photoSize'])$id(id).onchange=()=>{printCaption();photoInfo.textContent='Clique sur Recalculer pour appliquer les réglages.';$id('photoSave').disabled=true};
-$id('photoSave').onclick=()=>photoOut.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='Studio-'+ST.type+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),8000)},'image/png');
-
+photoDlg.onclose=()=>{
+ shotToken++;studioResult=null;
+ for(const k of ['photoRun','softSide','photoSize','coat','photoFormat'])$id(k).disabled=false;
+ for(const c of [photoBoard,photoOut,photoRef])c.width=c.height=1;
+};
+studioRun.onclick=photograph;
+for(const id of ['softSide','coat','photoSize'])$id(id).onchange=()=>{
+ printCaption();studioResult=null;photoInfo.textContent='Clique sur Recalculer pour appliquer les réglages.';studioSave.disabled=true
+};
+studioSave.onclick=async()=>{
+ const ticket=shotToken,result=studioResult;if(!result)return;
+ const zip=fourViews&&studioFormat.value==='zip';
+ studioSave.disabled=studioRun.disabled=studioFormat.disabled=true;
+ photoInfo.textContent='Préparation du fichier…';
+ try{
+  const blob=!fourViews?await studioPng(photoOut):zip?await zipStore(result.files):await studioBoardPng(result,ticket);
+  if(ticket!==shotToken||studioResult!==result)return;
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=result.base+(!fourViews?'.png':zip?'-4-vues.zip':'-planche.png');
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);studioOutput()
+ }catch(err){
+  if(ticket===shotToken)photoInfo.textContent=fourViews&&!zip?'Planche trop grande. Choisis le ZIP ou réduis la définition.':'Export impossible. Essaie une définition plus petite.'
+ }finally{
+  if(ticket===shotToken){studioRun.disabled=studioFormat.disabled=false;studioSave.disabled=!studioResult}
+ }
+};
 const clock=new THREE.Clock();
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 (function loop(now){
   const dt=Math.min(clock.getDelta(),0.1);
+  if(photoDlg.open){requestAnimationFrame(loop);return}
   if(G.spin&&R&&R.spinner){spinAngle+=dt*(reduce?0.15:0.5); R.spinner.rotation.y=spinAngle;}
   if(anim){const k=Math.min(1,(now-anim.start)/anim.dur),e=ease(k); camera.position.lerpVectors(anim.p0,anim.p1,e); controls.target.lerpVectors(anim.t0,anim.t1,e); if(k>=1) anim=null;}
   if(WALK.on) walkStep(dt); else controls.update(); renderer.setClearAlpha(environmentMode==='studio'?0:1);renderer.render(scene,camera); requestAnimationFrame(loop);
