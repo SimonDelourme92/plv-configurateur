@@ -709,6 +709,121 @@ aside{overflow:visible}.stephead{padding:15px 18px 9px}.stephead h2{font-size:19
 #photoOpen{background:#1d2c49;color:white;gap:7px;width:auto;padding:0 13px}#photoOpen:hover{background:#2459ed}
 @container(max-width:500px){#photoOpen{padding:0 7px;font-size:11px}.pov select{width:75px}#stage .zoompad{bottom:59px}}
 </style>
+<style>
+#workOpen{color:var(--accent)}
+#work{--navy:#192d3e;--teal:#086f67;--fine:#dfe6ea;--soft:#eef3f6;--sub:#576979;color:var(--navy);color-scheme:light;background:white;border:0;border-radius:20px;box-shadow:0 24px 90px #0f233e42;padding:0;width:min(1220px,96vw);height:min(840px,94dvh);max-width:100vw;max-height:100dvh;margin:auto;font:13px var(--f-ui);overflow:hidden}
+#work[open]{display:grid;grid-template:66px minmax(0,1fr)/minmax(0,1fr) 342px}
+#work::backdrop{background:#0b1c2b85;backdrop-filter:blur(4px)}
+#work button{display:inline-flex;justify-content:center;align-items:center;gap:6px;border:0;border-radius:9px;background:transparent;color:inherit;font:600 12px var(--f-ui);padding:9px 12px;min-height:34px;white-space:nowrap;box-shadow:none}
+#work button:hover{background:#dfeaed}
+#work button:disabled{opacity:.42;cursor:default}
+#work :focus-visible{outline:2px solid #148c82;outline-offset:1px}
+#work .wkFlex{display:flex;align-items:center;gap:8px;min-width:0}
+#work .wkHead{grid-column:1/-1;border-bottom:1px solid var(--fine);padding:0 18px 0 24px;gap:18px}
+#work .wkHead strong{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;letter-spacing:-.3px}
+#work .wkTabs{border-radius:11px;padding:3px;background:var(--soft);gap:2px}
+#work .wkTabs button{flex:1;color:var(--sub)}
+#work .wkTabs button[aria-pressed=true]{color:var(--teal);background:white;box-shadow:0 1px 5px #1e364227}
+#work #wkClose{border-radius:50%;font-size:20px;background:var(--soft);padding:0;width:34px}
+#work .wkView{position:relative;background:radial-gradient(ellipse at 42% 34%,#fdfefe 10%,#f0f4f6 62%,#dfe7ec);display:flex;flex-direction:column;min-height:0}
+#work .wkTools{padding:14px 16px 0;justify-content:space-between}
+#work .wkTools button{background:#ffffffcc;border:1px solid var(--fine);padding:6px 10px}
+#work .wkTools button[aria-pressed=true]{background:var(--navy);color:white}
+#work .wkTools span{color:var(--sub);font-size:11px;font-weight:600}
+#work #wkCanvas{flex:1;position:relative;min-height:0;cursor:grab}
+#work #wkCanvas canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+#work #wkCanvas:active{cursor:grabbing}
+#work .wkFoot{background:#fffffff5;padding:12px 14px;box-shadow:0 4px 18px #2c465313;margin:0 auto 18px;border:1px solid #dfe6e9;border-radius:16px;width:min(560px,94%)}
+#work #wkPlay,#work #wkAll[aria-pressed=true]{background:var(--teal);color:white}
+#work #wkPlay{min-width:94px}
+#work #wkStep{display:block;font-size:12px;text-align:center;padding-bottom:7px}
+#work #wkSeek{flex:1;width:40px;height:20px;accent-color:var(--teal);cursor:pointer;--c:var(--teal);--p:0%;background:none;padding:0;margin:0}
+#work #wkSeek::-webkit-slider-thumb{background:var(--teal);box-shadow:0 0 0 2px #fff,0 1px 5px #13253144}
+#work .wkAside{min-height:0;overflow:auto;overscroll-behavior:contain;border-left:1px solid var(--fine);padding:20px}
+#work .wkAside h2{color:inherit;letter-spacing:-.45px;text-transform:none;font-size:18px;margin:0 0 6px;font-weight:670}
+#work .wkNote{font-size:12px;line-height:1.55;color:var(--sub);margin:6px 0 12px}
+#work #wkParts{display:flex;flex-direction:column;gap:4px;margin:10px 0 14px}
+#work #wkParts button{text-align:left;justify-content:start;padding:8px;gap:11px;white-space:normal;overflow-wrap:anywhere;border:1px solid var(--fine);font-size:13px}
+#work #wkParts b{border-radius:6px;padding:5px;text-align:center;min-width:28px;background:var(--soft);font-size:11px;color:var(--sub)}
+#work #wkParts button[aria-pressed=true]{background:#e8f6f2;color:var(--teal);border-color:#89c7bc}
+#work #wkParts button[data-step=yes] b{color:white;background:var(--teal)}
+#work .wkCheck{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:550;margin:14px 0}
+#work .wkCheck input{appearance:auto;accent-color:var(--teal);width:16px;height:16px;margin:0}
+#work .wkCap,#work .wkFields label{display:block;flex:1;min-width:0;font-size:12px;color:var(--sub);font-weight:550;margin:12px 0 5px}
+#work .wkFields input{appearance:auto;display:block;margin:5px 0 0;width:100%;height:36px;border-radius:8px;border:1px solid #cbd6db;color:var(--navy);background:white;padding:5px 8px;font-size:14px;font-weight:600}
+#work #wkResults{background:var(--navy);color:#fff;border-radius:14px;padding:14px 16px}
+#work #wkResults strong{font-size:22px;letter-spacing:-.6px}
+#work #wkStats{font-size:12px;line-height:1.6;color:#e0eaf0;margin-top:6px;white-space:pre-line}
+#work #wkDims{background:var(--soft);border-radius:9px;padding:9px 11px;font-size:12px;line-height:1.6;margin:8px 0}
+#work #wkLoadBar{width:fit-content;max-width:96%;padding:5px;flex-wrap:wrap;justify-content:center}
+#work #wkLoadBar button[aria-pressed=true]{background:var(--navy);color:white}
+#work #wkLoadBar span{padding:6px;font-size:12px;font-weight:600}
+#work #wkWarn{color:#954717;background:#fff2e4;padding:10px;border-radius:8px}
+@media(min-width:781px) and (max-height:820px){
+#work .wkAside{padding:16px}
+#work .wkCap,#work .wkFields label{margin:8px 0 3px}
+#work #wkResults{padding:11px 15px}
+#work .wkCheck{margin:10px 0}
+#work .wkNote{line-height:1.4;margin-bottom:0}
+#work #wkParts button{padding:6px}
+}
+@media(min-width:881px) and (max-width:1280px){.topbar #workOpen .tl{display:inline}}
+@media(max-width:780px){
+#work{border-radius:0;width:100vw;height:100dvh}
+#work[open]{grid-template:54px minmax(236px,50%) minmax(130px,1fr)/1fr;overflow:auto}
+#work .wkHead{justify-content:space-between;padding:0 10px;gap:5px}
+#work .wkHead strong,#work .wkTools span{display:none}
+#work .wkAside{padding:14px 18px;border-top:1px solid var(--fine)}
+#work .wkTools{padding:6px 10px 0}
+#work .wkFoot{padding:6px;margin-bottom:8px}
+#work .wkFoot button{padding:6px}
+#work .wkFoot .wkFlex{gap:4px}
+#work #wkPlay{min-width:72px}
+#work #wkStep{padding:2px}
+}
+@media(max-width:410px){.topbar .brand .emblem{display:none}.topbar{gap:2px;padding:0 4px}}
+</style>
+<dialog id="work" aria-label="Montage et palettisation">
+ <div class="wkHead wkFlex">
+   <strong id="wkTitle"></strong>
+   <div class="wkFlex wkTabs"><button id="wkAssembly">Montage</button><button id="wkShipping">Palettisation</button></div>
+   <button id="wkClose" aria-label="Fermer">×</button>
+ </div>
+ <div class="wkView">
+   <div class="wkTools wkFlex"><div class="wkFlex"><button id="wkIso">Vue 3D</button><button id="wkFront">Face</button><button id="wkTop">Dessus</button></div><span>Glisser pour tourner · Molette pour zoomer</span></div>
+   <div id="wkCanvas"></div>
+   <div class="wkFoot" id="wkTimeline">
+     <strong id="wkStep"></strong>
+     <div class="wkFlex"><button id="wkPlay">▶ Monter</button><button id="wkStart">Éclatée</button><input id="wkSeek" type="range" min="0" max="1000" value="0" aria-label="Progression du montage"><button id="wkEnd">Montée</button></div>
+   </div>
+   <div class="wkFlex wkFoot" id="wkLoadBar" hidden><button id="wkFirst">Première</button><button id="wkLast">Dernière</button><span id="wkShown"></span></div>
+ </div>
+ <div class="wkAside" id="wkPanel">
+   <div id="wkBuild">
+     <h2>Décomposition</h2><p class="wkNote">Clique sur un élément pour l’isoler. Un second clic rétablit la vue d’ensemble.</p>
+     <button id="wkAll">Tout afficher</button>
+     <div id="wkParts"></div>
+     <label class="wkCheck"><input type="checkbox" id="wkBooks">Inclure les livres</label>
+     <p class="wkNote">Montage indicatif par sous-ensembles. Les faces d’une même découpe peuvent être séparées pour faciliter la lecture.</p>
+   </div>
+   <div id="wkShip" hidden>
+    <div id="wkResults" aria-live="polite"><strong id="wkNumber"></strong><div id="wkStats"></div></div>
+    <div class="wkCap">Livraison</div>
+    <div class="wkTabs wkFlex"><button id="wkEmpty">Montée vide</button><button id="wkFull">Remplie</button><button id="wkFlat">À plat</button></div>
+    <div id="wkDims"></div>
+    <div id="wkFold" hidden>
+     <div class="wkFields wkFlex"><label>Long. (cm)<input id="wkLength" type="number" step=".1" min=".1" placeholder="—"></label><label>Larg. (cm)<input id="wkWidth" type="number" step=".1" min=".1" placeholder="—"></label><label>Ép. (cm)<input id="wkThick" type="number" step=".1" min=".1" placeholder="—"></label></div>
+    </div>
+    <div class="wkCap">Format de la palette</div>
+    <div class="wkTabs wkFlex"><button id="wkP100">80 × 100 cm</button><button id="wkP120">80 × 120 cm</button></div>
+    <div class="wkFields wkFlex"><label>Tirage (PLV)<input id="wkQty" type="number" min="1" max="99999999" value="100"></label><label>H. max. totale (cm)<input id="wkHeight" type="number" min="1" step=".1" max="500" value="180"></label></div>
+    <div class="wkFields wkFlex"><label>H. palette (cm)<input id="wkBase" type="number" min="1" step=".1" max="50" value="15"></label><label>Jeu entre PLV (cm)<input id="wkGap" type="number" min="0" step=".1" max="50" value="0"></label></div>
+    <label class="wkCheck"><input id="wkStack" type="checkbox">Autoriser l’empilage</label>
+    <div class="wkNote" id="wkWarn" hidden></div>
+    <p class="wkNote" id="wkHelp"></p>
+   </div>
+ </div>
+</dialog>
 <header class="topbar">
   <div class="brand" title="Atelier PLV · Studio photo et vidéo · 23/12"><div class="emblem"><svg width="35" height="35" viewBox="0 0 32 32"><path fill="#2358ed" d="M1 7 15 0l15 7-14 7z"/><path fill="#153dba" d="m1 11 13 6v15L1 25z"/><path fill="#467cff" d="m18 17 12-6v14l-12 7z"/></svg></div><h1>Atelier PLV</h1></div>
   <label class="cursim" title="Passer d'une simulation enregistrée à l'autre"><span class="lab">Projet</span><select id="simSel" aria-label="Simulation affichée"></select><span class="curSave" id="curSave" hidden></span></label>
@@ -717,6 +832,7 @@ aside{overflow:visible}.stephead{padding:15px 18px 9px}.stephead h2{font-size:19
   <button class="tb" id="savesBtn" title="Bibliothèque · Ouvrir, renommer, supprimer, exporter, importer"><svg viewBox="0 0 16 16"><path d="M2 4.5A1.5 1.5 0 013.5 3H6l1.5 1.5h5A1.5 1.5 0 0114 6v5.5a1.5 1.5 0 01-1.5 1.5h-9A1.5 1.5 0 012 11.5z"/></svg><span class="tl">Bibliothèque</span></button>
   <button class="tb save" id="quickSave" hidden title="Enregistrer les modifications dans cette simulation"><svg viewBox="0 0 16 16"><path d="M3 2.5h8l2.5 2.5v8.5h-11z"/><path d="M5 2.5v3.5h5V2.5M5 13.5v-4h6v4"/></svg><span class="tl">Enregistrer</span></button>
   <button class="tb save" id="simAdd" title="Enregistrer comme nouvelle simulation"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg><span class="tl">Enregistrer sous</span></button>
+  <button class="tb" id="workOpen" title="Montage et palettisation" aria-label="Montage et palettisation" aria-haspopup="dialog"><svg viewBox="0 0 16 16"><path d="M1 4.5 8 1l7 3.5L8 8zM1 8l7 3.5L15 8M1 11.5 8 15l7-3.5"/></svg><span class="tl">Montage &amp; palettes</span></button>
   <button class="tb" id="cmpBtn" title="Voir plusieurs simulations côte à côte"><svg viewBox="0 0 16 16"><rect x="1.5" y="3" width="4" height="10" rx="1"/><rect x="6.5" y="5" width="3" height="8" rx="1"/><rect x="10.5" y="2" width="4" height="11" rx="1"/></svg><span class="tl">Comparer</span></button>
   <button class="tb primary" id="sheet" title="Générer la planche et les images HD">Exporter</button>
 </header>
@@ -1029,6 +1145,7 @@ MODELS['comptoir-bois']={
         {id:'av',label:k===0?'Trottoir avant':'Contremarche avant',lo:t,hi:W-t,auto:0,draw:(p,q,pp,te)=>{const a=y-t/2-te/2,b=y-t/2+te/2; box(core,p,q,a,b,d0-pp,d0+t,MC.top,MC.edge,MC.rho); box(core,p-HG,q+HG,a-HG,b+HG,d0-HE,d0,HOLE,null);}},
         {id:'ar',label:k<N-1?'Contremarche arrière':'Trottoir arrière',lo:t,hi:W-t,auto:0,draw:(p,q,pp,te)=>{const a=y-t/2-te/2,b=y-t/2+te/2; box(core,p,q,a,b,d1,d1+t+pp,MC.top,MC.edge,MC.rho); box(core,p-HG,q+HG,a-HG,b+HG,d1+t,d1+t+HE,HOLE,null);}}]),0); }
       else box(core,t,W-t,y-t,y,d0,d1,MC.top,MC.edge,MC.rho);
+      markUnit(core,'tray:'+k);
       const XA=ENT&&k===0?-eA:xa, XB=ENT&&k===0?W+eA:xb, PW=XB-XA;
       // nez : encoches trapèze centrées sur chaque facing
       const nd=Math.min(P.nez||0,Math.max(0,P.Ht)), notches=nd>0.05?BAYS.map(b=>{const c=(b[0]+b[1])/2, a=(b[1]-b[0])*0.38; return [c,a,Math.max(0.5,a-nd*0.45),nd];}):[];
@@ -1048,6 +1165,7 @@ MODELS['comptoir-bois']={
       }
       if(ENT&&k===0) TEN_INFO.push([etq(k),'tr0','Trottoir avant',2,'Assemblé aux angles par entailles croisées avec les trottoirs gauche et droit (pas de tenon).']);
       else if(KIT){ plank(etq(k),'tr'+k,k===0?'Trottoir avant':'Contremarche (trottoir avant)',sideEdges(-t,yt,(S2,p,q,te)=>{box(core,S2[0],S2[1],p,q,d0+t/2-te/2,d0+t/2+te/2,MC.top,MC.edge,MC.rho); holeX(S2,p,q,d0+t/2-te/2,d0+t/2+te/2);},Math.min(yt,y+P.sideL),Math.min(yt,y+P.sideR)),2); }
+      markUnit(core,'front:'+k);
     }
     // joues en escalier, hauteur propre à chaque côté
     const jProf=h=>{const pr=new THREE.Shape(); pr.moveTo(-eA,-t);
@@ -1067,6 +1185,7 @@ MODELS['comptoir-bois']={
       const m=new THREE.Mesh(geo,mats); m.rotation.y=Math.PI/2; m.position.set(x,0,0); core.add(m);
       const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo,20),MC.edge); e.rotation.copy(m.rotation); e.position.copy(m.position); core.add(e);
       parts.push({m:area*t*MC.rho,y:(yk(N-1)+sideHs[i])/2,d:Dtot/2});
+      markUnit(core,i?'right':'left');
     });
     const fm=K.img(V.fronton,KIT?W-2*t:W,dosTop+t);
     /* Dos : angles du haut arrondis si P.backR > 0 (panneau extrudé), sinon simple boîte */
@@ -1089,6 +1208,7 @@ MODELS['comptoir-bois']={
       if(ENT) TEN_INFO.push([etq(N-1),'dos','Trottoir arrière',3,'Assemblé aux angles par entailles croisées avec les trottoirs gauche et droit (pas de tenon).']);
       else plank(etq(N-1),'dos','Trottoir arrière',sideEdges(-t,dosTop,(S2,p,q,te)=>{box(core,S2[0],S2[1],p,q,N*Dp+t/2-te/2,N*Dp+t/2+te/2,MD.top,MD.edge,MD.rho); holeX(S2,p,q,N*Dp+t/2-te/2,N*Dp+t/2+te/2);},Math.min(dosTop,yk(N-1)+P.sideL),Math.min(dosTop,yk(N-1)+P.sideR)),3);
     } else dosPanel(0,W);
+      markUnit(core,'back');
     if(ENT){ // entailles croisées : fente du haut dans le trottoir, du bas dans le côté ; on marque les joints
       const sl=(x0,x1,y0,y1,z0,z1)=>box(core,x0,x1,y0,y1,z0,z1,HOLE,null), w2=0.015;
       [[0,yt0()],[1,dosTop]].forEach(([back,top0])=>{
@@ -1097,8 +1217,10 @@ MODELS['comptoir-bois']={
           const top=Math.min(top0,(back?yk(N-1):0)+sideHs[i]), mid=(-t+top)/2, x0=i?W-t:0, x1=i?W:t, xo=i?[W,W+HE]:[-HE,0];
           if(top<=-t+0.2) return;
           [x0,x1].forEach(x=>sl(x-w2,x+w2,mid,top,fz[0],fz[1]));          // sur la face du trottoir avant / arrière
+      markUnit(core,back?'back':'front:0');
           [da,db].forEach(d=>sl(xo[0],xo[1],-t,mid,d-w2,d+w2));            // sur la face extérieure du côté
           sl(xo[0],xo[1],mid-w2,mid+w2,da,db);
+      markUnit(core,i?'right':'left');
         });
       });
     }
@@ -1114,6 +1236,7 @@ MODELS['comptoir-bois']={
       });
     }
     else if(P.sepOn&&P.divH>0) for(let k=0;k<N;k++) BAYS.seps.forEach(c=>box(core,c-t/2,c+t/2,yk(k),yk(k)+P.divH,k*Dp+t,(k+1)*Dp,MS.top,MS.edge,MS.rho));
+      markUnit(core,'sep');
     // livres
     const bw=P.bw/10, bh=P.bh/10, bt=P.bt/10, inD=Dp-t;
     const widths=BAYS.map(b=>b[1]-b[0]), fwMin=Math.min(...widths), fwMax=Math.max(...widths);
@@ -1199,6 +1322,7 @@ MODELS['comptoir-bois']={
       else if(dc.face==='droite'){m.position.set(W+e,v,-u); m.rotation.y=Math.PI/2;}
       else {m.position.set(-e,v,-(Dtot-u)); m.rotation.y=-Math.PI/2;}
       core.add(m);
+      markUnit(core,({avant:'front:0',arriere:'back',droite:'right',gauche:'left'})[dc.face]||'front:0');
     });
     const al=[];
     if(KIT){const cp=[]; TEN.forEach(g=>g.planks.forEach(pl=>pl.edges.forEach(e=>{if(e.capped!=null) cp.push(`${pl.label} → ${e.label.toLowerCase()} (${fmt(e.capped)} cm max)`);})));
@@ -1271,14 +1395,17 @@ MODELS['comptoir-carton']={
     const tm=K.img(V.trottoir,W,Hf-yJ), PLN=new THREE.MeshLambertMaterial({color:MC.top.color?MC.top.color.getHex():0xF6F5F1,map:MC.top.map||null}) /* carton replié : jamais de tranche sur les petits côtés */, MAR=P.colInt?new THREE.MeshLambertMaterial({color:new THREE.Color(P.colInt)}):PLN; /* marches : même impression que l'intérieur */
     if(B>0){ box(t,W-t,yJ,yJ+t,dF,Dtot-t,PLN,MC);                        // fond du socle (au sol)
       for(let k=0;k<N;k++) box(t,W-t,-B-t,-t,fl(k)[0],fl(k)[1],PLN,MC); } // calage sous les marches
+      markUnit(core,'base');
     for(let k=0;k<N;k++){const y=yk(k), [a,b]=rz(k), [c,d]=fl(k);
       box(t,W-t,y-t,y,c,d,MAR,MC);                                       // fond
+      markUnit(core,'tray:'+k);
       if(MR){ if(k>0){const y0=yk(k-1), dz=b-a, dy=y-y0, L=Math.hypot(dz,dy), g=new THREE.BoxGeometry(W-2*t,L,t), m=new THREE.Mesh(g,MAR); /* contremarche inclinée, comme sur le tracé */
           m.position.set(W/2,(y0+y)/2-t/2,-(a+b)/2); m.rotation.x=-Math.atan2(dz,dy); core.add(m); const e=new THREE.LineSegments(new THREE.EdgesGeometry(g),MC.edge); e.position.copy(m.position); e.rotation.copy(m.rotation); core.add(e);
           parts.push({m:(W-2*t)*L*t*MC.rho,y:(y0+y)/2,d:(a+b)/2});}
-        continue; }
+        markUnit(core,'tray:'+k); continue; }
       if(k>0) box(t,W-t,-t,y-t,c,d,PLN,MC);                              // fermeture sous la marche
       if(k>0) box(t,W-t,-t,y,a,b,MAR,MC);   // contremarche à fleur du fond
+      markUnit(core,'tray:'+k);
     }
     /* ===== Enveloppe pliée. Lecture des tracés : dos, joues, fond et façade sont UNE feuille → pli arrondi, l'impression tourne, aucune tranche.
        Haut des joues et de la façade : replié à 180° (doublure) → arrondi, aucune tranche. Vraies tranches : contour du fronton, bouts de la façade rapportée, bord collé du dos. */
@@ -1313,6 +1440,7 @@ MODELS['comptoir-carton']={
       sp.closePath(); const h=plate(sp,dB,fm,bmD,null,uFr,uBk,vD);
       const e=new THREE.LineSegments(new THREE.EdgesGeometry(h.geometry,20),MD.edge); e.position.copy(h.position); core.add(e); }
     parts.push({m:W*HD*t*MD.rho,y:(Hb+yJ)/2,d:dB+t/2});
+      markUnit(core,'back');
     /* façade du 1er étage : panneau avant + retour intérieur, haut replié */
     const vF=y=>(y-yJ)/(Hf-yJ), rc=t*0.6, fMat=tm||MC.top, uX=x=>x/W;
     plate(rect(FP?r:0,FP?W-r:W,yJ,Hf-rc),0,tm,MC.top,false,tm?uX:null,null,vF);
@@ -1323,8 +1451,10 @@ MODELS['comptoir-carton']={
       q.push({s:w/2,n:rc,ns:0,nn:1,g:0}); q.push({s:w/2,n:rc,ns:0,nn:1,g:1}); for(let k=S;k>=0;k--){const an=k/S*Math.PI/2; q.push({s:w-rc+rc*Math.cos(an),n:rc*Math.sin(an),ns:Math.cos(an),nn:Math.sin(an),g:1});} return q;};
     foldStrip(core,V3(FP?r:0.01,Hf-rc,0),V3(FP?W-r:W-0.01,Hf-rc,0),V3(0,0,1),V3(0,1,0),topProf(dF),[fMat,DIN,FP?fMat:lam({color:0xA58A66})],(p)=>[p.x/W,Math.min(0.999,vF(p.y))]);
     parts.push({m:W*(Hf-yJ)*2*t*MC.rho,y:(Hf+yJ)/2,d:t});
+      markUnit(core,'front');
     /* dessous : le fond se replie depuis le dos et les joues, aucune tranche vue de dessous */
     K.box(core,0.01,W-0.01,yJ-0.02,yJ+0.01,-Dtot+0.01,-0.01,PLN,null);
+      markUnit(core,'bottom');
     /* joues */
     [0,1].forEach(i=>{ const out=i?1:-1, xo=i?W:0, xi=i?W-tj:tj, uJ=d=>i?(d-d0)/LJ:1-(d-d0)/LJ, vJ=y=>(y-yJ)/HJ;
       const jt=K.tex(i===0&&V.jouesG?V.jouesG:V.joues,LJ,HJ), jm=jt?clampM(jt):MC.top;
@@ -1345,18 +1475,22 @@ MODELS['comptoir-carton']={
       if(FP) foldStrip(core,V3(xo,yJ,r),V3(xo,Hf,r),S,V3(0,0,-1),arc(),[jm,fMat,jm],(p,g)=>g===0?[uJ(-p.z),vJ(p.y)]:[p.x/W,vF(p.y)],true);
       else if(P.plDos!=='chants') foldStrip(core,V3(xo,yJ,d0+r),V3(xo,Hf-0.01,d0+r),S,V3(0,0,-1),arc(),[jm,jm,jm],p=>[uJ(-p.z),vJ(p.y)],true); /* patte de la joue pliée derrière la façade */
       parts.push({m:(db-da)*((Hf+Hs)/2-yJ)*tj*MC.rho,y:(Hs+yJ)/2,d:(da+db)/2});
+      markUnit(core,i?'right':'left');
       /* rabat du fronton, plié vers l'arrière */
       if(RF>0&&Hb>Hs+0.05){ const rs=V[i?'rabD':'rabG'], rm=rs?K.img(rs,RF,RH):null, fo=rm||fm||MD.top, q=rect(0,RF-r,Hs,Hs+RH), g=new THREE.ExtrudeGeometry(q,{depth:t,bevelEnabled:false}), ww=K.woodExtrude(g,t,MD), a0=g.groups[0], a1=g.groups[1], hh=a0.count/2, u=g.attributes.uv, ps=g.attributes.position;
         for(let k=a0.start;k<a0.start+a0.count;k++){const f=(r+ps.getX(k))/RF; if(rm||fm) u.setXY(k,rm?(i?f:1-f):(i?0.999:0.001),rm?(ps.getY(k)-Hs)/RH:vD(ps.getY(k)));} u.needsUpdate=true;
         const bl=lam({color:0xF1EFE9}); g.clearGroups(); g.addGroup(a0.start,hh,i?2:0); g.addGroup(a0.start+hh,hh,i?0:2); g.addGroup(a1.start,a1.count,1);
         const rb=new THREE.Mesh(g,[fo,ww[1],bl]); rb.rotation.y=Math.PI/2; rb.position.set(i?W-t:0,0,-(dB+r)); core.add(rb);
         foldStrip(core,V3(xo,Hs,dB+r),V3(xo,Hs+RH,dB+r),S,V3(0,0,-1),arc(),[fo,fm||MD.top,MD.top],(p,gg)=>gg===0&&rm?[i?(-p.z-dB)/RF:1-(-p.z-dB)/RF,(p.y-Hs)/RH]:[p.x/W,vD(p.y)],true); }
+      markUnit(core,'back');
     });
     if(!(V.joues||V.jouesG)&&!P.colInt){ const cl={edge:K._pliL||(K._pliL=new THREE.LineBasicMaterial({color:0xC9C4BA}))}, e=0.02; /* carton blanc : plis et angles soulignés, sinon illisibles */
       const J=[]; [[0,-1],[W,1]].forEach(([x,o])=>{const xi=x-o*tj; J.push(V3(x+o*e,Hf,d0+r),V3(x+o*e,Hs,dB),V3(xi-o*e,Hf,dF),V3(xi-o*e,Hs,dB),V3(xi-o*e,yk(N-1),dB-e),V3(xi-o*e,Hs,dB-e),V3(x+o*e,yJ,dB+t/2),V3(x+o*e,Hs,dB+t/2)); if(FP) J.push(V3(x+o*e,yJ,r),V3(x+o*e,Hf,r));});
       J.push(V3(tj,Hf+e,dF),V3(W-tj,Hf+e,dF),V3(0,Hf-rc,-e),V3(W,Hf-rc,-e),V3(tj,yk(N-1)+e,dB-e),V3(W-tj,yk(N-1)+e,dB-e),V3(tj,Hs,dB-e),V3(W-tj,Hs,dB-e)); lines(J,cl); }
+      markUnit(core,'lines');
     /* haut du dos : rabat replié à l'intérieur, côté imprimé visible au-dessus des livres */
     {const DR=Math.min(+P.dosRab||0,Hs-yk(N-1)); if(DR>0.2) K.box(core,t,W-t,Hs-DR,Hs,-dB,-dB+t*0.8,P.colDos?lam({color:new THREE.Color(P.colDos)}):(INT||PLN),null);}
+      markUnit(core,'back');
     /* faux dos : panneau debout devant le dos, rabat du haut plié vers l'arrière */
     if(FD>t){ const cm=K.img(V.calage,W-2*tj,Hs-0.1), y1=Hs-0.1, xa=tj+0.05, xb=W-tj-0.05, y0=yk(N-1), wF=dB-FD, uC=x=>(x-xa)/(xb-xa), vC=y=>(y-y0)/(y1-y0), q=rect(xa,xb,y0,y1-r);
       const g=new THREE.PlaneGeometry(xb-xa,y1-r-y0), u=g.attributes.uv; for(let k=0;k<u.count;k++) u.setY(k,u.getY(k)*(y1-r-y0)/(y1-y0)); const pm=new THREE.Mesh(g,cm||MC.top); pm.position.set((xa+xb)/2,(y0+y1-r)/2,-wF); core.add(pm);
@@ -1364,6 +1498,7 @@ MODELS['comptoir-carton']={
       foldStrip(core,V3(xa,y1-r,wF),V3(xb,y1-r,wF),V3(0,0,1),V3(0,1,0),q1,[cm||MC.top,MC.top,MC.top],p=>[uC(p.x),Math.min(0.999,vC(p.y))]);
       K.box(core,xa,xb,y1-t,y1,-dB,-(wF+r),cm?lam({color:(()=>{try{const cv=document.createElement('canvas'); cv.width=cv.height=1; const x=cv.getContext('2d'), I=cm.map.image; x.drawImage(I,0,0,I.width,Math.max(1,I.height*0.03),0,0,1,1); const q=x.getImageData(0,0,1,1).data; return new THREE.Color(q[0]/255,q[1]/255,q[2]/255);}catch(e){return MC.top.color.clone();}})()}):PLN,null);
       parts.push({m:(xb-xa)*(y1-y0+2*FD)*t*MC.rho,y:(y0+y1)/2,d:wF}); }
+      markUnit(core,'insert');
     const F=Math.max(1,P.F|0), fwF=Wi/F, widths=Array(F).fill(fwF);
     const bw=P.bw/10, bh=P.bh/10, bt=P.bt/10;
     const capK=k=>{const dk=fl(k)[1]-fl(k)[0]-(k===N-1?FD:0); return P.orient==='face'?Math.max(0,Math.floor(dk/bt+1e-6)):Math.max(0,Math.floor(Wi/bt+1e-6));}, perK=k=>P.auto?capK(k):Math.min(P.qty|0,capK(k));
@@ -1475,11 +1610,13 @@ MODELS['tourniquet-hannecke-u']={
     [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sz],i)=>{const x=sx*(bw2-3), z=sz*(bw2-3);
       caster(core,x,z,cH,cH*.55,cH,i<2);});
     const disc=new THREE.Mesh(new THREE.CylinderGeometry(10,10,0.8,40),MT); disc.position.y=baseY1+0.4; core.add(disc);
+      markUnit(core,'base');
     // corps tournant
     const rot=new THREE.Group(); rot.rotation.y=K.spinAngle(); core.add(rot);
     const t0=baseY1+0.8, tubeTop=t0+P.tubeL;
     const tube=new THREE.Mesh(new THREE.CylinderGeometry(P.tubeD/2,P.tubeD/2,P.tubeL,24),MT); tube.position.y=(t0+tubeTop)/2; rot.add(tube);
     parts.push({m:Math.PI*P.tubeD*0.1*P.tubeL*7.8,y:(t0+tubeTop)/2});
+      markUnit(core,'mast');
     // octogone (brief § 3.3), coordonnées génériques
     const books=new THREE.Group(); books.visible=G.showBooks; books.userData.isBooks=true; rot.add(books);
     const bw=P.bw/10, bh=P.bh/10, bt=P.bt/10, per=P.auto?Math.max(0,Math.floor((Wp-0.1)/bt+1e-6)):Math.min(P.qty|0,Math.floor((Wp-0.1)/bt+1e-6));
@@ -1511,12 +1648,14 @@ MODELS['tourniquet-hannecke-u']={
       }
       mPl+=((2*R)**2-2*(R-zc)*(R-x1b))*w*1.2;
       if(per) parts.push({m:bw*bh*bt*per*8*0.75,y:y+bh/2});
+      markUnit(core,'basket:'+k);
     }
     parts.push({m:mPl,y:yb0+(N-1)*P.pitch/2});
     // header carré, 4 faces
     const hw=P.headW/2, hy0=tubeTop+0.5, hy1=hy0+P.headH, MH=new THREE.MeshLambertMaterial({color:0xFAFAF8});
     ['headA','headB','headC','headD'].forEach((k,q)=>{const g=new THREE.Group(); g.rotation.y=q*Math.PI/2; rot.add(g); const im=K.img(V[k],P.headW,P.headH);
       K.box(g,-hw,hw,hy0,hy1,hw-0.3,hw,[MH,MH,MH,MH,im||MH,MH],new THREE.LineBasicMaterial({color:0xB8BCC0}));});
+      markUnit(core,'head');
     const Htot=hy1;
     // stabilité, cotes
     let mt=0,my=0; parts.forEach(p=>{mt+=p.m;my+=p.m*p.y;}); const hCG=my/(mt||1), tip=Math.atan2(bw2,hCG)*180/Math.PI;
@@ -1575,6 +1714,7 @@ MODELS['tourniquet-1001']={
       const ft=new THREE.Mesh(new THREE.CylinderGeometry(1.4,1.4,0.4,14),K.mat.turn); ft.position.set(Math.cos(a)*(R0-1.4),0.2,Math.sin(a)*(R0-1.4)); core.add(ft);}
     const hub=new THREE.Mesh(new THREE.BoxGeometry(P.mast+1.2,lt+0.6,P.mast+1.2),MS.top); hub.position.y=0.4+lt/2; core.add(hub);
     parts.push({m:4*R0*lt*lt*0.2*7.8+P.lest*1000,y:1.4});
+      markUnit(core,'base');
     const baseTop=0.4+lt+0.3;
     const rot=new THREE.Group(); rot.rotation.y=K.spinAngle(); core.add(rot);
     // le fond des paniers démarre à r du mât : évite que les livres d'un panier entrent dans le panier voisin
@@ -1608,12 +1748,14 @@ MODELS['tourniquet-1001']={
         K.box(bg,-bw/2,bw/2,rr,rr+bh,z0,z1,clash?K.mat.clash:fm,K.mat.bookEdge);}
       if(per>0) parts.push({m:bw*bh*bt*per*0.75,y:y+bh/2});
       topY=Math.max(topY,y+Math.max(P.backH,rr+bh)*ct); nCases++;
+      markUnit(core,'basket:'+k);
     }
     parts.push({m:wireLen*Math.PI*rr*rr*7.8,y:P.y1+(N-1)*Hl/2+off/2});
     const mastTop=topY+1;
     const mast=new THREE.Mesh(new THREE.BoxGeometry(P.mast,mastTop-baseTop,P.mast),MS.top); mast.position.y=(baseTop+mastTop)/2; rot.add(mast);
     parts.push({m:P.mast*4*0.15*(mastTop-baseTop)*7.8,y:(baseTop+mastTop)/2});
     const cap2=new THREE.Mesh(new THREE.BoxGeometry(P.mast+0.4,0.3,P.mast+0.4),MS.top); cap2.position.y=mastTop+0.15; rot.add(cap2);
+      markUnit(core,'mast');
     let Htot=mastTop+0.3;
     if(P.fh>0){
       const fy0=mastTop+P.fGap, fa=K.img(V.frontonA,P.fw,P.fh), fb=V.frontonSame?fa:K.img(V.frontonB,P.fw,P.fh);
@@ -1636,6 +1778,7 @@ MODELS['tourniquet-1001']={
       } else K.box(rot,-P.fw/2,P.fw/2,fy0,fy0+P.fh,-0.1,0.1,K.faces(MF.side,{2:MF.top,4:fa||MF.side,5:fb||MF.side}),MF.edge,{parts,rho:MF.rho});
       Htot=fy0+P.fh;
     }
+      markUnit(core,'head');
     // encombrement : rayon balayé par les paniers
     const Rb=Math.hypot(cw/2+rr,r+dzMax+rr), E=Math.max(Rb,P.fType==='triangle'?P.fw/Math.sqrt(3):P.fType==='carre'?P.fw/Math.SQRT2:P.fw/2), E2=Math.max(E,R0*Math.SQRT1_2), plan=2*(r+dzMax+rr);
     let mt=0,my=0; parts.forEach(p=>{mt+=p.m;my+=p.m*p.y;}); const hCG=my/(mt||1);
@@ -1702,6 +1845,7 @@ MODELS['tourniquet-moulinet']={
     const rot=new THREE.Group(); rot.rotation.y=K.spinAngle(); core.add(rot);
     const d0=croix?3:fH+0.2;
     if(!croix){const disc=new THREE.Mesh(new THREE.CylinderGeometry(R0,R0,P.discT,72),MS.top); disc.position.y=d0+P.discT/2; rot.add(disc); parts.push({m:Math.PI*R0*R0*P.discT*7.8,y:d0});}
+      markUnit(core,'base');
     const y1=croix?(P.y1b>0?Math.max(2.6,P.y1b):4):d0+P.discT+0.1;
     // moulinet : carré S = a + b, poche q=0 le long du bord +z, x ∈ [-S/2 ; S/2-b]
     const a=cw+2*rr, b=dz+2*rr, S=a+b, sp=Math.max(0,P.spread||0), hole=a-b+2*sp;
@@ -1741,15 +1885,18 @@ MODELS['tourniquet-moulinet']={
         nCases++;
       }
       topY=Math.max(topY,y+Math.max(P.backH,rr+bh));
+      markUnit(core,'basket:'+k);
     }
     parts.push({m:wireLen*Math.PI*rr*rr*7.8,y:y1+(N-1)*Hl/2});
     const fy0=topY+P.fGap, hasF=P.fh>0, mastTop=hasF?fy0+1:topY+0.5, mast=new THREE.Mesh(new THREE.BoxGeometry(P.mast,mastTop-d0,P.mast),MS.top); mast.position.y=(d0+mastTop)/2; rot.add(mast);
     parts.push({m:P.mast*4*0.15*(mastTop-d0)*7.8,y:(d0+mastTop)/2});
     const capT=new THREE.Mesh(new THREE.BoxGeometry(P.mast+0.3,0.3,P.mast+0.3),MS.top); capT.position.y=mastTop+0.15; rot.add(capT);
+      markUnit(core,'mast');
     let Htot=mastTop+0.3;
     if(hasF){const fa=K.img(V.frontonA,P.fw,P.fh), fb=V.frontonSame?fa:K.img(V.frontonB,P.fw,P.fh);
       K.box(rot,-P.fw/2,P.fw/2,fy0,fy0+P.fh,-0.1,0.1,K.faces(MF.side,{2:MF.top,4:fa||MF.side,5:fb||MF.side}),MF.edge,{parts,rho:MF.rho});
       Htot=Math.max(Htot,fy0+P.fh);}
+      markUnit(core,'head');
     const Rb=RbMax, E2=Math.max(Rb,R0);
     let mt=0,my=0; parts.forEach(p=>{mt+=p.m;my+=p.m*p.y;}); const hCG=my/(mt||1), tip=Math.atan2(croix?R0*0.93*Math.SQRT1_2:R0*0.6,hCG)*180/Math.PI;
     const sz=Math.max(1.5,Htot/30), o=sz*1.4;
@@ -1856,6 +2003,7 @@ MODELS['tourniquet-paniers']={
       const ft=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.9,legY,16),K.mat.turn); ft.position.set(c*(L-1.6),legY/2,s*(L-1.6)); core.add(ft);}
     const hub=new THREE.Mesh(new THREE.CylinderGeometry(mr+1.1,mr+1.1,legH+0.4,24),MS.top); hub.position.y=legY+(legH+0.4)/2; core.add(hub);
     parts.push({m:nL*L*legW*legH*0.2*7.8,y:legY+legH/2});
+      markUnit(core,'base');
     // partie tournante : mât, paniers, fronton
     const rot=new THREE.Group(); rot.rotation.y=K.spinAngle(); core.add(rot);
     const a=cw+2*rr, b=dz+2*rr, S=a+b, y1=Math.max(legY+legH+0.4,P.y1b||3.5);
@@ -1885,6 +2033,7 @@ MODELS['tourniquet-paniers']={
         if(per>0) parts.push({m:bw*bh*bt*per*0.75,y:y+bh/2});
         total+=per;
       }
+      markUnit(core,'basket:'+k);
     }
     const rimTop=y1+(N-1)*Hl+Math.max(P.lipH,P.backH,P.endH), yTop=Math.max(rimTop,y1+(N-1)*Hl+bh);
     // tube carré (axe des paniers) du pied jusqu'au dernier étage, puis tube rond jusqu'au fronton
@@ -1896,6 +2045,7 @@ MODELS['tourniquet-paniers']={
     const hasF=P.fh>0, fy0=yTop+P.fGap, fT=0.2, mastTop=hasF?fy0+0.6:yTop+0.6;
     const mast=new THREE.Mesh(new THREE.CylinderGeometry(mr,mr,mastTop-legY,24),MS.top); mast.position.y=(legY+mastTop)/2; rot.add(mast);
     parts.push({m:Math.PI*mr*2*0.15*(mastTop-legY)*7.8,y:(legY+mastTop)/2});
+      markUnit(core,'mast');
     let Htot=mastTop;
     if(hasF){const fw=P.fw, fh=P.fh, rC=Math.min(P.fR||0,fh/2,fw/2), sh=K.roundRect(-fw/2,fw/2,0,fh,Math.max(0.01,rC));
       const ex=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:fT,bevelEnabled:false,curveSegments:8}),MF.side); ex.position.set(0,fy0,-fT/2); rot.add(ex);
@@ -1909,6 +2059,7 @@ MODELS['tourniquet-paniers']={
       const knob=new THREE.Mesh(new THREE.CylinderGeometry(0.6,0.6,0.5,20),MS.top); knob.rotation.z=Math.PI/2; knob.position.set(mr+0.55,fy0-0.7,-mr-0.15); rot.add(knob);
       Htot=Math.max(Htot,fy0+fh);}
     const Rb=Math.hypot(S/2,S/2+sp), E2=Math.max(Rb,L,hasF?P.fw/2:0);
+      markUnit(core,'head');
     let mt=0,my=0; parts.forEach(p=>{mt+=p.m;my+=p.m*p.y;}); const hCG=my/(mt||1), tip=Math.atan2(L*Math.cos(Math.PI/nL),hCG)*180/Math.PI;
     const sz=Math.max(1.5,Htot/30), o=sz*1.4;
     const dims=new THREE.Group(); dims.userData.isDims=true; dims.visible=G.showDims; core.add(dims);
@@ -1975,6 +2126,7 @@ MODELS['tourniquet-bois']={
       box(core,-sw/2,sw/2,0,hb,-sw/2,sw/2,sm?K.faces(MSo.side,{0:sm,1:sm,4:sm,5:sm,2:MSo.top}):K.faces(MSo.side,{2:MSo.top}),MSo.edge,MSo.rho);
       const disc=new THREE.Mesh(new THREE.CylinderGeometry(S*0.36,S*0.36,TT,48),K.mat.turn); disc.position.y=hb+TT/2; core.add(disc);
     }
+      markUnit(core,'base');
     const rot=new THREE.Group(); rot.position.y=y0; rot.rotation.y=K.spinAngle(); core.add(rot);
     const plateShape=K.roundRect(-S/2,S/2,-S/2,S/2,Math.min(2,S*0.05));
     for(let k=0;k<=N;k++){
@@ -1982,6 +2134,7 @@ MODELS['tourniquet-bois']={
       const m=new THREE.Mesh(geo,K.woodExtrude(geo,t,MT)); m.rotation.x=-Math.PI/2; m.position.y=k*Hl; rot.add(m);
       const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),MT.edge); e.rotation.copy(m.rotation); e.position.copy(m.position); rot.add(e);
       parts.push({m:S*S*t*MT.rho,y:y0+k*Hl+t/2});
+      markUnit(core,'tray:'+k);
     }
     const e0=-S/2+ov, e1=S/2-ov;
     const bayW=S/2-ov-t/2, bayX0=e0, bayX1=-t/2, bayZ0=t/2, cx=(bayX0+bayX1)/2;
@@ -2017,12 +2170,14 @@ MODELS['tourniquet-bois']={
         }
         if(per>0) parts.push({m:bw*bh*bt*per*0.75,y:y0+yk+bh/2});
       }
+      markUnit(core,'divider:'+k);
     }
     const topY=N*Hl+t;
     if(P.fh>0){
       const fa=K.img(V.frontonA,P.fw,P.fh), fb=V.frontonSame?fa:K.img(V.frontonB,P.fw,P.fh);
       box(rot,-P.fw/2,P.fw/2,topY,topY+P.fh,-0.5,0.5,K.faces(MF.side,{2:MF.top,4:fa||MF.side,5:fb||MF.side}),MF.edge,MF.rho,y0);
     }
+      markUnit(core,'head');
     const Hstruct=y0+topY, Htot=Hstruct+(P.fh>0?P.fh:0);
     let mt=0,my=0; parts.forEach(p=>{mt+=p.m; my+=p.m*p.y;}); const hCG=my/(mt||1);
     const halfBase=hb>0?S/2-1.2:S/2, tip=Math.atan2(halfBase,hCG)*180/Math.PI, push=mt*halfBase/Htot;
@@ -2101,10 +2256,12 @@ MODELS['tourniquet-metal']={
         const ft=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.6,0.6,12),K.mat.turn); ft.position.set(Math.cos(a)*L*0.96,0.3,Math.sin(a)*L*0.96); core.add(ft);}
       parts.push({m:4*R0*2.5*2.5*0.25*7.8+P.lest*1000,y:1.25}); baseTop=2.5;
     }
+      markUnit(core,'base');
     const rot=new THREE.Group(); rot.rotation.y=K.spinAngle(); core.add(rot);
     const topLevel=Math.max(P.y1+(N-1)*Hl+P.backH,P.y1+(N-1)*Hl+P.bh/10+0.5), mastTop=P.fType==='couronne'&&P.fh>0?topLevel+1.5+P.fh-0.5:topLevel+4;
     const mast=new THREE.Mesh(new THREE.BoxGeometry(P.mast,mastTop-baseTop,P.mast),MS.top); mast.position.y=(baseTop+mastTop)/2; rot.add(mast);
     parts.push({m:P.mast*P.mast*0.15*4*(mastTop-baseTop)*7.8/P.mast,y:(baseTop+mastTop)/2});
+      markUnit(core,'mast');
     // livres
     const bw=P.bw/10, bh=P.bh/10, bt=P.bt/10, inW=cw-2*rr-0.4;
     const cap=Math.max(0,Math.floor((dz-2*rr-0.3)/bt+1e-6)), per=P.auto?cap:Math.min(P.qty|0,cap);
@@ -2156,6 +2313,7 @@ MODELS['tourniquet-metal']={
           if(nS>0) parts.push({m:bw*bh*bt*nS*0.75,y:y+bh/2});
           nCases+=2;
         }
+      markUnit(core,'basket:'+k);
       }
     }
     if(!(sw>0)) for(let k=0;k<N;k++){
@@ -2180,6 +2338,7 @@ MODELS['tourniquet-metal']={
         if(per>0) parts.push({m:bw*bh*bt*per*0.75,y:y+bh/2});
         nCases++;
       }));
+      markUnit(core,'basket:'+k);
     }
     const perLevel=nCases/Math.max(1,N);
     // Chaque paire comprend une case de face et une case de dos, de capacités distinctes.
@@ -2203,6 +2362,7 @@ MODELS['tourniquet-metal']={
       K.box(rot,-P.fw/2,P.fw/2,fy0,fy0+P.fh,-0.25,0.25,K.faces(MF.side,{2:MF.top,4:fa||MF.side,5:fb||MF.side}),MF.edge,{parts,rho:MF.rho});
       Htot=fy0+P.fh;
     }
+      markUnit(core,'head');
     const E=Ec, E2=Math.max(E,P.baseType==='rond'?R0:R0*Math.SQRT1_2);
     let mt=0,my=0; parts.forEach(p=>{mt+=p.m;my+=p.m*p.y;}); const hCG=my/(mt||1);
     const halfBase=P.baseType==='rond'?R0*(hw?0.84*Math.SQRT1_2:1):R0*0.96*Math.SQRT1_2, tip=Math.atan2(halfBase,hCG)*180/Math.PI;
@@ -2265,6 +2425,7 @@ MODELS['stoprayon-carte']={
     // fond : dessus imprimé (recto), dessous verso
     const fi=K.img(V.fond,W,D), di=K.img(V.dos,W,H);
     box(core,0,W,y0,yF,0,D,K.faces(MF.side,{2:pel(fi||MF.top),3:pel(K.img(V.fondV,W,D))||verso}),MF.edge,MF.rho);
+      markUnit(core,'bottom');
     // dos : recto vers l'avant, plié en bas sur le fond (pli arrondi)
     const dL=+P.dosL||0, dR=+P.dosR||0, dW=W+2*t+dL+dR, dX=W/2+(dR-dL)/2; /* dos découpé plus large que le dos (ex. ailes du dragon) */
     const dct=P.dosCut&&V.dos?K.tex(Object.assign({},V.dos,{alpha:true}),dW,H-y0):null;
@@ -2302,9 +2463,11 @@ MODELS['stoprayon-carte']={
       quad([[xa,yF+OF,D-BD],[xb,yF+OF,D-BD],[xb,yF+OF,D],[xa,yF+OF,D]],[0,1,0],mf,q=>[q[0]/W,(D-mir(D-q[2],T2))/D]);
       quad([[-t,y0-OF,D+t+OF],[W+t,y0-OF,D+t+OF],[W+t,y0+BD,D+t+OF],[-t,y0+BD,D+t+OF]],[0,0,1],sVe,q=>[uVe(Math.min(W-IN,Math.max(IN,q[0]))),vDo(y0+mir(q[1]-y0,T3))]);
       quad([[-t,y0-OF,D-BD],[W+t,y0-OF,D-BD],[W+t,y0-OF,D+t+OF],[-t,y0-OF,D+t+OF]],[0,-1,0],mv,q=>[Math.min(0.99,Math.max(0.01,q[0]/W)),1-(D-mir(D-q[2],T4))/D]); }
+      markUnit(core,'back');
     // fentes (2 traits de coupe) : la patte ressort par la fente
     const slit=new THREE.MeshBasicMaterial({color:0x2a2724});
     [si,W-si].forEach(x=>{box(core,x-0.04,x+0.04,yF,yF+0.01,D-jD,D-jD+tw+0.1,slit,null); box(core,x-0.04,x+0.04,y0-0.01,y0,D-jD,D-jD+tw+0.1,slit,null);});
+      markUnit(core,'bottom');
     // joues galbées (recto à l'intérieur) + pattes
     if(jH>0.2&&jD>0.2){
       const sp=new THREE.Shape(); sp.moveTo(D,yF); sp.lineTo(D,yF+jH);
@@ -2344,6 +2507,7 @@ MODELS['stoprayon-carte']={
           const g=new THREE.ExtrudeGeometry(s,{depth:t,bevelEnabled:false,curveSegments:8}), tm=new THREE.Mesh(g,[KC?Object.assign(pel(fi||MF.top).clone(),{side:THREE.DoubleSide}) /* patte imprimée comme le fond (raccord) */:vb(30,30,THREE.DoubleSide),Object.assign(MJ.side.clone(),{side:THREE.DoubleSide})]); /* face visible = verso de la patte */
           tm.rotation.x=Math.PI/2; tm.scale.x=sg; tm.position.set(sg>0?si:W-si,yF+t,-dB); core.add(tm);
           const te=new THREE.LineSegments(new THREE.EdgesGeometry(g,30),MJ.edge); te.rotation.copy(tm.rotation); te.scale.copy(tm.scale); te.position.copy(tm.position); core.add(te); }
+      markUnit(core,sg>0?'left':'right');
       });
     }
     // livres à plat, en piles posées contre le dos
@@ -2429,6 +2593,7 @@ MODELS['boite-fond-auto']={
       s.lineTo(r,H); s.closePath(); const o=pan(s,VER,fa,(x,y)=>[uF(x),vY(y)],true); o.position.z=-t;
       { const g=o.geometry, p=g.attributes.position, b=g.groups[2]; for(let k=b.start;k<b.start+b.count;k+=3){const q=[0,1,2].map(j=>[p.getX(k+j),p.getY(k+j)]); if(q.every(v=>v[0]<r+1e-3)||q.every(v=>v[0]>W-r-1e-3)||q.every(v=>v[1]<1e-3)) for(let j=1;j<3;j++) p.setXYZ(k+j,p.getX(k),p.getY(k),p.getZ(k));} } /* côtés et bas = plis : pas de tranche */ }
     const rect=(a,b,c,d)=>poly([[a,c],[b,c],[b,d],[a,d]]);
+      markUnit(core,'front');
     /* joues : extérieur + doublure repliée jusqu'au fond */
     const top=[]; for(let k=0;k<=6;k++){const n=k/6*Math.PI/2; top.push({s:rc-rc*Math.cos(n),n:rc*Math.sin(n),ns:-Math.cos(n),nn:Math.sin(n),g:0});} top.push({s:t,n:rc,ns:0,nn:1,g:0},{s:t,n:rc,ns:0,nn:1,g:1}); for(let k=6;k>=0;k--){const n=k/6*Math.PI/2; top.push({s:t2-rc+rc*Math.cos(n),n:rc*Math.sin(n),ns:Math.cos(n),nn:Math.sin(n),g:1});}
     const arc=[]; for(let k=0;k<=8;k++){const n=k/8*Math.PI/2, o={s:r-r*Math.cos(n),n:r*Math.sin(n),ns:-Math.cos(n),nn:Math.sin(n)}; if(k<=4) arc.push(Object.assign({g:0},o)); if(k>=4) arc.push(Object.assign({g:1},o));}
@@ -2439,6 +2604,7 @@ MODELS['boite-fond-auto']={
       seg([V3(xo-out*(t2+0.012),Math.max(1,H-9.27),t+0.1),V3(xo-out*(t2+0.012),Math.max(1,H-9.27),D-t2)],crease); /* rainage à mi-hauteur de la doublure */
       foldStrip(core,V3(xo,0,r),V3(xo,H,r),S,new THREE.Vector3(0,0,1),arc,[jm,fa,VER],(p,g)=>g===0?[uJ(-p.z),vY(p.y)]:[uF(p.x),vY(p.y)],true);
       if(!col) foldStrip(core,V3(xo,0,D-r),V3(xo,H,D-r),S,new THREE.Vector3(0,0,-1),arc,[jm,dv,VER],(p,g)=>g===0?[uJ(-p.z),vY(p.y)]:[1-p.x/W,p.y/HT],true);
+      markUnit(core,i?'right':'left');
       parts.push({m:D*H*t2*M.rho,y:H/2,d:D/2}); });
     /* dos : couche arrière, percée par la découpe du fronton ; bords coupés au-dessus de la boîte */
     const xa=GL?0:r, xb=GL?W-r:W, uB=(x,y)=>[1-x/W,y/HT], Tp=T?T.map(([u,h])=>[Math.max(0.01,Math.min(0.99,u))*W,h]).sort((p,q)=>0):null;
@@ -2454,12 +2620,16 @@ MODELS['boite-fond-auto']={
     /* doublure du dos, coins du bas arrondis */
     const RI=Math.min(P.rabI,Hb-t); if(RI>0.5){ const a=t2+0.02, b=W-t2-0.02, y0=Hb-RI, R=Math.min(4,RI/2,(b-a)/3), s=new THREE.Shape(); s.moveTo(a,Hb); s.lineTo(a,y0+R); s.quadraticCurveTo(a+R*0.05,y0+R*0.05,a+R,y0); s.lineTo(b-R,y0); s.quadraticCurveTo(b-R*0.05,y0+R*0.05,b,y0+R); s.lineTo(b,Hb); s.closePath();
       pan(s,VER,di,(x,y)=>[(x-0.15)/(W-0.3),Math.max(0,1-(Hb-y)/P.rabI)],true).position.z=-(D-t); const yc=Hb-8.75; if(yc>y0+1) seg([V3(a,yc,D-t2-0.012),V3(b,yc,D-t2-0.012)],crease); }
+      markUnit(core,'back');
     /* fond automatique : volets collés, à plat une fois la boîte ouverte */
     const fv=vis(V.fondV,W,D); K.box(core,0.01,W-0.01,-0.01,t,-D+0.01,-0.01,[VER,VER,lam({color:VER.color.clone().multiplyScalar(0.86)}),fv||BL,VER,VER],null);
     if(!fv){const e=-0.02; seg([V3(0,e,0),V3(W/2,e,W/2),V3(W,e,0),V3(W/2,e,W/2),V3(0,e,D),V3(W/2,e,D-W/2),V3(W,e,D),V3(W/2,e,D-W/2),V3(W/2,e,W/2),V3(W/2,e,D-W/2)],lineP);}
     parts.push({m:W*(HT*2+H+D*2)*t*M.rho,y:H*0.6,d:D*0.7});
+      markUnit(core,'bottom');
     if(!V.joueG&&!V.joueD&&!V.facade){const o=0.012; seg([V3(-o,0,r),V3(-o,H,r),V3(W+o,0,r),V3(W+o,H,r),V3(-o,H,r),V3(-o,H,D-r),V3(W+o,H,r),V3(W+o,H,D-r),V3(-o,0,D),V3(-o,Hb,D),V3(W+o,0,D),V3(W+o,Hb,D),V3(0,0,-o),V3(W,0,-o)],lineP);}
+      markUnit(core,'lines');
     /* livres */
+      markUnit(core,'bottom');
     const Wi=W-2*t2, Di=D-t-t2, bw=P.bw/10, bh=P.bh/10, bt=P.bt/10, st=P.pose==='debout', books=new THREE.Group(); books.visible=G.showBooks; books.userData.isBooks=true; core.add(books);
     const nP=Math.max(1,Math.floor((Wi+0.3)/(bw+0.3)+1e-6)), cap=Math.max(0,Math.floor((st?Di:H-t)/bt+1e-6)), per=P.auto?cap:Math.min(P.qty|0,Math.floor((st?Di:HT)/bt)), clash=bw>Wi+0.05||(!st&&bh>Di+0.05);
     for(let p=0;p<nP;p++){const x0=W/2-(nP*bw+(nP-1)*0.3)/2+p*(bw+0.3); for(let i=0;i<per;i++){const f=K.bookFace(i+p*3,bw,bh);
@@ -2490,7 +2660,7 @@ MODELS['assemblage-decoupe']={
   build(P,G,K,V){
     const MD=K.part(P,'carton'), t=Math.max(P.t,0.2)/10, core=new THREE.Group(), cache={};
     const col=c=>c?(cache[c]||(cache[c]=new THREE.MeshLambertMaterial({color:new THREE.Color(c)}))):MD.top;
-    (P.pieces||[]).forEach(pc=>{
+    (P.pieces||[]).forEach((pc,ix)=>{
       const pts=pc.pts&&pc.pts.length>2?pc.pts:[[0,0],[pc.w,0],[pc.w,pc.h],[0,pc.h]], w=pc.w||1, h=pc.h||1, ox=pc.ox||0;
       const sp=new THREE.Shape(); pts.forEach(([x,y],i)=>i?sp.lineTo(x,y):sp.moveTo(x,y)); sp.closePath();
       const geo=new THREE.ExtrudeGeometry(sp,{depth:t,bevelEnabled:false,curveSegments:1}), uv=geo.attributes.uv, pos=geo.attributes.position, g0=geo.groups[0];
@@ -2521,6 +2691,7 @@ MODELS['assemblage-decoupe']={
       const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo,30),MD.edge);
       const g=new THREE.Group(); g.add(m,e); g.position.set(pc.x||0,pc.y||0,pc.z||0);
       const ry=(pc.hinge?(pc.hinge*P.ang):(pc.ry||0))*Math.PI/180; g.rotation.set((pc.rx||0)*Math.PI/180,ry,(pc.rz||0)*Math.PI/180,pc.ord||'YXZ'); core.add(g);
+      markUnit(core,'piece:'+ix);
     });
     core.updateMatrixWorld(true); const bb=new THREE.Box3().setFromObject(core); if(bb.isEmpty()) bb.set(new THREE.Vector3(0,0,-1),new THREE.Vector3(1,1,0));
     core.position.set(-bb.min.x,0,-bb.max.z); const W=bb.max.x-bb.min.x, D=bb.max.z-bb.min.z, H=bb.max.y;
@@ -2569,6 +2740,7 @@ MODELS['silhouette-table']={
     { const n=g0.count/2, gS=geo.groups[1]; geo.clearGroups(); geo.addGroup(g0.start,n,2); geo.addGroup(g0.start+n,n,0); geo.addGroup(gS.start,gS.count,1); } /* z=0 : verso, z=t : recto */
     const pm=new THREE.Mesh(geo,[face,MD.side,back]); pm.position.set(0,0,-fF-t); core.add(pm);
     const pe=new THREE.LineSegments(new THREE.EdgesGeometry(geo,30),MD.edge); pe.position.copy(pm.position); core.add(pe);
+      markUnit(core,'back');
     /* pieds : plaques perpendiculaires au panneau, traversant les fentes */
     const fm=pel(MP.top).clone(); if(P.footColor) fm.color=new THREE.Color(P.footColor); const fs=Object.assign(pel(MP.side).clone(),{color:fm.color.clone().multiplyScalar(0.94)});
     const fs2=new THREE.Shape(); if(P.fShape==='ellipse'){for(let i=0;i<=48;i++){const a=i/48*Math.PI*2; fs2[i?'lineTo':'moveTo'](Dt/2+Dt/2*Math.cos(a),fH/2+fH/2*Math.sin(a));}} else {fs2.moveTo(0,0); fs2.lineTo(Dt,0); fs2.lineTo(Dt,fH); fs2.lineTo(0,fH); fs2.closePath();}
@@ -2576,6 +2748,7 @@ MODELS['silhouette-table']={
       const fe=new THREE.LineSegments(new THREE.EdgesGeometry(fg,30),MP.edge); fe.rotation.copy(fmesh.rotation); fe.position.copy(fmesh.position); core.add(fe);});
     /* fentes (traits de coupe) au pied du panneau */
     const slit=new THREE.MeshBasicMaterial({color:0x2a2724}); [P.fx1,P.fx2].forEach(x=>{const b=new THREE.Mesh(new THREE.BoxGeometry(t+0.02,Math.min(2.1,fH/2),0.03),slit); b.position.set(x,Math.min(2.1,fH/2)/2,-fF+0.015); core.add(b);});
+      markUnit(core,'feet');
     /* stabilité : centre de gravité du contour */
     let A=0,cy=0; for(let i=0;i<sil.length;i++){const [x1,y1]=sil[i],[x2,y2]=sil[(i+1)%sil.length],c=x1*y2-x2*y1; A+=c; cy+=(y1+y2)*c;} cy=Math.abs(A)>1e-6?Math.abs(cy/(3*A))*sy:H*0.45;
     const area=Math.abs(A)/2*sx*sy, mass=area*t*MD.rho+2*Dt*fH*t*MP.rho*0.9;
@@ -2683,14 +2856,15 @@ MODELS['colonne-jade-4']={
         for(let k=0;k<=6;k++){const an=k/6*Math.PI/2; q.push({s:rc-e-rc*Math.cos(an),n:rc*Math.sin(an),ns:-Math.cos(an),nn:Math.sin(an),g:0});} q.push({s:t2/2,n:rc,ns:0,nn:1,g:0},{s:t2/2,n:rc,ns:0,nn:1,g:1});
         for(let k=6;k>=0;k--){const an=k/6*Math.PI/2; q.push({s:t2+e-rc+rc*Math.cos(an),n:rc*Math.sin(an),ns:Math.cos(an),nn:Math.sin(an),g:1});}
         foldStrip(body,new THREE.Vector3(sg*Wo/2,0,0),new THREE.Vector3(sg*Wo/2,Hs,0),new THREE.Vector3(-sg,0,0),new THREE.Vector3(0,0,1),q,[jq?sImg(jq,Db):coatR(MS,1,true),coatR(MS,1),coat(MS)],pp=>jq?[sg<0?0.994:0.006,0.004+0.992*pp.y/Ytop]:[pp.z,pp.y]); }
-      cut(body,shape(pts),t2,sg*(Wo/2-t2),sg,MS,sg<0?jim:jimD,Db,Ytop,shape([[0,0],[sg*Dc,Dc*tn],[sg*Dc,Hs+Dc*tn],[0,Hs]])); /* doublure intérieure (pli à 180°) : couché côté cases */ addM(area(pts)*t2*MS.rho,Hs/2,-(Db+Dt)/4);});
-    (P.rivets||[]).forEach(([d,s0])=>[-1,1].forEach(sg=>{const r=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,0.25,20),new THREE.MeshPhongMaterial({color:0xf2f2f0,shininess:60})); r.rotation.z=Math.PI/2; r.position.set(sg*(Wo/2+0.12),s0,-d); body.add(r);})); /* rivets plastiques */
+      cut(body,shape(pts),t2,sg*(Wo/2-t2),sg,MS,sg<0?jim:jimD,Db,Ytop,shape([[0,0],[sg*Dc,Dc*tn],[sg*Dc,Hs+Dc*tn],[0,Hs]])); /* doublure intérieure (pli à 180°) : couché côté cases */ addM(area(pts)*t2*MS.rho,Hs/2,-(Db+Dt)/4);markUnit(body,sg<0?'left':'right');});
+    (P.rivets||[]).forEach(([d,s0])=>[-1,1].forEach(sg=>{const r=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,0.25,20),new THREE.MeshPhongMaterial({color:0xf2f2f0,shininess:60})); r.rotation.z=Math.PI/2; r.position.set(sg*(Wo/2+0.12),s0,-d); r.userData.unit=sg<0?'left':'right';body.add(r);})); /* rivets plastiques */
     // dos des cases, parallèle à la façade
     {const a=fold(mb(MS,4,null,[W,Hs,t]),MS,[0,1]); a[4]=coatR(MS,W); K.box(body,-W/2,W/2,Dc*tn,Hs+Dc*tn,-Dc-t,-Dc,a,MS.edge);} /* dos : plié sur les rabats latéraux */ addM(W*Hs*t*MS.rho,Hs/2,-Dc);
     /* fentes verticales du dos (passage des rabats des joues), visibles de l'arrière comme sur la colonne réelle */
     {const SL=K._slot||(K._slot=new THREE.MeshLambertMaterial({color:0x141414}));
       for(let k=0;k<N;k++){const a0=P.s1+k*P.pitch+P.pitch*0.28, a1=Math.min(Hs-2,P.s1+k*P.pitch+P.pitch*0.72); if(a1<=a0) continue;
         [-1,1].forEach(sg=>K.box(body,sg*(W/2-0.55)-0.22,sg*(W/2-0.55)+0.22,a0+Dc*tn,a1+Dc*tn,-Dc-t-0.03,-Dc-t+0.02,SL,null));}}
+      markUnit(core,'back');
     // socle imprimé
     const plH=Math.min(P.plH,Math.max(0,P.s1)), sim=K.img(V.socle,Wo,plH);
     if(plH>0.2){K.box(body,-Wo/2,Wo/2,0,plH,0,t,fold(mb(MP,4,sim,[Wo,plH,t]),MP,[2,3]),MP.edge); /* socle : plié en haut et en bas */ addM(Wo*plH*t*MP.rho,plH/2,0);
@@ -2699,6 +2873,7 @@ MODELS['colonne-jade-4']={
       [-1,1].forEach(sg=>{const xa=sg<0?-Wo/2-0.02:Wo/2-0.3, xb=sg<0?-Wo/2+0.3:Wo/2+0.02;
         segs.forEach(([u0,u1],i)=>{if(i%2) K.box(body,xa,xb,u0*plH+0.1,u1*plH-0.1,-0.02,t+0.03,chant(t*2,(u1-u0)*plH,true),null);});
         gaps.forEach(([u0,u1])=>K.box(body,xa,xb,u0*plH,u1*plH,-0.02,t+0.04,GAP,null));});}
+      markUnit(core,'base');
     // tablettes + livres
     const bw=P.bw/10, bh=P.bh/10, bt=P.bt/10, wideD=Math.min(shD,shO+7.5);
     const nF=Math.max(1,Math.floor((W-0.2+0.3)/(bw+0.3)+1e-6)), clashW=bw>W-0.2+1e-6;
@@ -2728,6 +2903,7 @@ MODELS['colonne-jade-4']={
         gm.position.set(0,s0,zb-0.1-t); body.add(gm);
         const ge=new THREE.LineSegments(new THREE.EdgesGeometry(gg,30),MS.edge); ge.position.copy(gm.position); body.add(ge); } }
       addM((shW*wideD+W*(shD-wideD)+6.8*tabL)*t2*MS.rho+60*t*MS.rho,s0,shO-shD/2);
+      markUnit(core,'tray:'+k);
       const clash=clashW||bh>clear+1e-6, totW=nF*bw+(nF-1)*0.3, ya=s0+t2;
       for(let f=0;f<nF;f++){const x0=-totW/2+f*(bw+0.3);
         for(let i=0;i<per;i++){const z1=zB0-i*bt, z0=z1-bt+0.04;
@@ -2739,6 +2915,7 @@ MODELS['colonne-jade-4']={
     const yT=Hs*c, zT=-Hs*sn, hH=P.hH, hD=P.hD; let Htot=yT, zBackH=zT;
     /* dessus du corps : rabat qui ferme la case du haut (on ne voit plus le ciel entre le fronton et le dos) */
     {const a=dbl(MS,[W,t,Dt/c]); a[3]=coatR(MS,W); K.box(core,-W/2,W/2,yT-t,yT-0.02,zT-Dt/c+t,zT,a,MS.edge);}
+      markUnit(core,'lid');
     const hW=P.hW>0?P.hW:Wo;
     /* angle plié face / côté du fronton : quart de rond, l'image tourne */
     const coinF=(g,w,h,f,cs,D)=>[-1,1].forEach(sg=>{const r=t, q=[], c0=cs[sg<0?0:1]; for(let k=0;k<=8;k++){const an=k/8*Math.PI/2, o={s:r-r*Math.cos(an)-0.05,n:r*Math.sin(an),ns:-Math.cos(an),nn:Math.sin(an)}; if(k<=4) q.push(Object.assign({g:0},o)); if(k>=4) q.push(Object.assign({g:1},o));}
@@ -2770,6 +2947,7 @@ MODELS['colonne-jade-4']={
         cut(hw,s,t,sg*(Wo/2-t),sg,MF,sg<0?cim:cimD,hD,hH);});
       parts.push({m:(Wo*hH+2*0.8*hD*hH)*t*MF.rho,y:yT+hH/2,d:-zT+hD*0.4});
       Htot=yT+hH; zBackH=zT-hD;}
+      markUnit(core,'head');
     // encombrement, stabilité
     const Dfoot=Db/c, z1=Math.max(toW(P.s1+lipH,shO)[1],toW(0,t)[1],0), z0=Math.min(toW(Ytop,-Dt)[1],zBackH,-Dfoot);
     let mt=0,cy=0,cd=0; parts.forEach(p=>{mt+=p.m;cy+=p.m*p.y;cd+=p.m*p.d;}); cy/=mt||1; cd/=mt||1;
@@ -2832,19 +3010,22 @@ MODELS['porteflyer-30']={
     const g=new THREE.ExtrudeGeometry(s,{depth:t,bevelEnabled:false,curveSegments:12}); const back=new THREE.Mesh(g,[brut,chW]); back.position.z=-t; core.add(back);
     const im=K.img(V.fronton,W,H); { const pg=new THREE.ShapeGeometry(s,12), pos=pg.attributes.position, uv=pg.attributes.uv; for(let i=0;i<pos.count;i++) uv.setXY(i,(pos.getX(i)+W/2)/W,pos.getY(i)/H); uv.needsUpdate=true;
       const m=new THREE.Mesh(pg,im||ext(MS)); m.position.z=0.05; core.add(m); }
+      markUnit(core,'back');
     // bac : fond, façade, joues en biais
     const zF=Df+t; K.box(core,-Wb/2,Wb/2,0,t,0,zF,ext(MB),MB.edge); /* fond : dessus ET dessous imprimés */
+      markUnit(core,'bottom');
     const fim=K.img(V.facade,Wb,Hf); /* façade repliée sur elle-même : 2 couches collées, haut = pli arrondi, retour intérieur jusqu'au fond */
     K.box(core,-Wb/2,Wb/2,0,Hf-t,zF-t,zF,K.faces(ext(MB),{4:fim||ext(MB),5:brut}),null);
     K.box(core,-Wb/2+0.25,Wb/2-0.25,t,Hf-t,zF-2*t,zF-t,K.faces(ext(MB),{4:brut}),null);
     { const cy=new THREE.Mesh(new THREE.CylinderGeometry(t,t,Wb,24,1,false,0,Math.PI),ext(MB)); cy.rotation.z=Math.PI/2; cy.rotation.x=-Math.PI/2; cy.position.set(0,Hf-t,zF-t); core.add(cy); }
+      markUnit(core,'front');
     const jim=K.img(V.joues,zF,Hj);
     [-1,1].forEach(sg=>{const js=new THREE.Shape(); /* joue Vasseur : monte en biais vers l'arrière, s'enclipse dans le dos, oreille arrondie qui dépasse derrière */
       const JP=[[0,0],[0,Hf],[7.24,8.71],[7.36,10.23],[7.36,14.99]], ks=zF/7.5; js.moveTo(zF,0); JP.slice(1).forEach(([u,v])=>js.lineTo(zF-u*ks,v));
       js.quadraticCurveTo(zF-8.1*ks,16.2,zF-8.6*ks,15.9); js.quadraticCurveTo(zF-9.2*ks,15.6,zF-9.52*ks,14.95); js.lineTo(zF-13.61*ks,0); js.closePath();
       const jg=new THREE.ExtrudeGeometry(js,{depth:t,bevelEnabled:false}); const jm=new THREE.Mesh(jg,[brut,chW]); /* intérieur des joues : non imprimé (blanc) */ K.box(core,sg<0?-Wb/2-0.06:Wb/2-t-0.06,sg<0?-Wb/2+t+0.06:Wb/2+0.06,0,Hf,zF-0.03,zF+0.04,ext(MB),null); /* avant de la joue = pli */ jm.rotation.y=-Math.PI/2; jm.position.x=sg<0?-Wb/2+t:Wb/2; core.add(jm);
       {const pg=new THREE.ShapeGeometry(js), pos=pg.attributes.position, uv=pg.attributes.uv; for(let i=0;i<pos.count;i++) uv.setXY(i,sg<0?(pos.getX(i)+6.2)/(zF+6.2):1-(pos.getX(i)+6.2)/(zF+6.2),pos.getY(i)/16.2); uv.needsUpdate=true;
-        let om=(jim||ext(MB)).clone(); om.side=THREE.DoubleSide; /* face extérieure imprimée (le côté intérieur est caché par la joue) */ const m=new THREE.Mesh(pg,om); m.rotation.y=-Math.PI/2; m.position.x=sg<0?-Wb/2-0.05:Wb/2+0.05; m.scale.z=sg<0?1:-1; core.add(m);}});
+        let om=(jim||ext(MB)).clone(); om.side=THREE.DoubleSide; /* face extérieure imprimée (le côté intérieur est caché par la joue) */ const m=new THREE.Mesh(pg,om); m.rotation.y=-Math.PI/2; m.position.x=sg<0?-Wb/2-0.05:Wb/2+0.05; m.scale.z=sg<0?1:-1; core.add(m);}markUnit(core,sg<0?'left':'right');});
     // livres / flyers : debout, couverture face client, appuyés contre le dos
     const bw=P.bw/10, bh=P.bh/10, bt=P.bt/10, inW=Wb-2*t, nF=P.nF>0?P.nF|0:Math.max(1,Math.floor((inW+0.3)/(bw+0.3))), cap=Math.max(0,Math.floor((Df-0.2)/bt+1e-6)), per=P.auto?cap:Math.min(P.qty|0,cap);
     const books=new THREE.Group(); books.visible=G.showBooks; books.userData.isBooks=true; core.add(books);
@@ -6266,11 +6447,344 @@ studioSave.onclick=async()=>{
   if(ticket===shotToken){studioRun.disabled=studioFormat.disabled=false;studioSave.disabled=!studioResult}
  }
 };
+/* Les constructeurs affectent leurs pièces aux ensembles au fil de la construction.
+   Les livres et les annotations sont produits à part. */
+function markUnit(root,id){
+ function visit(o){
+  if(o.userData.isBooks||o.userData.isDims)return;
+  if((o.isMesh||o.isLine)&&!o.userData.unit)o.userData.unit=id;
+  for(const c of o.children)visit(c)
+ }
+ visit(root)
+}
+/* Instantané indépendant du cadrage et de la rotation en cours du tourniquet. */
+function workSnapshot(model){
+ const groups=new Map(), hull=new THREE.Box3(), loaded=new THREE.Box3(), point=new THREE.Vector3();
+ function visit(o,parent,books=false,unit='other'){
+  const d=o.userData;
+  if(d.unit==='lines'||d.isDims||d.views!==undefined||o.isSprite||(!o.visible&&!d.isBooks))return;
+  books=books||d.isBooks;unit=books?'books':d.unit||unit;
+  if(o.matrixAutoUpdate)o.updateMatrix();
+  const local=o===model.spinner?new THREE.Matrix4().compose(o.position,new THREE.Quaternion(),o.scale):o.matrix;
+  const matrix=new THREE.Matrix4().multiplyMatrices(parent,local);
+  if((o.isMesh||o.isLine)&&o.geometry.attributes.position){
+   if(!groups.has(unit))groups.set(unit,{id:unit,nodes:[],box:new THREE.Box3(),delta:new THREE.Vector3()});
+   const part=groups.get(unit);
+   part.nodes.push({obj:o,matrix});
+   if(o.isMesh){
+    const box=new THREE.Box3(),p=o.geometry.attributes.position;
+    for(let i=0;i<p.count;i++)box.expandByPoint(point.fromBufferAttribute(p,i).applyMatrix4(matrix));
+    if(Number.isFinite(box.min.x+box.min.y+box.min.z+box.max.x+box.max.y+box.max.z)){
+     part.box.union(box);
+     if(!d.decal){loaded.union(box);if(!books)hull.union(box)}
+    }
+   }
+  }
+  for(const c of o.children)visit(c,matrix,books,unit)
+ }
+ visit(model.core,new THREE.Matrix4());
+ return {groups:[...groups.values()].filter(g=>!g.box.isEmpty()),hull,loaded}
+}
+/* Plan par bandes, en mm. Les bandes d'un même sens sont contiguës.
+   Recherche sur les deux axes et les deux orientations. */
+function workLayout(W,D,w,d,gap){
+ let best={count:0};
+ for(const swap of [false,true]){
+  const X=(swap?D:W)+gap,Z=(swap?W:D)+gap,a=w+gap,b=d+gap;
+  const nx=Math.floor(X/a),nr=Math.floor(X/b);
+  for(let i=0;i<=Math.floor(Z/b);i++){
+   const j=nr?Math.floor((Z-i*b)/a):0,count=i*nx+j*nr;
+   if(count>best.count||(count===best.count&&count&&best.mixed&&(!i||!j))){
+    best={count,swap,nx,nr,i,j,mixed:!!(i&&j),X,Z,a,b}
+   }
+  }
+ }
+ if(!best.count)return best;
+ best.slot=k=>{
+  const {swap,nx,nr,i,j,a,b}=best,first=k<i*nx,n=first?nx:nr,s=first?a:b,t=first?b:a;
+  const l=first?k:k-i*nx,x=(l%n+.5-n/2)*s,z=-(i*b+j*a)/2+(first?0:i*b)+(Math.floor(l/n)+.5)*t;
+  return {x:(swap?z:x)/10,z:(swap?x:z)/10,turn:swap===first}
+ };
+ return best
+}
+const manufacture=(()=>{
+ const dialog=$id('work'),el=id=>$id('wk'+id),view=el('Canvas'),V=THREE.Vector3,B=THREE.Box3;
+ const say=(id,s)=>el(id).textContent=s,press=(id,on)=>el(id).setAttribute('aria-pressed',String(!!on));
+ const fmt=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:2}),mm=n=>Math.ceil(n*10-1e-4);
+ const scene=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,-1,.01,10000),world=new THREE.Group();
+ const light=new THREE.DirectionalLight(0xfff7ea,.36),rim=new THREE.DirectionalLight(0xe4f0ff,.16);
+ light.position.set(45,100,70);rim.position.set(-80,60,-45);
+ scene.add(world,light,rim,new THREE.HemisphereLight(0xfffcfa,0xd4dae1,.78));
+ let gl,orbit,fitBox=new B(),camMode='Iso',drawId=0,dirty=false,resources=[],snapshot,parts=[],unitList=[],solo=null,t=0,playing=false,stamp=0;
+ let ship=false,depth=100,mode='Empty',last=false,stack={Flat:true,Full:false,Empty:false};
+ const own=obj=>{resources.push(obj);return obj};
+ function clear(){
+  world.clear();for(const obj of resources)obj.dispose();resources=[];
+  for(const item of parts)item.group=null
+ }
+ function paint(){
+  dirty=true;
+  if(!drawId&&dialog.open)drawId=requestAnimationFrame(frame)
+ }
+ function frame(now){
+  drawId=0;if(!dialog.open)return;
+  if(playing){
+   if(stamp)t=Math.min(1,t+Math.min(now-stamp,125)/Math.max(3500,unitList.length*880));
+   stamp=now;if(t>=1)pause();move();if(playing)paint()
+  }
+  if(dirty){gl.render(scene,cam);dirty=false}
+ }
+ function setup(){
+  if(gl)return;
+  gl=new THREE.WebGLRenderer({antialias:true,alpha:true,logarithmicDepthBuffer:true});
+  gl.setPixelRatio(Math.min(window.devicePixelRatio||1,2));view.appendChild(gl.domElement);
+  orbit=new THREE.OrbitControls(cam,gl.domElement);orbit.minZoom=.12;orbit.maxZoom=30;orbit.zoomSpeed=.8;
+  orbit.addEventListener('change',paint);
+  orbit.addEventListener('start',()=>{for(const id of ['Iso','Top','Front'])press(id,false)});
+  new ResizeObserver(()=>{if(dialog.open)fit()}).observe(view)
+ }
+ function fit(){
+  if(!dialog.open||fitBox.isEmpty())return;
+  const w=view.clientWidth,h=view.clientHeight;if(!w||!h)return;
+  gl.setSize(w,h,false);
+  const c=fitBox.getCenter(new V()),r=Math.max(1,fitBox.getSize(new V()).length());
+  const dir=camMode==='Top'?new V(0,1,.00001):camMode==='Front'?new V(0,0,1):new V(.61,ship?.65:.42,1);
+  cam.position.copy(c).addScaledVector(dir.normalize(),3*r);cam.lookAt(c);cam.updateMatrixWorld(true);
+  let mx=0,my=0;
+  for(const x of [fitBox.min.x,fitBox.max.x])for(const y of [fitBox.min.y,fitBox.max.y])for(const z of [fitBox.min.z,fitBox.max.z]){
+   const p=new V(x,y,z).applyMatrix4(cam.matrixWorldInverse);
+   mx=Math.max(mx,Math.abs(p.x));my=Math.max(my,Math.abs(p.y))
+  }
+  const scale=Math.max(mx/w,my/h,.0001)*1.09;
+  cam.left=-w*scale;cam.right=w*scale;cam.top=h*scale;cam.bottom=-h*scale;cam.far=10*r;cam.zoom=1;
+  cam.updateProjectionMatrix();orbit.target.copy(c);orbit.update();
+  for(const id of ['Iso','Top','Front'])press(id,id===camMode);
+  paint()
+ }
+ for(const id of ['Iso','Top','Front'])el(id).onclick=()=>{camMode=id;fit()};
+ function shadow(box){
+  const c=box.getCenter(new V()),size=box.getSize(new V()),cv=document.createElement('canvas');
+  cv.width=cv.height=128;
+  const ctx=cv.getContext('2d'),g=ctx.createRadialGradient(64,64,5,64,64,64);
+  g.addColorStop(0,'rgba(39,53,71,.24)');g.addColorStop(.55,'rgba(39,53,71,.13)');g.addColorStop(1,'rgba(39,53,71,0)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,128,128);
+  const o=new THREE.Mesh(own(new THREE.PlaneGeometry(size.x*1.65,size.z*1.6)),own(new THREE.MeshBasicMaterial({map:own(new THREE.CanvasTexture(cv)),transparent:true,depthWrite:false})));
+  o.rotation.x=-Math.PI/2;o.position.set(c.x,box.min.y-.05,c.z);world.add(o)
+ }
+ function describe(){
+  const size=snapshot.hull.getSize(new V()),u=Math.max(size.x,size.z,size.y*.27,1),N=id=>snapshot.groups.filter(g=>g.id.startsWith(id+':')).length;
+  const labels={base:'Socle',bottom:'Fond',feet:'Pieds',mast:'Mât et axe',back:'Dos',left:'Joue gauche',right:'Joue droite',tray:'Tablette',basket:'Paniers',divider:'Cloisons',front:'Façade',sep:'Séparateurs',lid:'Dessus',head:'Fronton',insert:'Calage',books:'Livres',other:'Structure'};
+  const order=['base','bottom','feet','mast','back','other','piece','insert','tray','divider','basket','sep','left','right','front','lid','head','books'];
+  for(const p of snapshot.groups){
+   const [key,index]=p.id.split(':'),k=+index||0,pc=curP().pieces?.[k];
+   p.label=key==='piece'?(pc?.label||pc?.name||'Pièce '+(k+1)):(key==='front'&&k?'Contremarche '+k:labels[key]+(N(key)>1&&key!=='front'?' · '+(k+1):''));
+   p.rank=order.indexOf(key)*1000+k;
+   const shift=(x,y,z)=>p.delta.set(x*u,y*u,z*u);
+   switch(key){
+    case 'back':if(ST.type==='silhouette-table')shift(0,.52,0);else shift(-.14,.12,-.83);break;
+    case 'mast':shift(-1.16,.22,-.18);break;
+    case 'tray':if(ST.type.startsWith('colonne'))shift(.04,(k-1)*.06,.87-.075*k);else if(R.spinner){shift(0,.22+.38*k,0);p.rank=8000+2*k}else shift(0,k*.13,.34-.16*k);break;
+    case 'divider':shift(.58,.42+.38*k,0);p.rank=8001+2*k;break;
+    case 'basket':shift(k%2?.46:-.22,.25+.21*k,0);break;
+    case 'left':shift(-.87,.08,0);break;
+    case 'right':shift(.87,.08,0);break;
+    case 'front':shift(0,.15*k,.83-.17*k);break;
+    case 'head':shift(0,.68+.21*N('basket')+.38*N('divider'),0);break;
+    case 'lid':shift(0,.33,0);break;
+    case 'sep':shift(.2,1.08,.31);break;
+    case 'insert':shift(.24,.38,.38);break;
+    case 'books':shift(1.34,.27,.87);break;
+    case 'piece':shift((k%3-1)*1.15,Math.floor(k/3)*1.1,k%2?.3:-.2);break;
+   }
+  }
+  return snapshot.groups.sort((a,b)=>a.rank-b.rank)
+ }
+ function pause(){playing=false;stamp=0;say('Play',t===1?'↻ Rejouer':t>0?'▶ Suite':'▶ Monter')}
+ function move(){
+  let stage=Math.min(unitList.length-1,Math.floor(t*unitList.length));
+  unitList.forEach((p,i)=>{
+   const a=Math.max(0,Math.min(1,t*unitList.length-i));
+   p.group.position.copy(p.delta).multiplyScalar(solo?0:1-a*a*(3-2*a));
+   p.row.dataset.step=(!solo&&(playing||t>0&&t<1)&&stage===i)?'yes':'no'
+  });
+  say('Step',solo?'Détail · '+solo.label:t===1?'Montage terminé':t===0&&!playing?'Vue éclatée':(stage+1)+' / '+unitList.length+' · '+unitList[stage].label);
+  el('Seek').value=Math.round(t*1000);el('Seek').style.setProperty('--p',t*100+'%');paint()
+ }
+ function assemble(){
+  pause();clear();fitBox=new B();el('Parts').replaceChildren();unitList=[];
+  const selected=parts.filter(p=>p.id!=='books'||el('Books').checked);
+  press('All',!solo);
+  for(const p of selected){
+   const btn=document.createElement('button'),num=document.createElement('b');
+   num.textContent=String(el('Parts').children.length+1).padStart(2,'0');
+   btn.append(num,document.createTextNode(p.label));btn.setAttribute('aria-pressed',String(solo===p));
+   btn.onclick=()=>{solo=solo===p?null:p;assemble()};p.row=btn;el('Parts').append(btn);
+   if(solo&&solo!==p)continue;
+   const group=p.group=new THREE.Group();world.add(group);
+   for(const {obj,matrix} of p.nodes){
+    const m=obj.isMesh?new THREE.Mesh(obj.geometry,obj.material):obj.isLineSegments?new THREE.LineSegments(obj.geometry,obj.material):new THREE.Line(obj.geometry,obj.material);
+    m.matrixAutoUpdate=false;m.matrix.copy(matrix);m.renderOrder=obj.renderOrder;group.add(m)
+   }
+   fitBox.union(p.box);
+   if(!solo&&p.delta.lengthSq()>0){
+    unitList.push(p);
+    if(t<1||playing)fitBox.union(p.box.clone().translate(p.delta))
+   }
+  }
+  shadow(solo?solo.box:snapshot.hull);
+  for(const id of ['Play','Seek','Start','End'])el(id).disabled=!!solo||!unitList.length;
+  if(!unitList.length&&!solo)say('Step','Vue d’ensemble');
+  else move();
+  fit()
+ }
+ el('Books').onchange=el('All').onclick=()=>{solo=null;assemble()};
+ el('Play').onclick=()=>{
+  if(playing){pause();return}
+  if(t===1){t=0;assemble()}
+  playing=true;say('Play','Ⅱ Pause');paint()
+ };
+ el('Start').onclick=()=>{t=0;assemble()};
+ el('End').onclick=()=>{t=1;assemble()};
+ el('Seek').oninput=()=>{
+  const wasDone=t===1;t=+el('Seek').value/1000;pause();if(wasDone&&t<1)assemble();else move()
+ };
+ function pallet(H){
+  const geo=own(new THREE.BoxGeometry(1,1,1));
+  const wood=[0xb68b60,0xd1a87c,0xc99b6d,0x936b47].map(color=>own(new THREE.MeshLambertMaterial({color})));
+  function timber(x,y,z,w,h,d,m){
+   const b=new THREE.Mesh(geo,wood[m]);b.scale.set(w,h,d);b.position.set(x,y,z);world.add(b)
+  }
+  const a=H*.145;
+  for(const z of [-depth/2+6,0,depth/2-6]){
+   timber(0,H-1.5*a,z,80,a,12,0);
+   for(const x of [-34,0,34])timber(x,(H-a)/2,z,12,H-3*a,12,3)
+  }
+  for(const x of [-34,0,34])timber(x,a/2,0,12,a,depth,0);
+  for(let i=0;i<7;i++)timber((i-3)*11.8,H-a/2,0,9.2,a,depth,1+i%2);
+  fitBox=new B(new V(-40,0,-depth/2),new V(40,H,depth/2));shadow(fitBox)
+ }
+ function showLoad(count,plan,w,d,h,H,box){
+  const nodes=parts.filter(p=>mode==='Full'||p.id!=='books').flatMap(p=>p.nodes.filter(n=>n.obj.isMesh));
+  const tris=nodes.reduce((n,{obj})=>n+(obj.geometry.index||obj.geometry.attributes.position).count/3,0);
+  const simple=mode==='Flat'||count>600||count*tris>3000000||nodes.length>2200;
+  const layers=Math.ceil(count/plan.count),centre=box.getCenter(new V());
+  fitBox.max.y=H+layers*h;
+  if(count>12000){
+   const g=own(new THREE.BoxGeometry(80,layers*h,depth)),m=own(new THREE.MeshLambertMaterial({color:0x439691,transparent:true,opacity:.6}));
+   const block=new THREE.Mesh(g,m);block.position.y=H+layers*h/2;world.add(block);
+   return 'Très grande quantité. Seul le volume maximal du chargement est représenté.'
+  }
+  // Sur la dernière couche, privilégier les emplacements proches du centre.
+  const poses=[],rem=count%plan.count,full=count-rem;
+  const partial=rem&&plan.count<=12000?Array.from({length:plan.count},(_,i)=>plan.slot(i)).sort((a,b)=>a.x*a.x+a.z*a.z-b.x*b.x-b.z*b.z):null;
+  for(let k=0;k<count;k++){
+   const {x,z,turn}=partial&&k>=full?partial[k-full]:plan.slot(k%plan.count),y=H+Math.floor(k/plan.count)*h;
+   const pose=new THREE.Matrix4().makeRotationY(turn?Math.PI/2:0).setPosition(x,y,z);
+   poses.push(pose)
+  }
+  if(simple){
+   const shape=own(new THREE.BoxGeometry(w*.986,h*.97,d*.986));
+   const m=own(new THREE.MeshLambertMaterial({color:0xffffff}));
+   const batch=own(new THREE.InstancedMesh(shape,m,count)),center=new THREE.Matrix4().makeTranslation(0,h/2,0);
+   poses.forEach((pose,i)=>{
+    batch.setMatrixAt(i,pose.multiply(center));
+    batch.setColorAt(i,new THREE.Color(Math.floor(i/plan.count)%2?0x42978f:0x76bab2))
+   });
+   world.add(batch);
+   return mode==='Flat'?'Chaque plaque représente une PLV repliée.':'Vue simplifiée à l’échelle pour ce chargement dense.'
+  }
+  const origin=new THREE.Matrix4().makeTranslation(-centre.x,-box.min.y,-centre.z),mat=new THREE.Matrix4(),flip=new THREE.Matrix4().makeScale(-1,1,1);
+  for(const pose of poses)pose.multiply(origin);
+  for(const {obj,matrix} of nodes){
+   const batch=own(new THREE.InstancedMesh(obj.geometry,obj.material,count)),mirror=matrix.determinant()<0;
+   if(mirror)batch.scale.x=-1;
+   batch.renderOrder=obj.renderOrder;
+   poses.forEach((pose,i)=>{
+    mat.multiplyMatrices(pose,matrix);if(mirror)mat.premultiply(flip);batch.setMatrixAt(i,mat)
+   });
+   world.add(batch)
+  }
+  return ''
+ }
+ function shipping(){
+  pause();clear();
+  const flat=mode==='Flat',full=mode==='Full',box=full?snapshot.loaded:snapshot.hull,size=box.getSize(new V());
+  const val=k=>el(k).valueAsNumber,ok=k=>el(k).value!==''&&el(k).validity.valid;
+  const [w,d,h]=flat?['Length','Width','Thick'].map(k=>mm(val(k))):[size.x,size.z,size.y].map(mm);
+  const n=val('Qty'),base=ok('Base')?mm(val('Base')):150,high=mm(val('Height')),gap=mm(val('Gap'));
+  el('Fold').hidden=!flat;el('Stack').checked=stack[mode];el('LoadBar').hidden=true;
+  for(const id of ['Empty','Full','Flat'])press(id,id===mode);
+  press('P100',depth===100);press('P120',depth===120);
+  const info=full&&R.fill?.total?' · '+fmt(R.fill.total)+' livres':'';
+  say('Dims',flat?'Cotes d’une PLV à plat, sans livres. Saisis les mesures du kit replié.':'Encombrement L × P × H'+info+'\n'+[w,d,h].map(v=>fmt(v/10)).join(' × ')+' cm');
+  el('Dims').style.whiteSpace='pre-line';
+  let note='Plan par rangées à 0° ou 90°, sans débord. Hauteur palette comprise. Hors emballage, poids et résistance à l’empilage.';
+  if(R.spinner&&!flat)note+=' Tourniquet en position initiale, rotation bloquée.';
+  say('Help',note);el('Warn').hidden=true;
+  pallet(base/10);
+  function invalid(title,msg){
+   say('Number',title);say('Stats',msg);fit()
+  }
+  if(!['Qty','Height','Base','Gap'].every(ok))return invalid('Saisie à vérifier','Tirage entier positif, hauteurs et jeu en cm, au millimètre près.');
+  if(flat&&!['Length','Width','Thick'].every(ok))return invalid('Kit à mesurer','Renseigne les trois cotes en cm, au millimètre près.');
+  if(!(w>0&&d>0&&h>0))return invalid('Dimensions manquantes','Vérifie les dimensions de ta PLV.');
+  const plan=workLayout(800,depth*10,w,d,gap);
+  if(!plan.count)return invalid('Hors format',depth===100&&Math.min(w,d)<=800&&Math.max(w,d)<=1200?'Essaie la palette 80 × 120 cm.':'La PLV dépasse de la palette dans les deux orientations.');
+  const room=Math.floor((high-base)/h);
+  if(room<1)return invalid('Hauteur dépassée','Il faut au moins '+fmt((base+h)/10)+' cm, palette comprise.');
+  const layers=stack[mode]?room:1,cap=plan.count*layers,pals=Math.ceil(n/cap),rest=n-(pals-1)*cap;
+  const count=last&&pals>1?rest:Math.min(cap,n),used=Math.ceil(count/plan.count);
+  const suffix=v=>v>1?'s':'';
+  say('Number',fmt(pals)+' palette'+suffix(pals));
+  say('Stats',fmt(plan.count)+' PLV par couche × '+fmt(layers)+' couche'+suffix(layers)+' max.\nCapacité de '+fmt(cap)+' PLV par palette\n'+(pals>1?'Dernière palette':'Chargement')+' · '+fmt(rest)+' PLV');
+  el('LoadBar').hidden=false;
+  el('First').hidden=el('Last').hidden=pals===1;
+  press('First',!last);press('Last',last);
+  say('Shown',fmt(count)+' PLV · '+fmt(used)+' couche'+suffix(used)+' · H. '+fmt((base+used*h)/10)+' cm');
+  const msg=showLoad(count,plan,w/10,d/10,h/10,base/10,box);
+  if(msg)say('Help',msg+' '+note);
+  if(full&&R.alerts?.length){say('Warn',R.alerts.join(' '));el('Warn').hidden=false}
+  fit()
+ }
+ for(const id of ['Empty','Full','Flat'])el(id).onclick=()=>{last=false;mode=id;shipping()};
+ for(const n of [100,120])el('P'+n).onclick=()=>{depth=n;shipping()};
+ el('First').onclick=()=>{last=false;shipping()};el('Last').onclick=()=>{last=true;shipping()};
+ el('Stack').onchange=()=>{stack[mode]=el('Stack').checked;shipping()};
+ for(const input of el('Ship').querySelectorAll('input[type=number]'))input.oninput=shipping;
+ function tab(on){
+  ship=on;press('Assembly',!on);press('Shipping',on);
+  el('Timeline').hidden=el('Build').hidden=on;el('Ship').hidden=el('LoadBar').hidden=!on;
+  el('Panel').scrollTop=0;camMode='Iso';
+  if(on)shipping();else assemble()
+ }
+ el('Assembly').onclick=()=>tab(false);el('Shipping').onclick=()=>tab(true);
+ el('Close').onclick=()=>dialog.close();
+ dialog.addEventListener('keydown',e=>e.stopPropagation());
+ dialog.addEventListener('close',()=>{
+  pause();cancelAnimationFrame(drawId);drawId=0;clear();parts=[];unitList=[];solo=snapshot=null;
+  el('Parts').replaceChildren();gl?.renderLists.dispose()
+ });
+ $id('workOpen').onclick=()=>{
+  if(!R||R.cmp){alert('Quitte le comparateur pour travailler sur une seule PLV.');return}
+  snapshot=workSnapshot(R);
+  if(snapshot.hull.isEmpty()){alert('Ajoute une pièce au modèle pour ouvrir le montage.');return}
+  if(WALK.on)walkSet(false);
+  setup();parts=describe();solo=null;t=0;last=false;
+  const books=parts.some(p=>p.id==='books');
+  el('Books').checked=false;el('Books').parentNode.hidden=!books;el('Full').disabled=!books;el('Full').title=books?'Montée avec les livres de la simulation':'Aucun livre configuré sur cette PLV';
+  mode=books&&G.showBooks?'Full':'Empty';stack={Flat:true,Full:false,Empty:false};
+  for(const id of ['Length','Width','Thick'])el(id).value='';
+  say('Title',curSave?.name||MODELS[ST.type].label);
+  dialog.showModal();tab(false)
+ };
+ return dialog
+})();
+
 const clock=new THREE.Clock();
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 (function loop(now){
   const dt=Math.min(clock.getDelta(),0.1);
-  if(photoDlg.open){requestAnimationFrame(loop);return}
+  if(photoDlg.open||manufacture.open){requestAnimationFrame(loop);return}
   if(G.spin&&R&&R.spinner){spinAngle+=dt*(reduce?0.15:0.5); R.spinner.rotation.y=spinAngle;if(renderer.shadowMap.enabled)renderer.shadowMap.needsUpdate=true;}
   if(anim){const k=Math.min(1,(now-anim.start)/anim.dur),e=ease(k); camera.position.lerpVectors(anim.p0,anim.p1,e); controls.target.lerpVectors(anim.t0,anim.t1,e); if(k>=1) anim=null;}
   if(WALK.on) walkStep(dt); else controls.update();
