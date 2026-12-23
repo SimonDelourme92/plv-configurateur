@@ -618,30 +618,38 @@ aside{overflow:visible}.stephead{padding:15px 18px 9px}.stephead h2{font-size:19
 @container(max-width:780px){#shopBar:not([hidden]){top:68px;left:12px}.shop .ov.tl{top:113px;max-width:calc(100% - 24px)}.shop #alerts{top:153px}}
 @container(max-width:555px){#shopBar:not([hidden]){top:60px}.shop .ov.tl{top:104px}.shop .ov.tl .tbtn{padding:0 6px;font-size:10px}.shop .pov #frame{display:none}.shop .pov select{max-width:26cqw}.shop .pov #photoOpen{font-size:11px}}
 </style><dialog id="photoDlg">
-<div class="photoHead"><b>Photo studio</b><span id="photoInfo" aria-live="polite"></span><button class="btn" id="photoClose">Fermer</button></div>
-<div class="photoAdjust">
-<div class="studioSwitch" role="group" aria-label="Nombre de vues">
+<div class="photoHead"><b>Photo studio</b><button class="btn" id="photoClose">Fermer</button></div>
+<div class="studioSwitch" role="group" aria-label="Type de prise de vue">
 <button type="button" id="photoSingle" aria-pressed="true">Vue actuelle</button>
-<button type="button" id="photoFour" aria-pressed="false" title="Face, trois-quarts droit, gauche en plongée et dos"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1" y="1" width="5.6" height="5.6" rx="1"/><rect x="9.4" y="1" width="5.6" height="5.6" rx="1"/><rect x="1" y="9.4" width="5.6" height="5.6" rx="1"/><rect x="9.4" y="9.4" width="5.6" height="5.6" rx="1"/></svg>4 vues</button>
-</div><label hidden id="dofLabel">Arrière-plan<select id="shopFocus"><option value="0">Net</option><option value="1" selected>Flou léger</option><option value="2">Flou marqué</option></select></label><label>Rendu PLV<select id="coat"><option value="auto">Automatique</option><optgroup label="Encre seule"><option value="offset">Offset</option><option value="numerique">Numérique</option><option value="eau">Numérique à l’eau</option><option value="serie">Sérigraphie PMS</option></optgroup><optgroup label="Finition"><option value="mat">Pelliculage mat</option><option value="satine">Satiné</option><option value="brillant">Pelliculage brillant</option><option value="machine">Vernis machine</option><option value="acrylique">Vernis acrylique brillant</option></optgroup></select></label><label>Éclairage<select id="softSide"><option value="1">À gauche</option><option value="-1">À droite</option></select></label></div><div id="printNote"></div>
-<div class="photoFrame"><canvas id="photoOut"></canvas><canvas id="photoRef"></canvas><canvas id="photoBoard" hidden aria-label="Planche des quatre vues"></canvas></div>
-<div class="photoTools"><div id="photoCompare"><label for="reveal">Studio</label><input id="reveal" type="range" min="0" max="100" value="0" aria-label="Comparer avec le rendu initial"><label for="reveal">Original</label></div>
+<button type="button" id="photoFour" aria-pressed="false">4 vues</button>
+<button type="button" id="photoDetail" aria-pressed="false">Détails</button>
+<button type="button" id="photoMovie" aria-pressed="false">Vidéo 360°</button>
+</div>
+<div class="studioBody">
+<div class="studioLeft">
+<div class="photoFrame"><canvas id="photoOut"></canvas><canvas id="photoRef"></canvas><canvas id="photoBoard" hidden aria-label="Planche des quatre vues"></canvas><video id="photoPlayer" hidden muted loop controls playsinline></video></div>
+<div class="studioProgress"><progress id="photoProgress" max="1" value="0" hidden></progress><span id="photoInfo" aria-live="polite"></span></div>
+<div id="photoCompare"><label for="reveal">Studio</label><input id="reveal" type="range" min="0" max="100" value="0" aria-label="Comparer avec le rendu initial"><label for="reveal">Original</label></div>
+</div>
+<div class="photoAdjust">
+<label hidden id="detailLabel">Cadrage<select id="detailPick"><option value="all">Les quatre détails</option><option value="0">Partie haute</option><option value="1">Présentation</option><option value="2">Matière</option><option value="3">Assemblage</option></select></label>
+<label id="focalLabel">Focale<select id="focal" title="Focale équivalente, capteur de 24 mm de haut"><option value="35">35 mm · Grand-angle</option><option value="50" selected>50 mm · Standard</option><option value="85">85 mm · Portrait</option></select></label>
+<label id="lightLabel">Lumière<select id="lightPreset"><option value="soft">Studio doux</option><option value="day">Lumière du jour</option><option value="warm">Chaleureuse</option><option value="relief">Rasante</option></select></label>
+<label>Direction<select id="softSide"><option value="1">À gauche</option><option value="-1">À droite</option></select></label>
+<label id="backLabel">Fond<select id="photoBack"><option value="studio">Gris studio</option><option value="white">Blanc pur</option><option value="shadow">Transparent + ombre</option><option value="clear">Transparent seul</option></select></label>
+<label hidden id="dofLabel">Arrière-plan<select id="shopFocus"><option value="0">Net</option><option value="1" selected>Flou léger</option><option value="2">Flou marqué</option></select></label>
+<label>Rendu PLV<select id="coat"><option value="auto">Automatique</option><optgroup label="Encre seule"><option value="offset">Offset</option><option value="numerique">Numérique</option><option value="eau">Numérique à l’eau</option><option value="serie">Sérigraphie PMS</option></optgroup><optgroup label="Finition"><option value="mat">Pelliculage mat</option><option value="satine">Satiné</option><option value="brillant">Pelliculage brillant</option><option value="machine">Vernis machine</option><option value="acrylique">Vernis acrylique brillant</option></optgroup></select></label>
+<div id="printNote"></div>
+<div class="photoTools">
 <label id="photoDelivery" hidden>Export<select id="photoFormat"><option value="board">Planche 2 × 2 (PNG)</option><option value="zip">4 PNG séparés (ZIP)</option></select></label>
-<label id="photoResolution"><span id="sizeName">Largeur</span><select id="photoSize" aria-label="Définition"><option value="1200">1 200 px</option><option value="2400">2 400 px</option></select></label><button class="btn" id="photoRun">Recalculer</button><button class="btn primary" id="photoSave">Enregistrer le PNG</button></div>
+<label id="photoResolution"><span id="sizeName">Largeur</span><select id="photoSize" aria-label="Définition"><option value="1200">1 200 × 900</option><option value="2400">2 400 × 1 800</option><option value="3840">4K · 3 840 × 2 880</option></select></label>
+<label id="filmSizeLabel" hidden>Vidéo<select id="filmSize"><option value="960">960 × 720</option><option value="1440">1 440 × 1 080</option></select></label>
+<label id="filmTimeLabel" hidden>Durée<select id="filmTime"><option value="6">6 secondes</option><option value="10">10 secondes</option><option value="15">15 secondes</option></select></label>
+<div id="fileHint"></div>
+<button class="btn" id="photoAbort" hidden>Arrêter le calcul</button><button class="btn" id="photoRun">Recalculer</button><button class="btn primary" id="photoSave">Enregistrer le PNG</button></div>
+</div></div>
 </dialog>
 <style>
-#photoDlg{border:none;background:white;color:#192342;padding:16px;border-radius:16px;box-shadow:0 12px 60px #10203544;width:min(1100px,96vw);max-height:97dvh}
-.photoAdjust{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px;padding:12px 0 0}.photoAdjust label{font-weight:550;display:flex;align-items:center;gap:9px}.photoAdjust select{font:inherit;border:1px solid #dfe4eb;border-radius:8px;padding:8px;color:#192342;background:white}.photoAdjust small{font-size:11px;color:#69748a;margin-left:auto}
-#photoDlg #photoSize,#photoDlg .photoAdjust select{width:auto;min-width:0;max-width:100%}
-#photoDlg .photoAdjust label{white-space:nowrap}
-#photoDlg .photoFrame{width:min(100%,max(300px,calc((96dvh - 219px) * 1.33333)));border:1px solid #e7eaf0}
-#photoDlg .photoFrame canvas{width:100%;min-width:0}
-#photoDlg{overflow:auto}
-@media(min-width:950px){#photoDlg{width:min(1100px,96vw,max(890px,calc((96dvh - 140px) * 1.33333)))}}
-@media(max-width:820px){#photoDlg .photoAdjust small{display:none}#photoDlg .photoTools{gap:7px}#photoDlg .photoFrame{width:min(100%,max(270px,calc((96dvh - 268px) * 1.33333)))}}
-#printNote{font-size:12px;line-height:1.4;margin-top:8px;color:#516280}
-.photoAdjust{justify-content:flex-start}
-#photoDlg .photoFrame{width:min(100%,max(300px,calc((96dvh - 248px)*1.33333)))}
 #svList .cardStamp{display:flex;align-items:baseline;gap:4px;justify-content:space-between;font-size:11px;line-height:1.35;color:#516480;font-variant-numeric:tabular-nums}
 #svList .cardStamp span:first-child{font-weight:620;white-space:nowrap}
 #svList .cardStamp span+span{color:#2456ab;text-align:right}
@@ -659,13 +667,49 @@ aside{overflow:visible}.stephead{padding:15px 18px 9px}.stephead h2{font-size:19
 #photoDlg .photoAdjust{gap:12px}
 @media(max-width:850px){#photoDlg .photoAdjust{gap:6px}#photoDlg .photoFrame{width:min(100%,max(240px,calc((96dvh - 322px)*1.33333)))}#photoResolution{margin-left:0}#photoDlg .photoTools{justify-content:space-between}#photoDlg .photoHead span{order:3;flex-basis:100%}}
 #photoDlg::backdrop{background:#0b1528aa;backdrop-filter:blur(4px)}
-.photoHead,.photoTools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px}.photoHead b{font-size:19px}.photoHead span{color:#60708c}.photoHead button,.photoTools select{margin-left:auto}.photoFrame{position:relative;background:#eff1f4;margin:14px auto;display:grid;place-items:center;overflow:hidden;border-radius:9px}.photoFrame canvas{grid-area:1/1;display:block;width:min(100%,max(300px,calc((96dvh - 212px) * 1.33333)));height:auto;aspect-ratio:4/3}
+#photoDlg{width:min(1100px,96vw);max-width:96vw;padding:20px;max-height:96dvh;overflow:auto;background:white;color:#192342;border:0;border-radius:17px;box-shadow:0 12px 60px #10203544}
+#photoDlg .photoHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+#photoDlg .photoHead b{font-size:20px;letter-spacing:-.4px}
+#photoDlg .studioSwitch{width:fit-content;max-width:100%;margin-bottom:13px}
+#photoDlg .studioBody{display:grid;grid-template-columns:minmax(0,1fr) 294px;gap:20px}
+.studioLeft{min-width:0;align-self:center}
+#photoDlg .photoFrame{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:10px;border:1px solid #e1e7f0;aspect-ratio:4/3;width:min(100%,max(300px,calc((96dvh - 200px)*1.33333)));margin:0 auto;background:#eff1f4}
+#photoDlg .photoFrame.checkers{background:conic-gradient(#e3e7ed 25%,#fafbfd 0 50%,#e3e7ed 0 75%,#fafbfd 0) 0 0/24px 24px}
+#photoDlg .photoFrame canvas,#photoDlg .photoFrame video{position:absolute;inset:0;width:100%;height:100%;display:block}
+#photoDlg .studioProgress{margin:12px auto 4px;display:grid;gap:6px;color:#42516d;font-size:12px;text-align:center;min-height:20px;font-variant-numeric:tabular-nums}
+#photoDlg progress{width:100%;accent-color:#2459ed;height:5px;border:0;border-radius:4px;overflow:hidden}
+#photoDlg progress::-webkit-progress-bar{background:#edf1f7}
+#photoDlg progress::-webkit-progress-value{background:#2459ed}
+#photoDlg #photoCompare{justify-content:center;gap:8px;color:#596b87;font-size:12px}
+#photoDlg .photoAdjust,#photoDlg .photoTools{display:flex;flex-direction:column;align-items:stretch;gap:9px;min-width:0;padding:0;flex-wrap:nowrap}
+#photoDlg .photoAdjust{border-left:1px solid #e1e7f0;padding-left:18px}
+#photoDlg .photoTools{border-top:1px solid #e1e7f0;margin-top:auto;padding-top:12px}
+#photoDlg .photoAdjust label,#photoDlg .photoTools>label{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;font-size:12px;gap:6px;margin:0;font-weight:550;color:#445471;white-space:normal}
+#photoDlg .photoAdjust select,#photoDlg .photoTools select,#photoDlg #photoSize{font:500 12px system-ui;color:#192342;background:#fff;border:1px solid #d5deeb;border-radius:8px;padding:8px;width:100%;min-width:0}
+#photoDlg #printNote,#fileHint{font-size:11.5px;line-height:1.45;color:#566984;margin:0;overflow-wrap:anywhere}
+#photoDlg .photoTools button{min-height:36px;width:100%;justify-content:center}
+#photoDlg .photoTools #photoSave{min-height:40px}
+#photoDlg .photoTools button:disabled{opacity:.55}
+@media(max-width:780px){
+ #photoDlg{padding:12px}#photoDlg .studioBody{display:block}#photoDlg .photoAdjust{border:0;padding:10px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #photoDlg .photoAdjust label{display:flex;align-items:stretch;flex-direction:column;gap:4px}
+ #photoDlg .photoTools,#photoDlg #printNote{grid-column:1/-1}
+ #photoDlg .studioSwitch{display:grid;grid-auto-flow:column;width:100%;gap:0}
+ #photoDlg .studioSwitch button{padding:8px 3px;justify-content:center;white-space:nowrap;font-size:11px}
+ #photoDlg .photoFrame{width:min(100%,53dvh)}
+}
+#photoDlg .photoAdjust select,#photoDlg .photoTools select,#photoDlg #photoSize{appearance:auto;-webkit-appearance:menulist;padding-right:3px}
+#photoDlg #photoAbort:not([hidden])+#photoRun{display:none}
+#photoDlg .photoAdjust select:focus-visible,#photoDlg .photoTools button:focus-visible{outline:2px solid #295dcb;outline-offset:1px}
+#photoDlg #photoAbort{color:#993c2d}
+#photoDlg .photoAdjust{font-variant-numeric:tabular-nums}
+@media(min-width:781px) and (max-height:730px){#photoDlg .photoAdjust,#photoDlg .photoTools{gap:6px}#photoDlg .photoAdjust select,#photoDlg #photoSize{padding-top:6px;padding-bottom:6px}}
 #reveal{width:min(20vw,190px)}#photoSize{padding:9px;border-radius:7px;border:1px solid #dfe4eb}
 #photoOpen{background:#1d2c49;color:white;gap:7px;width:auto;padding:0 13px}#photoOpen:hover{background:#2459ed}
 @container(max-width:500px){#photoOpen{padding:0 7px;font-size:11px}.pov select{width:75px}#stage .zoompad{bottom:59px}}
 </style>
 <header class="topbar">
-  <div class="brand" title="Atelier PLV · Librairies · 23/12"><div class="emblem"><svg width="35" height="35" viewBox="0 0 32 32"><path fill="#2358ed" d="M1 7 15 0l15 7-14 7z"/><path fill="#153dba" d="m1 11 13 6v15L1 25z"/><path fill="#467cff" d="m18 17 12-6v14l-12 7z"/></svg></div><h1>Atelier PLV</h1></div>
+  <div class="brand" title="Atelier PLV · Studio photo et vidéo · 23/12"><div class="emblem"><svg width="35" height="35" viewBox="0 0 32 32"><path fill="#2358ed" d="M1 7 15 0l15 7-14 7z"/><path fill="#153dba" d="m1 11 13 6v15L1 25z"/><path fill="#467cff" d="m18 17 12-6v14l-12 7z"/></svg></div><h1>Atelier PLV</h1></div>
   <label class="cursim" title="Passer d'une simulation enregistrée à l'autre"><span class="lab">Projet</span><select id="simSel" aria-label="Simulation affichée"></select><span class="curSave" id="curSave" hidden></span></label>
   <span class="sp"></span>
   <div class="histbtns" role="group" aria-label="Historique" style="display:flex;gap:6px"><button type="button" class="tb icon" id="undoBtn" title="Annuler (Ctrl+Z)" aria-label="Annuler" disabled><svg viewBox="0 0 16 16"><path d="M5.5 3.5L2 7l3.5 3.5M2.5 7H10a4 4 0 010 8H8"/></svg></button><button type="button" class="tb icon" id="redoBtn" title="Rétablir (Ctrl+Maj+Z)" aria-label="Rétablir" disabled><svg viewBox="0 0 16 16"><path d="M10.5 3.5L14 7l-3.5 3.5M13.5 7H6a4 4 0 000 8h2"/></svg></button></div>
@@ -5719,11 +5763,11 @@ function lightCards(p,degree,turn,ink=''){
 }
 /* Occlusion de proximité dans l'espace écran. Les distances sont exprimées
    dans l'unité de la scène, indépendamment de la résolution d'export. */
-function studioAO(gpu,world,lens,floor,ctx,w,h,span,release){
+function studioAO(gpu,world,lens,floor,ctx,w,h,span,release,alpha,softShadow){
  const rt=release(new THREE.WebGLRenderTarget(w,h,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,depthBuffer:true}));
  const beauty=release(new THREE.CanvasTexture(ctx.canvas));beauty.generateMipmaps=false;beauty.minFilter=THREE.LinearFilter;
- const range=span*7;
- lens.near=span*.6;lens.far=range;lens.updateProjectionMatrix();
+ const range=span*8;
+ lens.near=Math.min(lens.near,span*.06);lens.far=range;lens.updateProjectionMatrix();
  const pass=release(new THREE.ShaderMaterial({
   uniforms:{extent:{value:range}},side:THREE.DoubleSide,
   vertexShader:`varying vec3 vn;varying float vz;
@@ -5738,15 +5782,31 @@ function studioAO(gpu,world,lens,floor,ctx,w,h,span,release){
  try{gpu.render(world,lens)}finally{gpu.setRenderTarget(null);world.overrideMaterial=null}
  const quad=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,-1,0,2);
  const ao=release(new THREE.ShaderMaterial({
-  uniforms:{beauty:{value:beauty},posTex:{value:rt.texture},extent:{value:range},xy:{value:new THREE.Vector2(2/lens.projectionMatrix.elements[0],2/lens.projectionMatrix.elements[5])},px:{value:new THREE.Vector2(1/w,1/h)},radius:{value:Math.min(12,span*.151)}},
+  uniforms:{smoothShadow:{value:softShadow},cutout:{value:alpha},beauty:{value:beauty},posTex:{value:rt.texture},extent:{value:range},xy:{value:new THREE.Vector2(2/lens.projectionMatrix.elements[0],2/lens.projectionMatrix.elements[5])},px:{value:new THREE.Vector2(1/w,1/h)},radius:{value:Math.min(12,span*.151)}},
   vertexShader:`varying vec2 q; void main(){q=uv; gl_Position=vec4(position.xy,0.,1.);}`,
   fragmentShader:`varying vec2 q;
-  uniform sampler2D beauty;uniform sampler2D posTex; uniform float extent;uniform vec2 xy;uniform vec2 px;uniform float radius;
+  uniform bool smoothShadow,cutout;uniform sampler2D beauty;uniform sampler2D posTex; uniform float extent;uniform vec2 xy;uniform vec2 px;uniform float radius;
   float depth(vec4 a){return (a.r+a.g/255.)*extent;}
   vec3 rec(vec2 st,float z){return vec3((st-.5)*xy*z,-z);}
   void main(){
    vec4 cc=texture2D(posTex,q);float z=depth(cc);
-   if(z<=0.){gl_FragColor=vec4(1.);return;}
+   vec4 base=texture2D(beauty,q);
+   // Les pixels peu opaques du plan d'ombre sont diffusés sans étaler l'image de la PLV.
+   if(smoothShadow&&base.a<.32){
+    float angle=6.2831853*fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+    vec2 d=vec2(cos(angle),sin(angle));
+    float a=base.a,weight=1.;
+    for(int k=0;k<24;k++){
+     d=mat2(-.73737,.67549,-.67549,-.73737)*d;
+     float f=(float(k)+.5)/24.;
+     float sampleA=texture2D(beauty,q+d*vec2(.028,.037333)*sqrt(f)).a;
+     if(sampleA<.32){a+=sampleA*(1.-f);weight+=1.-f;}
+    }
+    float border=min(min(q.x,1.-q.x),min(q.y,1.-q.y));
+    a=mix(a/weight,base.a,smoothstep(.115,.32,base.a))*smoothstep(.006,.095,border);
+    gl_FragColor=vec4(vec3(.114,.129,.172)*a,a);return;
+   }
+   if(z<=0.){gl_FragColor=cutout?vec4(base.rgb*base.a,base.a):vec4(1.);return;}
    vec3 center=rec(q,z);vec2 v=cc.ba*2.-1.;vec3 n=normalize(vec3(v,sqrt(max(0.,1.-dot(v,v)))));
    float start=6.2831853*fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
    // Deux échelles : les interstices et les parois plus éloignées d'une case.
@@ -5777,11 +5837,15 @@ function studioAO(gpu,world,lens,floor,ctx,w,h,span,release){
    float atten=min(.54,(1.89*oc+2.42*nearOc)/48.);
    vec3 indirect=min(vec3(1.),vec3(1.-atten)+min(vec3(.76*atten),tint*2.35));
    float edgeFade=smoothstep(.0,.015,min(min(q.x,1.-q.x),min(q.y,1.-q.y)));
-   gl_FragColor=vec4(mix(vec3(1.),indirect,edgeFade),1.);
+   vec3 gain=mix(vec3(1.),indirect,edgeFade);
+   gl_FragColor=cutout?vec4(base.rgb*gain*base.a,base.a):vec4(gain,1.);
   }
 `}));
  quad.add(new THREE.Mesh(release(new THREE.PlaneGeometry(2,2)),ao));gpu.render(quad,cam);
- ctx.save();ctx.globalCompositeOperation='multiply';ctx.filter='blur('+Math.max(.7,w/1200)+'px)';ctx.drawImage(gpu.domElement,0,0);ctx.restore()
+ ctx.save();
+ if(alpha)ctx.globalCompositeOperation='copy';
+ else{ctx.globalCompositeOperation='multiply';ctx.filter='blur('+Math.max(.7,w/1200)+'px)'}
+ ctx.drawImage(gpu.domElement,0,0);ctx.restore()
 }
 /* Photographie : un studio indépendant. Les matériaux et les maillages de travail restent intacts. */
 const photoDlg=$id('photoDlg'),photoOut=$id('photoOut'),photoRef=$id('photoRef'),photoInfo=$id('photoInfo');
@@ -5832,6 +5896,145 @@ function roomPlate(gpu,lens,w,h,center){
   for(const x of resources)x.dispose()
  }
 }
+// Un bloc vidéo par image, avec des horodatages indépendants de la vitesse de rendu WebGL.
+function studioWebM(frames,w,h,fps){
+ const bytes=(n,l)=>Uint8Array.from({length:l},(_,i)=>Math.floor(n/256**(l-i-1))&255);
+ const number=n=>bytes(n,n<=255?1:n<=65535?2:n<=16777215?3:4);
+ const utf=s=>new TextEncoder().encode(s);
+ const float=n=>{const d=new DataView(new ArrayBuffer(8));d.setFloat64(0,n);return d.buffer};
+ const el=(id,...parts)=>{
+  const size=parts.reduce((n,p)=>n+(p.size??p.byteLength),0);
+  let length=1;while(size>=128**length-1)length++;
+  const vint=bytes(size,length);vint[0]|=256>>length;
+  return new Blob([number(id),vint,...parts])
+ };
+ const uint=(id,n)=>el(id,number(n));
+ const header=el(0x1a45dfa3,uint(0x4286,1),uint(0x42f7,1),uint(0x42f2,4),uint(0x42f3,8),el(0x4282,utf('webm')),uint(0x4287,2),uint(0x4285,2));
+ const app=utf('Atelier PLV');
+ const info=el(0x1549a966,uint(0x2ad7b1,1000000),el(0x4d80,app),el(0x5741,app),el(0x4489,float(frames.length*1000/fps)));
+ const tracks=el(0x1654ae6b,el(0xae,uint(0xd7,1),uint(0x73c5,1),uint(0x83,1),uint(0x9c,0),el(0x86,utf('V_VP8')),uint(0x23e383,Math.round(1e9/fps)),el(0xe0,uint(0xb0,w),uint(0xba,h))));
+ const clusters=[],cues=[];let pos=info.size+tracks.size;
+ for(let i=0;i<frames.length;){
+  const start=Math.round(i*1000/fps),blocks=[];
+  cues.push(el(0xbb,uint(0xb3,start),el(0xb7,uint(0xf7,1),uint(0xf1,pos))));
+  do{
+   const {data,key}=frames[i],t=Math.round(i*1000/fps)-start;
+   blocks.push(el(0xa3,Uint8Array.of(129,t>>8,t&255,key?128:0),data));i++
+  }while(i<frames.length&&!frames[i].key);
+  const c=el(0x1f43b675,uint(0xe7,start),...blocks);clusters.push(c);pos+=c.size
+ }
+ return new Blob([header,el(0x18538067,info,tracks,...clusters,el(0x1c53bb6b,...cues))],{type:'video/webm'})
+}
+async function studioOrbit(gpu,world,lens,center,box,span,turn,w,h,ticket){
+ const fps=24,total=fps*Number($id('filmTime').value),frames=[],target=photoOut.getContext('2d');
+ const profile={codec:'vp8',width:w,height:h,bitrate:w>1000?9000000:5100000,framerate:fps,latencyMode:'realtime'};
+ const alt=box.max.y-box.min.y>98?.11:.235;
+ const slope=Math.tan(lens.fov*Math.PI/360)*.805;
+ // Un rayon fixe calculé pour toutes les orientations évite le zoom pendant la rotation.
+ const v=new THREE.Vector3(),xAxis=new THREE.Vector3(),up=new THREE.Vector3(),corner=new THREE.Vector3();
+ const line=i=>{const angle=2*Math.PI*i/total;
+  v.set(Math.sin(angle),Math.tan(alt),Math.cos(angle)).normalize();
+  xAxis.set(Math.cos(angle),0,-Math.sin(angle));up.crossVectors(v,xAxis)};
+ let distance=0;
+ for(let i=0;i<total;i++){
+  line(i);
+  for(let k=0;k<8;k++){
+   corner.set(k&1?box.max.x:box.min.x,k&2?box.max.y:box.min.y,k&4?box.max.z:box.min.z).sub(center);
+   distance=Math.max(distance,corner.dot(v)+Math.max(Math.abs(corner.dot(up)),Math.abs(corner.dot(xAxis))/lens.aspect)/slope)
+  }
+ }
+ let encoder,problem;
+ try{
+  if(window.VideoEncoder&&window.VideoFrame&&await VideoEncoder.isConfigSupported(profile).then(r=>r.supported,()=>false)){
+   encoder=new VideoEncoder({output:chunk=>{
+    const data=new Uint8Array(chunk.byteLength);chunk.copyTo(data);frames.push({key:chunk.type==='key',data})
+   },error:e=>{problem=e}});
+   encoder.configure(profile)
+  }
+  if(ticket!==shotToken)return;
+  gpu.shadowMap.autoUpdate=false;gpu.shadowMap.needsUpdate=true;
+  for(let i=0;i<total;i++){
+   if(ticket!==shotToken)return;
+   if(problem)throw problem;
+   line(i);lens.position.copy(center).addScaledVector(v,distance);lens.lookAt(center);lens.updateMatrixWorld();
+   gpu.render(world,lens);
+   target.drawImage(gpu.domElement,0,0);
+   if(encoder){
+    const frame=new VideoFrame(photoOut,{timestamp:Math.round(1e6*i/fps),duration:Math.round(1e6/fps),alpha:'discard'});
+    try{encoder.encode(frame,{keyFrame:i%fps===0})}finally{frame.close()}
+    if(encoder.encodeQueueSize>5)await encoder.flush()
+   }else{
+    // Certaines versions de navigateur n'exposent VP8 qu'au travers du format WebP.
+    const blob=await new Promise(ok=>photoOut.toBlob(ok,'image/webp',.89));
+    if(blob?.type!=='image/webp')throw Error('VP8 indisponible');
+    const data=new Uint8Array(await blob.arrayBuffer()),view=new DataView(data.buffer);let offset=12;
+    while(offset+8<data.length&&view.getUint32(offset)!==0x56503820){const n=view.getUint32(offset+4,true);offset+=8+n+(n%2)}
+    if(offset+8>=data.length)throw Error('WebP sans VP8');
+    frames.push({key:true,data:data.subarray(offset+8,offset+8+view.getUint32(offset+4,true))})
+   }
+   if(ticket!==shotToken)return;
+   progressShot((i+1)/total,'Rotation · '+Math.round(360*(i+1)/total)+'° / 360°');
+   if(i%2===0)await nextFrame()
+  }
+  if(encoder)await encoder.flush();
+  if(problem||frames.length!==total)throw problem||Error('Encodage incomplet');
+  return studioWebM(frames,w,h,fps)
+ }finally{
+  gpu.shadowMap.autoUpdate=true;
+  if(encoder&&encoder.state!=='closed')encoder.close()
+ }
+}
+const studioLights={
+ soft:{sky:0xfffdfb,bottom:0xe4e7ef,key:0xfffcf8,fill:0xe9f1ff,power:[.435,.83,.196,.212],vector:[-.82,1.18,1.12],spread:.64},
+ day:{sky:0xf5f9ff,bottom:0xe1e7f2,key:0xfffefa,fill:0xc2dcff,power:[.54,.82,.22,.115],vector:[-1.08,1.48,.67],spread:.45},
+ warm:{sky:0xfff4e3,bottom:0xe2c6af,key:0xffdea8,fill:0xfff4de,power:[.5,.9,.20,.21],vector:[-.93,.84,1.20],spread:.51},
+ relief:{sky:0xf7f8ff,bottom:0xd9d3ca,key:0xfff4e7,fill:0xe1edff,power:[.36,1.14,.28,.16],vector:[-1.45,.62,.48],spread:.27}
+};
+function detailShots(){
+ const specs=[['Partie haute','haut',14,8],['Présentation','presentation',-24,21],['Matière','matiere',48,22],['Assemblage','assemblage',-34,12]];
+ return specs.map(([label,slug,az,el],i)=>{
+  const yaw=az*Math.PI/180;
+  return {i,label,slug,yaw,detail:true,dir:new THREE.Vector3(Math.sin(yaw),Math.tan(el*Math.PI/180),Math.cos(yaw)).normalize()}
+ })
+}
+// On vise de la géométrie visible. Les arêtes du coffret, les paniers et les tablettes
+// sont ainsi cadrés même lorsque le fronton est étroit ou que le présentoir est vide.
+function studioCloseUp(obj,lens,box,size,span,view){
+ const meshes=[],books=new Set(),structure=new Set(),dir=view.dir;
+ obj.traverseVisible(o=>{
+  if(!o.isMesh)return;meshes.push(o);
+  let p=o;while(p&&!p.userData.isBooks&&!p.userData.binding)p=p.parent;
+  if(p)books.add(o);else structure.add(o)
+ });
+ const wide=size.x,high=size.y,depth=size.z,slim=high>wide*1.65;
+ const scale=Math.max(.1,Math.min(span*.61,Math.max(wide,depth*.85,high*.22)));
+ const plans=[
+  [.51,.88,.57,slim?.88:.51],
+  [.43,slim?.64:.52,.84,.59],
+  [.91,slim?.51:.24,.92,.35],
+  [.11,slim?.23:.12,.91,.44]
+ ];
+ const [x,y,z,field]=plans[view.i],goal=new THREE.Vector3(wide*x,high*y,depth*z).add(box.min);
+ const right=new THREE.Vector3(dir.z,0,-dir.x).normalize(),up=new THREE.Vector3().crossVectors(dir,right);
+ const ray=new THREE.Raycaster(),start=new THREE.Vector3(),reverse=dir.clone().negate();
+ const special=view.i===1&&books.size?books:structure;
+ let aim=null,score=Infinity;
+ for(const factor of [0,.084,.185,.34,.58]){
+  for(let i=0;i<(factor?12:1);i++){
+   const a=i*Math.PI/6;
+   start.copy(goal).addScaledVector(right,scale*factor*Math.cos(a)).addScaledVector(up,scale*factor*Math.sin(a)).addScaledVector(dir,span*1.6);
+   ray.set(start,reverse);
+   const hit=ray.intersectObjects(meshes,false)[0];if(!hit)continue;
+   const cost=factor+(special.has(hit.object)?0:.29)+.16*hit.point.distanceTo(goal)/scale;
+   if(cost<score){aim=hit.point;score=cost}
+  }
+  if(score<factor+.07)break
+ }
+ if(!aim)aim=goal;
+ const distance=scale*field*.5/Math.tan(lens.fov*Math.PI/360);
+ lens.near=Math.max(.001,distance*.012);lens.far=distance+span*7;lens.updateProjectionMatrix();
+ lens.position.copy(aim).addScaledVector(dir,distance);lens.lookAt(aim);lens.updateMatrixWorld()
+}
 function photoCamera(obj,w,h,view){
  const box=new THREE.Box3();obj.updateMatrixWorld(true);
  obj.traverseVisible(o=>{if(o.isMesh){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();box.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld))}});
@@ -5839,37 +6042,47 @@ function photoCamera(obj,w,h,view){
  const center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3()),span=size.length(),dir=view?.dir||camera.position.clone().sub(controls.target).normalize();
  const shop=environmentMode==='bookshop';
  if(shop&&dir.y<.025){dir.y=.025;dir.normalize()}
- const lens=new THREE.PerspectiveCamera(shop?34:20,w/h,span*.02,shop?Math.max(2000,span*55):span*55);
+ const fov=shop?34:2*Math.atan(12/Number($id('focal').value))*180/Math.PI;
+ const lens=new THREE.PerspectiveCamera(fov,w/h,span*.02,shop?Math.max(2000,span*55):span*55);
  const point=r=>{lens.position.copy(center).addScaledVector(dir,r);lens.lookAt(center);lens.updateMatrixWorld()};
  let r=span*4;for(let i=0;i<4;i++){point(r);let m=0;for(let k=0;k<8;k++){const a=box.min,b=box.max,p=new THREE.Vector3(k&1?a.x:b.x,k&2?a.y:b.y,k&4?a.z:b.z).project(lens);m=Math.max(m,Math.abs(p.x),Math.abs(p.y))}r*=m/(shop?(view?.i===3?.49:size.y>100?.768:.69):.805)}
  point(r);
+ if(view?.detail)studioCloseUp(obj,lens,box,size,span,view);
  // En reculant pour une vue large, ignorer le mobilier et la vitrine situés entre la caméra et l'allée.
  if(shop){lens.near=Math.max(lens.near,r-Math.max(110,span*1.1));lens.updateProjectionMatrix()}
  return {center,size,span,dir,lens,box}
 }
 async function photograph(){
- const inStore=environmentMode==='bookshop',ticket=++shotToken,multi=fourViews,views=multi?studioAngles():[null],files=[];
+ clearTimeout(shotDelay);resetPlayer();
+ const inStore=environmentMode==='bookshop',ticket=++shotToken,multi=fourViews,film=studioMode==='movie',detail=studioMode==='detail';
+ const views=detail?(multi?detailShots():[detailShots()[Number($id('detailPick').value)]]):multi?studioAngles():[null],files=[];
+ const back=inStore?'studio':$id('photoBack').value;
+ const alpha=!film&&['shadow','clear'].includes(back),ground=back!=='clear',white=back==='white',bg=white?0xffffff:0xeff1f4;
+ const style=studioLights[inStore?'soft':$id('lightPreset').value];
+ const turn=Number($id('softSide').value),finish=$id('coat').value;
  studioResult=null;studioFormat.disabled=false;
+ photoDlg.querySelector('.photoFrame').classList.toggle('checkers',alpha);
+ photoOut.hidden=multi;
  if(multi){
   photoBoard.width=1600;photoBoard.height=1200;
   for(const view of views)studioTile(photoBoard,null,view)
  }
- const turn=Number($id('softSide').value),finish=$id('coat').value;
  printCaption();
- const flavour=[$id('shopFocus'),$id('coat'),$id('softSide'),$id('photoSize')];
- flavour.forEach(i=>i.disabled=true);
- const w=+$id('photoSize').value,h=w*.75,N=inStore?(w>1500?18:12):w>1500?48:24;
- const btn=$id('photoSave'),run=$id('photoRun'),roll=$id('reveal');
- btn.disabled=run.disabled=roll.disabled=true;photoInfo.textContent='Préparation du modèle…';roll.value=0;roll.oninput();
+ const w=Number($id(film?'filmSize':'photoSize').value),h=w*.75,N=w>3000?16:inStore?(w>1500?18:12):w>1500?48:24;
+ const btn=studioSave,run=studioRun,roll=$id('reveal');
+ btn.disabled=run.disabled=roll.disabled=true;progressShot(0,'Préparation du modèle…');roll.value=0;roll.oninput();
+ $id('photoAbort').hidden=false;
  const trash=new Set(),release=o=>{trash.add(o);return o};
  try{
   await svSettle();
   if(inStore)await Promise.race([Promise.all([...libraryLoads,decorReady]),new Promise(ok=>setTimeout(ok,4800))]);
   if(ticket!==shotToken)return;
   if(!photoGPU)photoGPU=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:true});
-  const gpu=photoGPU;gpu.setSize(w,h,false);gpu.setClearColor(0xeff1f4,1);
+  const gpu=photoGPU;
+  if(gpu.capabilities.maxTextureSize<Math.max(w,h)||gpu.getContext().isContextLost())throw Error('WebGL indisponible');
+  gpu.setSize(w,h,false);gpu.setClearColor(bg,1);gpu.shadowMap.autoUpdate=true;
   const sceneP=new THREE.Scene(),item=R.core.clone(true);
-  if(multi&&R.spinner){
+  if((multi||detail||film)&&R.spinner){
    const path=[];let n=R.spinner;while(n&&n!==R.core){path.unshift(n.parent?.children.indexOf(n));n=n.parent}
    if(n===R.core)path.reduce((parent,index)=>parent.children[index],item).rotation.y=0;
   }
@@ -5879,9 +6092,9 @@ async function photograph(){
   const lamp=new THREE.DirectionalLight(0xffffff,.36),bounce=new THREE.DirectionalLight(0xffffff,.20),dome=new THREE.HemisphereLight(0xfffaf2,0xe2ded6,1);
   sceneP.add(lamp,lamp.target,bounce,dome);lamp.position.set(70,160,110);bounce.position.set(-90,50,-80);
   gpu.shadowMap.enabled=false;const pad=footprint(gpu,sceneP,item,box,release);pad.visible=initial.dir.y>0;sceneP.add(pad);
-  for(const canvas of multi?[photoOut]:[photoRef,photoOut]){canvas.width=w;canvas.height=h}
-  const out=photoOut.getContext('2d',{alpha:false}),ref=photoRef.getContext('2d',{alpha:false});
-  if(!multi&&!inStore){gpu.shadowMap.enabled=false;gpu.render(sceneP,initial.lens);ref.drawImage(gpu.domElement,0,0);out.drawImage(photoRef,0,0)}
+  for(const canvas of photoRef.hidden?[photoOut]:[photoRef,photoOut]){canvas.width=w;canvas.height=h}
+  const out=photoOut.getContext('2d',{alpha:true}),ref=photoRef.getContext('2d',{alpha:false});
+  if(!photoRef.hidden){gpu.shadowMap.enabled=false;gpu.render(sceneP,initial.lens);ref.drawImage(gpu.domElement,0,0);out.drawImage(photoRef,0,0)}
   const cache=new Map();
   function surface(m){const mats=cache;
    if(!m)return m;if(mats.has(m))return mats.get(m);
@@ -5925,11 +6138,27 @@ async function photograph(){
   lamp.color.setHex(0xfffcf8);lamp.intensity=.83;
   bounce.color.setHex(0xe9f1ff);bounce.position.set(.9*turn,.38,-.55);bounce.intensity=.196;
   const front=new THREE.DirectionalLight(0xfffbf4,.212);front.position.set(.25,.05,1);sceneP.add(front);
+  dome.color.setHex(style.sky);dome.groundColor.setHex(style.bottom);
+  lamp.color.setHex(style.key);bounce.color.setHex(style.fill);
+  [dome.intensity,lamp.intensity,bounce.intensity,front.intensity]=style.power;
+  const source=new THREE.Vector3(...style.vector);source.x*=turn;
+  const name=String(curSave?.name||ST.type).replace(/[^a-zA-ZÀ-ÿ0-9_-]+/g,'-').slice(0,88).replace(/-+$/,'');
+  if(film){
+   floor.visible=pad.visible=true;
+   lamp.position.copy(center).addScaledVector(source.normalize(),span*1.85);
+   try{
+    const movie=await studioOrbit(gpu,sceneP,initial.lens,center,box,span,turn,w,h,ticket);
+    if(ticket!==shotToken)return;
+    studioResult={w,h,movie,base:'Studio-'+name+'-360'};
+    player.src=URL.createObjectURL(movie);player.hidden=false;photoOut.hidden=true;player.play().catch(()=>{});
+    btn.disabled=false;studioOutput();return
+   }finally{if(sm.map)sm.map.dispose()}
+  }
   // Un seul modèle figé, avec la même finition et un éclairage orienté par rapport à chaque caméra.
   const mask=release(new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));
   try{for(const view of views){
    if(ticket!==shotToken)return;
-   const {dir,lens}=view && view.i>0 ? photoCamera(item,w,h,view):initial;
+   const {dir,lens}=view!==views[0] ? photoCamera(item,w,h,view):initial;
    const plate=inStore?roomPlate(gpu,lens,w,h,center):null;
    const mix=plate?document.createElement('canvas').getContext('2d',{alpha:false}):null;
    if(mix){
@@ -5939,27 +6168,33 @@ async function photograph(){
    const axis=new THREE.Vector3(0,1,0),yaw=view?.yaw||0;
    bounce.position.set(.9*turn,.38,-.55).applyAxisAngle(axis,yaw);
    front.position.set(.25,.05,1).applyAxisAngle(axis,yaw);
-   sceneP.overrideMaterial=null;floor.visible=dir.y>.01;pad.visible=dir.y>0;
-   lamp.castShadow=true;gpu.shadowMap.enabled=true;if(plate)gpu.setClearColor(0,0);else gpu.setClearColor(0xeff1f4,1);
-   const key=new THREE.Vector3(-.82*turn,1.18,1.12).normalize().applyAxisAngle(axis,yaw),u=new THREE.Vector3(1,0,0).cross(key).normalize(),v=key.clone().cross(u);
+   sceneP.overrideMaterial=null;floor.visible=ground&&dir.y>.01;pad.visible=ground&&dir.y>0;
+   lamp.castShadow=true;gpu.shadowMap.enabled=true;if(plate||alpha||white)gpu.setClearColor(0,0);else gpu.setClearColor(bg,1);
+   const key=source.clone().normalize().applyAxisAngle(axis,yaw),u=new THREE.Vector3(1,0,0).cross(key).normalize(),v=key.clone().cross(u);
   for(let i=0;i<N;i++){
    if(ticket!==shotToken)break;
-   const theta=i*2.39996323,r=Math.sqrt(((i*13)%N+.5)/N)*.64;
+   const theta=i*2.39996323,r=Math.sqrt(((i*13)%N+.5)/N)*style.spread;
    const light=key.clone().addScaledVector(u,r*Math.sin(theta)).addScaledVector(v,r*Math.cos(theta)).normalize();
    // Un échantillon sur six éclaire depuis le plafond opposé.
-   if(i%6===4)light.set(.72*turn+.42*Math.cos(theta),1.1,.42+.78*Math.sin(theta)).normalize().applyAxisAngle(axis,yaw);
+   if(i%6===4&&style===studioLights.soft)light.set(.72*turn+.42*Math.cos(theta),1.1,.42+.78*Math.sin(theta)).normalize().applyAxisAngle(axis,yaw);
    lamp.position.copy(center).addScaledVector(light,span*1.85);
    lens.setViewOffset(w,h,((i*7)%N+.5)/N-.5,((i*11)%N+.5)/N-.5,w,h);
    gpu.render(sceneP,lens);
    if(mix){mix.drawImage(plate,0,0);mix.drawImage(gpu.domElement,0,0)}
-   out.globalAlpha=1/(i+1);out.drawImage(mix?mix.canvas:gpu.domElement,0,0);out.globalAlpha=1;
-   photoInfo.textContent=multi?'Vue '+(view.i+1)+'/4 · '+view.label+' · '+Math.floor(100*(view.i*N+i+1)/(4*N))+' %':'Calcul des ombres · '+(i+1)+' / '+N;
+   // Moyenne des échantillons en couleurs prémultipliées, y compris les ombres semi-transparentes.
+   if(alpha||white){
+    if(!i)out.clearRect(0,0,w,h);
+    else{out.globalCompositeOperation='destination-in';out.globalAlpha=i/(i+1);out.fillStyle='#fff';out.fillRect(0,0,w,h)}
+    out.globalCompositeOperation='lighter'
+   }
+   out.globalAlpha=1/(i+1);out.drawImage(mix?mix.canvas:gpu.domElement,0,0);out.globalAlpha=1;out.globalCompositeOperation='source-over';
+   progressShot(((multi?view.i:0)*N+i+1)/(N*views.length),multi?'Vue '+(view.i+1)+'/4 · '+view.label:detail?view.label:'Calcul des ombres');
    if(multi&&i%4===0)studioTile(photoBoard,photoOut,view);
    if(i===0)roll.disabled=false;
    await nextFrame();
   }
   if(mix){mix.canvas.width=plate.width=1}
-  if(!plate&&ticket===shotToken&&floor.visible){
+  if(!plate&&!alpha&&!white&&ticket===shotToken&&floor.visible){
    // Diffusion de l’ombre sur le fond uniquement. Le modèle garde tout son piqué.
    const backdrop=document.createElement('canvas');backdrop.width=w;backdrop.height=h;
    const mix=backdrop.getContext('2d');mix.fillStyle='#eff1f4';mix.fillRect(0,0,w,h);
@@ -5981,11 +6216,12 @@ async function photograph(){
    out.drawImage(backdrop,0,0);backdrop.width=blur.width=1
   }
   if(ticket===shotToken){
-   floor.visible=dir.y>.01;pad.visible=false;lamp.castShadow=false;gpu.shadowMap.enabled=false;lens.clearViewOffset();
+   floor.visible=ground&&dir.y>.01;pad.visible=false;lamp.castShadow=false;gpu.shadowMap.enabled=false;lens.clearViewOffset();
    const buffers=[];
-   try{studioAO(gpu,sceneP,lens,floor,out,w,h,span,o=>{buffers.push(o);return o})}
+   try{studioAO(gpu,sceneP,lens,floor,out,w,h,span,o=>{buffers.push(o);return o},alpha||white,(alpha||white)&&ground&&dir.y>.01)}
    catch(e){console.warn('Ombres de contact indisponibles',e)}
    finally{for(const buffer of buffers)buffer.dispose()}
+   if(white){out.save();out.globalCompositeOperation='destination-over';out.fillStyle='#fff';out.fillRect(0,0,w,h);out.restore()}
   }
    if(ticket!==shotToken)return;
    if(multi){
@@ -5994,11 +6230,17 @@ async function photograph(){
    }
   }}finally{if(sm.map)sm.map.dispose()}
   if(ticket===shotToken){
-   const name=String(curSave?.name||ST.type).replace(/[^a-zA-ZÀ-ÿ0-9_-]+/g,'-').slice(0,88).replace(/-+$/,'');
-   studioResult={w,h,files,base:(inStore?'Librairie-'+placeUI.value+'-':'Studio-')+name};btn.disabled=false;studioOutput()
+   const suffix=detail?'-'+(multi?'details':views[0].slug):'';
+   studioResult={w,h,files,alpha,base:(inStore?'Librairie-'+placeUI.value+'-':'Studio-')+name+suffix+(alpha?'-transparent':'')};btn.disabled=false;studioOutput()
   }
- }catch(error){if(ticket!==shotToken)return;console.warn(error);photoInfo.textContent='Rendu indisponible. Réessaie en 1 200 px.'}
- finally{for(const r of trash)r.dispose();if(ticket===shotToken){run.disabled=false;flavour.forEach(i=>i.disabled=false)}}
+ }catch(error){
+  if(ticket!==shotToken)return;
+  console.warn(error);photoInfo.textContent=film?'Vidéo indisponible. Essaie Chrome ou une définition plus petite.':'Rendu indisponible. Réessaie en 1 200 px.';
+  if(photoGPU?.getContext().isContextLost()){photoGPU.dispose();photoGPU=null}
+ }finally{
+  for(const r of trash)r.dispose();
+  if(ticket===shotToken){run.disabled=false;$id('photoAbort').hidden=true;$id('photoProgress').hidden=true}
+ }
 }
 const photoBoard=$id('photoBoard'),studioSave=$id('photoSave'),studioRun=$id('photoRun'),studioFormat=$id('photoFormat');
 let fourViews=false,studioResult=null;
@@ -6023,16 +6265,19 @@ function studioAngles(){
  });
 }
 function studioTile(board,pic,view){
- const ctx=board.getContext('2d',{alpha:false}),w=board.width/2,h=board.height/2,k=w/1200;
+ const ctx=board.getContext('2d',{alpha:true}),w=board.width/2,h=board.height/2,k=w/1200;
  const x=(view.i%2)*w,y=Math.floor(view.i/2)*h;
  ctx.save();ctx.translate(x,y);
- ctx.fillStyle='#eff1f4';ctx.fillRect(0,0,w,h);
+ const alpha=environmentMode!=='bookshop'&&['clear','shadow'].includes($id('photoBack').value);
+ ctx.clearRect(0,0,w,h);
+ if(!alpha){ctx.fillStyle='#eff1f4';ctx.fillRect(0,0,w,h)}
  if(pic){ctx.imageSmoothingQuality='high';ctx.drawImage(pic,0,0,w,h)}
  else{ctx.fillStyle='#c9d1df';ctx.font='500 '+(52*k)+'px system-ui';ctx.textAlign='center';ctx.fillText('0'+(view.i+1),w/2,h*.51)}
  ctx.textAlign='left';ctx.font='600 '+(26*k)+'px system-ui';ctx.fillStyle='#455876';
- if(environmentMode==='bookshop'){
+ if(environmentMode==='bookshop'||view.detail&&!alpha){
   ctx.fillStyle='rgba(16,25,36,.78)';ctx.fillRect(20*k,h-65*k,ctx.measureText(view.label).width+29*k,49*k);ctx.fillStyle='white'
  }
+ if(alpha){ctx.restore();return}
  ctx.fillText(view.label,34*k,h-30*k);
  ctx.fillStyle='#fff';ctx.fillRect(view.i%2?0:w-5*k,0,5*k,h);ctx.fillRect(0,view.i<2?h-5*k:0,w,5*k);
  ctx.restore()
@@ -6049,43 +6294,88 @@ async function studioBoardPng(result,ticket){
   return await studioPng(board)
  }finally{board.width=board.height=1}
 }
+let studioMode='single',shotDelay=0;
+const player=$id('photoPlayer');
+function resetPlayer(){
+ player.pause();player.hidden=true;
+ if(player.hasAttribute('src')){URL.revokeObjectURL(player.src);player.removeAttribute('src');player.load()}
+}
+function progressShot(t,text){
+ const bar=$id('photoProgress');bar.hidden=false;bar.value=t;
+ photoInfo.textContent=text+(t>0?' · '+Math.floor(100*t)+' %':'')
+}
 function studioOutput(){
- const zipped=fourViews&&studioFormat.value==='zip';
- studioSave.textContent=!fourViews?'Enregistrer le PNG':zipped?'Enregistrer le ZIP':'Enregistrer la planche';
+ const film=studioMode==='movie',zip=fourViews&&studioFormat.value==='zip',w=Number($id('photoSize').value);
+ const alpha=environmentMode!=='bookshop'&&['clear','shadow'].includes($id('photoBack').value);
+ const size=fourViews&&!zip?w*2:w;
+ studioSave.textContent=film?'Enregistrer la vidéo':!fourViews?'Enregistrer le PNG':zip?'Enregistrer le ZIP':'Enregistrer la planche';
+ $id('fileHint').textContent=film?'WebM · 24 images/s · Boucle sans son':(zip?'4 PNG de ':'PNG · ')+size+' × '+size*.75+' px'+(alpha?' · Transparence conservée':'')+(size>5000?' · Prévoir plus de mémoire pour la planche.':'');
  if(studioResult){
-  const {w,h}=studioResult;
-  photoInfo.textContent=!fourViews?w+' × '+h+' px':zipped?'4 PNG de '+w+' × '+h+' px':'Planche de '+(2*w)+' × '+(2*h)+' px';
+  const {w,h,movie}=studioResult;
+  photoInfo.textContent=movie?'Vidéo prête · '+w+' × '+h+' px · '+(movie.size/1e6).toFixed(1)+' Mo':!fourViews?w+' × '+h+' px':zip?'4 PNG de '+w+' × '+h+' px':'Planche de '+(2*w)+' × '+(2*h)+' px'
  }
 }
-function studioSelect(multi){
- fourViews=multi;studioResult=null;
- photoDlg.classList.toggle('four',multi);
- $id('photoSingle').setAttribute('aria-pressed',String(!multi));
- $id('photoFour').setAttribute('aria-pressed',String(multi));
- photoBoard.hidden=!multi;photoOut.hidden=multi;photoRef.hidden=multi||environmentMode==='bookshop';
+function stopShot(){
+ clearTimeout(shotDelay);shotToken++;studioResult=null;
+ studioRun.disabled=studioFormat.disabled=false;studioSave.disabled=true;
+ $id('photoAbort').hidden=$id('photoProgress').hidden=true;resetPlayer();
+ photoOut.hidden=fourViews
+}
+function studioSelect(mode,delay=0){
+ if(typeof mode==='boolean')mode=mode?'four':'single';
+ stopShot();
+ const shop=environmentMode==='bookshop';
+ if(shop&&mode!=='four')mode='single';
+ studioMode=mode;
+ const film=mode==='movie',detail=mode==='detail',multi=mode==='four'||detail&&$id('detailPick').value==='all';
+ fourViews=multi;photoDlg.classList.toggle('four',multi);
+ for(const id of ['Single','Four','Detail','Movie']){
+  const b=$id('photo'+id);b.hidden=shop&&(id==='Detail'||id==='Movie');b.setAttribute('aria-pressed',String(id.toLowerCase()===mode))
+ }
+ for(const id of ['focalLabel','lightLabel','backLabel'])$id(id).hidden=shop;
+ for(const o of $id('photoBack').options)if(['clear','shadow'].includes(o.value))o.disabled=o.hidden=film;
+ if(film&&$id('photoBack').selectedOptions[0].disabled){$id('photoBack').dataset.restore=$id('photoBack').value;$id('photoBack').value='studio'}
+ else if(!film&&$id('photoBack').dataset.restore){$id('photoBack').value=$id('photoBack').dataset.restore;delete $id('photoBack').dataset.restore}
+ $id('detailLabel').hidden=!detail;$id('filmTimeLabel').hidden=$id('filmSizeLabel').hidden=!film;
+ $id('photoResolution').hidden=film;
+ const alpha=!shop&&['clear','shadow'].includes($id('photoBack').value);
+ photoBoard.hidden=!multi;photoOut.hidden=multi;photoRef.hidden=multi||shop||film||alpha;
  $id('photoCompare').hidden=photoRef.hidden;$id('photoDelivery').hidden=!multi;
  $id('sizeName').textContent=multi?'Par vue':'Largeur';
- studioOutput();photograph()
+ studioRun.textContent=film?'Générer la vidéo':'Recalculer';
+ studioOutput();printCaption();
+ if(film){
+  photoDlg.querySelector('.photoFrame').classList.remove('checkers');
+  photoOut.width=960;photoOut.height=720;
+  const ctx=photoOut.getContext('2d');ctx.fillStyle='#eff1f4';ctx.fillRect(0,0,960,720);
+  const c=renderer.domElement,scale=Math.min(960/c.width,720/c.height);
+  renderer.render(scene,camera);ctx.drawImage(c,(960-c.width*scale)*.5,(720-c.height*scale)*.5,c.width*scale,c.height*scale);
+  photoInfo.textContent='Tour complet autour du modèle · Lance la génération pour voir la vidéo.';
+  return
+ }
+ if(delay){photoInfo.textContent='Mise à jour du rendu…';shotDelay=setTimeout(photograph,delay)}
+ else photograph()
 }
-$id('photoSingle').onclick=()=>{if(fourViews)studioSelect(false)};
-$id('photoFour').onclick=()=>{if(!fourViews)studioSelect(true)};
+for(const id of ['Single','Four','Detail','Movie'])$id('photo'+id).onclick=()=>{if(studioMode!==id.toLowerCase())studioSelect(id.toLowerCase())};
 studioFormat.onchange=studioOutput;
 $id('reveal').oninput=()=>{photoRef.style.clipPath='inset(0 '+(100-Number($id('reveal').value))+'% 0 0)'};
 $id('photoOpen').onclick=()=>{
  if(WALK.on)walkSet(false);
- if(anim&&environmentMode==='bookshop'){camera.position.copy(anim.p1);controls.target.copy(anim.t1);controls.update();anim=null}
+ if(anim){camera.position.copy(anim.p1);controls.target.copy(anim.t1);controls.update();anim=null}
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
- $id('coat').value='auto';photoDlg.showModal();studioSelect(false)
+ $id('coat').value='auto';photoDlg.showModal();studioSelect('single')
 };
 $id('photoClose').onclick=()=>photoDlg.close();
 photoDlg.onclose=()=>{
- shotToken++;studioResult=null;
- for(const k of ['photoRun','softSide','photoSize','coat','photoFormat','shopFocus'])$id(k).disabled=false;
+ stopShot();
  for(const c of [photoBoard,photoOut,photoRef])c.width=c.height=1;
+ if(photoGPU)photoGPU.setSize(1,1,false)
 };
+$id('photoAbort').onclick=()=>{stopShot();photoInfo.textContent='Calcul interrompu.'};
 studioRun.onclick=photograph;
-for(const id of ['softSide','coat','photoSize','shopFocus'])$id(id).onchange=()=>{
- printCaption();studioResult=null;photoInfo.textContent='Clique sur Recalculer pour appliquer les réglages.';studioSave.disabled=true
+for(const id of ['softSide','coat','photoSize','shopFocus','photoBack','focal','lightPreset','detailPick','filmSize','filmTime'])$id(id).onchange=()=>{
+ if(id==='photoBack')delete $id('photoBack').dataset.restore;
+ studioSelect(studioMode,210)
 };
 studioSave.onclick=async()=>{
  const ticket=shotToken,result=studioResult;if(!result)return;
@@ -6093,10 +6383,10 @@ studioSave.onclick=async()=>{
  studioSave.disabled=studioRun.disabled=studioFormat.disabled=true;
  photoInfo.textContent='Préparation du fichier…';
  try{
-  const blob=!fourViews?await studioPng(photoOut):zip?await zipStore(result.files):await studioBoardPng(result,ticket);
+  const blob=result.movie||(!fourViews?await studioPng(photoOut):zip?await zipStore(result.files):await studioBoardPng(result,ticket));
   if(ticket!==shotToken||studioResult!==result)return;
   const url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download=result.base+(!fourViews?'.png':zip?'-4-vues.zip':'-planche.png');
+  a.href=url;a.download=result.base+(result.movie?'.webm':!fourViews?'.png':zip?'-4-vues.zip':'-planche.png');
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);studioOutput()
  }catch(err){
   if(ticket===shotToken)photoInfo.textContent=fourViews&&!zip?'Planche trop grande. Choisis le ZIP ou réduis la définition.':'Export impossible. Essaie une définition plus petite.'
