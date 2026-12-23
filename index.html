@@ -608,10 +608,8 @@ aside{overflow:visible}.stephead{padding:15px 18px 9px}.stephead h2{font-size:19
 @media(min-width:881px) and (max-width:1450px){.topbar:has(#quickSave:not([hidden])) .tl{display:none}.topbar:has(#quickSave:not([hidden])) .cursim{flex:1;min-width:0}}
 .topbar .cursim{overflow:hidden}.topbar .curSave{flex:none}.topbar #simSel{flex:1}.topbar #simSel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-#shopBar:not([hidden]){position:absolute;top:69px;left:18px;display:flex;align-items:center;gap:8px;z-index:6;background:white;color:#24344a;border-radius:10px;padding:5px 10px 5px 5px;box-shadow:0 2px 10px #14253c29;font-size:12px}
+#shopBar:not([hidden]){position:absolute;top:69px;left:18px;display:flex;align-items:center;z-index:6;background:white;color:#24344a;border-radius:10px;padding:5px;box-shadow:0 2px 10px #14253c29;font-size:12px}
 #shopBar select{font:inherit;font-weight:600;background:#eff3f9;border:0;border-radius:6px;color:inherit;padding:5px;max-width:45cqw}
-#shopBar label{display:flex;align-items:center;gap:4px;cursor:pointer}
-#shopBar input{accent-color:var(--accent)}
 .shop .okmsg,.shop #frame+label option[value=under],#dofLabel[hidden]{display:none}
 .shop #alerts{top:117px}.shop .pov #photoOpen{color:white;background:#225bb4;border-radius:7px;white-space:nowrap}
 .photoAdjust{flex-wrap:wrap}
@@ -711,7 +709,7 @@ aside{overflow:visible}.stephead{padding:15px 18px 9px}.stephead h2{font-size:19
   <div class="stagewrap">
 <button id="collapse" title="Masquer ou afficher les réglages"><svg class="lucide lucide-panel-left" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M9 3v18" /> </svg> </button>
 <div class="studio"><button id="modeStudio"><svg class="lucide lucide-box" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" > <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /> <path d="m3.3 7 8.7 5 8.7-5" /> <path d="M12 22V12" /> </svg> Studio</button><button id="modeTech"><svg class="lucide lucide-drafting-compass" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" > <path d="m12.99 6.74 1.93 3.44" /> <path d="M19.136 12a10 10 0 0 1-14.271 0" /> <path d="m21 21-2.16-3.84" /> <path d="m3 21 8.02-14.26" /> <circle cx="12" cy="5" r="2" /> </svg> Technique</button><button id="envShop"><svg class="lucide lucide-store" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /> <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /> <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /> </svg> Librairie</button></div>
-<div id="shopBar" hidden><select id="shopKind" aria-label="Ambiance de la librairie"></select><label><input id="shopPeople" type="checkbox"> Clients</label></div>
+<div id="shopBar" hidden><select id="shopKind" aria-label="Ambiance de la librairie"></select></div>
 <div class="pov"><button id="frame" title="Recadrer"><svg class="lucide lucide-scan" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> </svg> </button><label><svg class="lucide lucide-camera" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /> </svg> <select id="persp" aria-label="Angle de vue"><option value="34">Vue 3/4</option><option value="face">Face</option><option value="side">Profil</option><option value="back">Arrière</option><option value="top">Dessus</option><option value="under">Dessous</option><option value="human">Échelle humaine</option></select></label><button id="photoOpen" title="Rendu photo de la vue actuelle">Photo studio</button><button id="previewBooks" title="Afficher ou masquer les livres"><svg class="lucide lucide-book-open" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg> </button></div>
     <div id="stage"><div class="hint">Glisser : tourner · Molette : zoom · Clic droit : déplacer</div>
       <div class="navpad" role="group" aria-label="Déplacer la vue">
@@ -3516,18 +3514,17 @@ let environmentMode='studio';
 try { environmentMode=localStorage.getItem('plvconf-environment')==='bookshop'?'bookshop':'studio'; } catch(e) {}
 /* Le magasin est construit à la demande. Les couvertures de décor sont fictives.
    Aucune couverture importée dans les simulations n'est copiée dans les rayons. */
-const bookshop=new THREE.Group(),shopCounter=new THREE.Group(),shopSet=new THREE.Group(),readers=new THREE.Group();
-scene.add(bookshop);bookshop.add(shopSet,shopCounter,readers);
+const bookshop=new THREE.Group(),shopCounter=new THREE.Group(),shopSet=new THREE.Group();
+scene.add(bookshop);bookshop.add(shopSet,shopCounter);
 const stores={
  indie:{name:'Librairie indépendante',wood:0xb38a5e,case:0x755137,wall:0xe6d7bd,sign:'#23463d',ink:'#f3e7c9',floor:0xc2a685,warm:0xffe6c6,ground:0xdbc0a3},
  chain:{name:'Grande surface culturelle',wood:0xe6dcc6,case:0x393e47,wall:0xdddfe2,sign:'#202936',ink:'#ffc540',floor:0xbfbeb6,warm:0xfffefa,ground:0xd9e1eb},
  gallery:{name:'Librairie haut de gamme',wood:0x775241,case:0x5d4435,wall:0xf5ebd9,sign:'#f1e4ce',ink:'#503222',floor:0xeee0ca,warm:0xfff6e8,ground:0xece1cf},
  junior:{name:'Rayon jeunesse',wood:0xe8c993,case:0xf0cd91,wall:0xffefcf,sign:'#18686e',ink:'#fff5da',floor:0xffeccc,warm:0xfff4df,ground:0xe9d9c8}
 };
-const roomUI=document.getElementById('shopBar'),placeUI=document.getElementById('shopKind'),peopleUI=document.getElementById('shopPeople');
+const roomUI=document.getElementById('shopBar'),placeUI=document.getElementById('shopKind');
 for(const [id,p] of Object.entries(stores))placeUI.add(new Option(p.name,id));
-try{const id=localStorage.getItem('plvconf-shop-kind');if(Object.hasOwn(stores,id))placeUI.value=id;
- peopleUI.checked=localStorage.getItem('plvconf-shop-people')==='1'}catch(e){}
+try{const id=localStorage.getItem('plvconf-shop-kind');if(Object.hasOwn(stores,id))placeUI.value=id}catch(e){}
 const libraryMaps={},libraryLoads=[],owned=new WeakSet();
 function storeTexture(path){
  if(libraryMaps[path])return libraryMaps[path];
@@ -3832,7 +3829,7 @@ function buildStore(group,kind,fixture){
  }
  finish()
 }
-// ---- Modèles 3D libres (CC0) : clients, fauteuils, plantes, suspensions ; silhouette 1,75 m ----
+// ---- Modèles 3D libres (CC0) : fauteuils, plantes, suspensions ; silhouette 1,75 m ----
 // Sources et licences : assets/3d/CREDITS.md. Chargés seulement quand on en a besoin.
 const GLB={cache:{}};
 function glbLambert(o){o.traverse(m=>{if(!m.isMesh) return; m.userData.keepGPU=true;
@@ -3851,7 +3848,7 @@ function loadGLB(url){if(GLB.cache[url]) return GLB.cache[url];
 function glbPart(scene,name,x,z,turn,y=0,s=1){const src=scene.getObjectByName(name); if(!src) return null;
  const o=src.clone(); o.position.set(0,0,0); const g=new THREE.Group(); g.add(o); g.scale.setScalar(100*s); g.position.set(x,y,z); g.rotation.y=turn; return g;}
 
-let lastSet='',lastDesk='',decorReady,peopleReady,shopDirty=true,lastShopFrame=0;
+let lastSet='',lastDesk='',decorReady,shopDirty=true,lastShopFrame=0;
 controls.addEventListener('change',()=>{shopDirty=true});
 const seating=new THREE.Group();bookshop.add(seating);
 // Ombre de proximité sous les éléments rapportés, conservée avec leur groupe.
@@ -3881,15 +3878,9 @@ function ensureShopAssets(){
   add(glbPart(sc,'potted_plant_02',490,397,.6,0,1.1));
 
  });
- readers.visible=peopleUI.checked;
- if(readers.visible&&!peopleReady)peopleReady=loadGLB('assets/3d/clients-librairie.glb').then(sc=>{
-  if(!sc)return;const add=o=>placeProp(readers,o);
-  add(glbPart(sc,'lecture',-175,-69,.5));add(glbPart(sc,'table',294,-83,Math.PI));
-  add(glbPart(sc,'rayon',-210,-364,Math.PI));add(glbPart(sc,'marche',-388,298,2.7))
- })
 }
-for(const input of [placeUI,peopleUI])input.onchange=()=>{
- try{localStorage.setItem('plvconf-shop-kind',placeUI.value);localStorage.setItem('plvconf-shop-people',peopleUI.checked?'1':'0')}catch(e){}
+placeUI.onchange=()=>{
+ try{localStorage.setItem('plvconf-shop-kind',placeUI.value)}catch(e){}
  syncEnvironment()
 };
 window.__shop={bookshop,get camera(){return camera;},get controls(){return controls;}}; /* contrôle des captures */
@@ -5873,7 +5864,7 @@ async function photograph(){
  const trash=new Set(),release=o=>{trash.add(o);return o};
  try{
   await svSettle();
-  if(inStore)await Promise.race([Promise.all([...libraryLoads,decorReady,peopleReady]),new Promise(ok=>setTimeout(ok,4800))]);
+  if(inStore)await Promise.race([Promise.all([...libraryLoads,decorReady]),new Promise(ok=>setTimeout(ok,4800))]);
   if(ticket!==shotToken)return;
   if(!photoGPU)photoGPU=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:true});
   const gpu=photoGPU;gpu.setSize(w,h,false);gpu.setClearColor(0xeff1f4,1);
