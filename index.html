@@ -710,6 +710,89 @@ aside{overflow:visible}.stephead{padding:15px 18px 9px}.stephead h2{font-size:19
 @container(max-width:500px){#photoOpen{padding:0 7px;font-size:11px}.pov select{width:75px}#stage .zoompad{bottom:59px}}
 </style>
 <style>
+#savesOverlay .savesbox{width:min(1360px,97vw);height:min(1050px,95dvh);gap:12px}
+#svList{grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;scrollbar-gutter:stable;--gh:clamp(265px,24vw,334px);overscroll-behavior:contain}
+#svList[data-size=small]{grid-template-columns:repeat(4,minmax(0,1fr));--gh:clamp(190px,17vw,235px)}
+#svList[data-size=large]{grid-template-columns:repeat(2,minmax(0,1fr));--gh:clamp(340px,34vw,485px)}
+#svList .svcard{min-width:0;min-height:0;position:relative;transition:box-shadow .16s,border-color .16s}
+#svList .svcard:hover{box-shadow:0 6px 16px #132f5b10;border-color:#95b3ff}
+#svList .svcard.cur{box-shadow:0 0 0 1px var(--accent)}
+#svList .svVisual{position:relative;padding:0;width:100%;height:var(--gh);background:radial-gradient(ellipse at 50% 40%,#fff 10%,#f6f8fb 78%,#f0f3f8);border:0;border-bottom:1px solid #e8ecf1;border-radius:11px 11px 0 0;overflow:hidden;flex:none}
+#svList .svVisual img{width:100%;height:100%;padding:12px 15px 16px;object-fit:contain;display:block;position:absolute;inset:0;background:none;filter:drop-shadow(0 6px 4px #1c304023);transition:transform .22s}
+#svList .svVisual:hover img{transform:scale(1.035)}
+#svList .svZoom,#svLight button{background:#ffffffed;color:#233c58;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;border:1px solid #dfe5ec;box-shadow:0 2px 6px #0f24400b;padding:0}
+#svList .svZoom{position:absolute;right:11px;top:11px;z-index:1}
+#svList .svZoom:hover,#svLight button:hover{background:#e5edff;color:#194ece;border-color:#9bbaff}
+#svList .svHint{color:#5d7087;font-size:12px;display:inline-flex;align-items:center;gap:8px}
+.svHint:before{content:'';border:2px solid #d6dfed;border-top-color:#416ddd;width:14px;height:14px;border-radius:50%;animation:svTurn .9s linear infinite}
+#svList .svFailed:before{display:none}
+@keyframes svTurn{to{transform:rotate(360deg)}}
+#svList .meta{gap:4px;padding:11px 14px}
+#svList .nm{font-size:14px;letter-spacing:-.24px;line-height:1.35}
+#svList .acts{padding:0 13px 12px}
+#svList .acts button{border-radius:8px}
+#svList .cardStamp{margin-bottom:2px}
+.svOptions,.svSize,.svSize button{display:flex;align-items:center;gap:8px}
+.svOptions{flex-wrap:wrap;gap:6px 14px}
+.svOptions #svMsg{flex:1;min-width:130px}
+.svOptions #svProgress{font-size:12px;color:#516789;font-variant-numeric:tabular-nums}
+.formActive .svOptions :is(.svSize,#svProgress,#svRedo){display:none}
+.svSize{border:1px solid var(--line);border-radius:9px;padding:2px;background:#f3f5f8;gap:2px}
+.svSize button,#svRedo{border:0;background:none;padding:6px 10px;color:#526174;line-height:16px;border-radius:6px;font-size:12px;font-weight:550}
+#svRedo{padding-inline:3px}
+#svRedo:disabled{opacity:.55;cursor:default}
+#svRedo:hover,.svSize button:hover{color:var(--accent)}
+.svSize button[aria-pressed=true]{color:#1e50d6;background:white;box-shadow:0 1px 5px #1a284321}
+#svLight{width:min(940px,94vw);height:min(960px,92dvh);border:0;border-radius:20px;box-shadow:0 16px 70px #081d3944;background:radial-gradient(ellipse at center,#fff,#f0f4f9);color:#152233;padding:0;margin:auto}
+#svLight[open]{display:flex;flex-direction:column}
+#svLight::backdrop{background:#0b172a94;backdrop-filter:blur(4px)}
+#svLight .svLightTools{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #dfe5ec;background:white}
+#svLight strong{font-size:15px;flex:1;min-width:0;overflow-wrap:anywhere}
+#svLight small{color:#526174;white-space:nowrap}
+#svLight button{font-size:21px;flex:none}
+#svLight img{min-height:0;flex:1;width:100%;padding:20px 14px 28px;object-fit:contain;filter:drop-shadow(0 9px 7px #18324927)}
+#svLight .svWaiting{margin:auto;font-size:14px}
+@media(min-width:751px) and (max-height:840px){
+ #savesOverlay .savesbox{padding:16px 20px;gap:9px}
+ #svList{--gh:clamp(218px,calc(95dvh - 423px),321px)}
+ #svList[data-size=large]{--gh:min(410px,53dvh)}
+ #savesOverlay .svio{padding-top:8px;gap:8px}
+ #savesOverlay .svio .note{font-size:11px}
+}
+@media(min-width:751px) and (max-width:980px){
+ #svList{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #svList[data-size=small]{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:750px){
+ #savesOverlay .savesbox{gap:9px;padding:12px;height:97dvh}
+ #svList,#svList[data-size=small]{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;--gh:clamp(187px,47vw,264px)}
+ #svList[data-size=small]{--gh:clamp(142px,34vw,210px)}
+ #svList[data-size=large]{grid-template-columns:1fr;--gh:min(79vw,360px)}
+ #svList .meta{padding:8px}#svList .acts{padding:0 7px 8px;flex-wrap:wrap}
+ #svList .nm{font-size:12px}#svList .cardStamp{font-size:10px;flex-wrap:wrap}
+ #svList .svVisual img{padding:9px 7px 12px}
+ #svList .svZoom{right:4px;top:4px;width:28px;height:28px}
+ #svList .acts button{padding:6px 8px;font-size:11px}
+ #svLight .svLightTools{padding:10px;gap:6px;flex-wrap:wrap}
+ #svLight strong{flex-basis:100%}#svLight small{margin-right:auto}
+ .svOptions{gap:4px 6px}#svRedo{font-size:0;padding:4px 6px}#svRedo:before{content:'↻';font-size:20px}.svOptions #svMsg{min-width:0;flex-basis:100%}.svOptions #svProgress{order:4}
+ .svSize{margin-left:auto}.svSize button{padding:4px 7px;font-size:11px}
+ #savesOverlay .filters{gap:6px;grid-template-columns:1fr 1fr}
+ #savesOverlay .filters button{grid-column:auto}
+ #savesOverlay .filters input,#savesOverlay .filters select{padding:7px}
+ #savesOverlay .svio{gap:5px;padding-top:7px}#savesOverlay .svio .btn{font-size:10px;padding:6px}
+}
+@media(max-width:365px){#svList{grid-template-columns:1fr}#svList:not([data-size=small]){--gh:228px}}
+@media(prefers-reduced-motion:reduce){#svList .svVisual img{transition:none}.svHint:before{animation:none}}
+</style>
+<dialog id="svLight" aria-labelledby="svLightName">
+ <div class="svLightTools"><strong id="svLightName"></strong><small id="svLightCount"></small>
+ <button type="button" aria-label="Précédente" id="svPrev">‹</button><button type="button" aria-label="Suivante" id="svNext">›</button>
+ <button type="button" aria-label="Fermer l’aperçu" id="svLightClose">×</button></div>
+ <span class="svWaiting">Préparation de l’aperçu…</span><img hidden alt="">
+</dialog>
+
+<style>
 #workOpen{color:var(--accent)}
 #work{--navy:#192d3e;--teal:#086f67;--fine:#dfe6ea;--soft:#eef3f6;--sub:#576979;color:var(--navy);color-scheme:light;background:white;border:0;border-radius:20px;box-shadow:0 24px 90px #0f233e42;padding:0;width:min(1220px,96vw);height:min(840px,94dvh);max-width:100vw;max-height:100dvh;margin:auto;font:13px var(--f-ui);overflow:hidden}
 #work[open]{display:grid;grid-template:66px minmax(0,1fr)/minmax(0,1fr) 342px}
@@ -931,7 +1014,15 @@ aside{overflow:visible}.stephead{padding:15px 18px 9px}.stephead h2{font-size:19
         <span class="svdate" id="svDate"></span>
       </div>
       <div class="svrow" style="margin-top:8px"><input id="svName" type="hidden"><button class="btn primary" type="submit">Enregistrer comme nouvelle simulation</button></div>
-      </form><p class="note" id="svMsg"></p>
+      </form><div class="svOptions">
+ <p class="note" id="svMsg"></p>
+ <span id="svProgress"></span>
+ <button type="button" id="svRedo" title="Recalculer tous les aperçus 3D">Actualiser les aperçus</button>
+ <div class="svSize" role="group" aria-label="Taille des miniatures">
+  <button type="button" data-size="small">Compactes</button><button type="button" data-size="medium">Normales</button><button type="button" data-size="large">Grandes</button>
+ </div>
+</div>
+
     <div class="svio"><button type="button" class="btn" id="svExport">Exporter la simulation (.json)</button><button type="button" class="btn" id="svExportAll">Tout exporter (.json)</button><label class="btn">Importer un ou plusieurs .json<input type="file" multiple accept=".json,application/json" id="svImport" hidden></label><span class="note">Les simulations restent dans ce navigateur. « Tout exporter » conserve les réglages et les visuels dans un fichier JSON.</span></div>
     <div class="svlist" id="svList" aria-live="polite"></div>
   </div>
@@ -1254,7 +1345,7 @@ MODELS['comptoir-bois']={
       const clash=badW(widths[f])||clashD;
       const cx=(BAYS[f][0]+BAYS[f][1])/2, y0=yk(k)+0.02, dB=(k+1)*Dp;
       if(P.orient==='face'){
-        if(detailed) for(let i=0;i<per;i++){const ci=(!curV().covers.length&&ST.type==="comptoir-bois"&&ST.demoBooks?f+1:i+f*3+k*5); box(books,cx-bw/2,cx+bw/2,y0,y0+bh,dB-(i+1)*bt+0.03,dB-i*bt-0.03,clash?K.mat.clash:K.bookFace(ci,bw,bh),edges);}
+        if(detailed) for(let i=0;i<per;i++){const ci=(!curV().covers.length&&ST.type==="comptoir-bois"&&!galleryArt&&ST.demoBooks?f+1:i+f*3+k*5); box(books,cx-bw/2,cx+bw/2,y0,y0+bh,dB-(i+1)*bt+0.03,dB-i*bt-0.03,clash?K.mat.clash:K.bookFace(ci,bw,bh),edges);}
         else box(books,cx-bw/2,cx+bw/2,y0,y0+bh,dB-per*bt,dB,clash?K.mat.clash:K.bookFace(f*3+k*5,bw,bh),K.mat.bookEdge);
         parts.push({m:bw*bh*bt*per*0.75,y:y0+bh/2,d:dB-per*bt/2});
       } else {
@@ -1580,13 +1671,13 @@ MODELS['tourniquet-hannecke-u']={
     const ME=new THREE.LineBasicMaterial({color:0x9DB0BC,transparent:true,opacity:0.85});
     const MT=new THREE.MeshPhongMaterial({color:0xA8ADB3,specular:0xffffff,shininess:60});MT.userData.metalId="inox";
     const sonoma=(w,h)=>{const k='son|'+w.toFixed(1)+'|'+h.toFixed(1); if(pmCache[k]) return pmCache[k];
-      const tx=new THREE.TextureLoader().load('assets/sonoma.jpg',()=>{try{changed();}catch(e){}}); tx.wrapS=tx.wrapT=THREE.RepeatWrapping; tx.anisotropy=8; tx.repeat.set(w/26,h/26);
+      const tx=surfaceImage('assets/sonoma.jpg'); tx.wrapS=tx.wrapT=THREE.RepeatWrapping; tx.anisotropy=8; tx.repeat.set(w/26,h/26);
       return pmCache[k]=new THREE.MeshLambertMaterial({map:tx,color:0xF2F2F2});};
     const MBe=new THREE.LineBasicMaterial({color:0x8C7656,transparent:true,opacity:0.35});
     const casterIn=!!P.casterIn, cH=P.casterD, baseY0=casterIn?cH:cH, baseY1=casterIn?P.baseH:cH+P.baseH;
     // pied fixe : caisson en panneaux (chants apparents), porte sur la face A
     const bw2=P.baseW/2, T=Math.max(0.5,P.boardT||1.9), Hc=baseY1-baseY0, bimg=['baseA','baseB','baseC','baseD'].map(k=>K.img(V[k],P.baseW,Hc));
-    const sonEdge=(()=>{const k='sonE'; if(pmCache[k]) return pmCache[k]; const tx=new THREE.TextureLoader().load('assets/sonoma.jpg',()=>{try{changed();}catch(e){}}); tx.wrapS=tx.wrapT=THREE.RepeatWrapping; tx.repeat.set(1.5,0.08);
+    const sonEdge=(()=>{const k='sonE'; if(pmCache[k]) return pmCache[k]; const tx=surfaceImage('assets/sonoma.jpg'); tx.wrapS=tx.wrapT=THREE.RepeatWrapping; tx.repeat.set(1.5,0.08);
       return pmCache[k]=new THREE.MeshLambertMaterial({map:tx,color:0xE8DFD0});})();
     const MBl=new THREE.LineBasicMaterial({color:0x6E5A40,transparent:true,opacity:0.7});
     // planche : grandes faces en Sonoma, 4 chants en chant ABS assorti ; over = {indexFace: matériau}
@@ -3241,11 +3332,12 @@ Object.keys(MODELS).forEach(k=>{
 });
 ST.v3=true; ST.v4=true;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}};
-const curP=()=>ST.P[ST.type], G=ST.G;
+let galleryArt=null;
+const curP=()=>galleryArt?.P||ST.P[ST.type], G=ST.G;
 
 /* Visuels : images importées (mémorisées dans le navigateur via IndexedDB) */
 const VIS={'boite-fond-auto':{covers:[]},'assemblage-decoupe':{covers:[]},'silhouette-table':{covers:[]},'tourniquet-moulinet':{covers:[],frontonSame:true},'tourniquet-paniers':{covers:[],frontonSame:true},'tourniquet-1001':{covers:[],frontonSame:true},'tourniquet-hannecke-u':{covers:[]},'tourniquet-metal':{covers:[],frontonSame:true},'stoprayon-carte':{covers:[]},'colonne-jade-4':{covers:[]},'porteflyer-30':{covers:[]},'colonne-xd-4':{covers:[]},'comptoir-bois':{covers:[],decals:[]},'comptoir-carton':{covers:[],decals:[]},'tourniquet-bois':{covers:[],frontonSame:true}};
-const curV=()=>VIS[ST.type]||(VIS[ST.type]={covers:[]});
+const curV=()=>galleryArt?.V||VIS[ST.type]||(VIS[ST.type]={covers:[]});
 const IDB={
   db:null,
   open(){return new Promise(res=>{try{const r=indexedDB.open('plvconf',1); r.onupgradeneeded=()=>r.result.createObjectStore('kv'); r.onsuccess=()=>{this.db=r.result; res(this.db);}; r.onerror=()=>res(null);}catch(e){res(null);}});},
@@ -4210,7 +4302,19 @@ const spineMats=COVERS.map(c=>new THREE.MeshLambertMaterial({color:new THREE.Col
 const pmCache={};
 /* Bois : texture bouleau photographique à l'échelle (1 dalle = 60 × 85 cm, fil vertical) + chants de contreplaqué en strates */
 const WOOD_T=[60,85], BIRCH_AVG=[246,231,206];
-const birchTex=new THREE.TextureLoader().load('assets/bouleau.jpg',()=>{try{changed();}catch(e){}});
+const surfaceReady=new WeakMap();
+function surfaceImage(url){
+ const preview=!!galleryArt;
+ let finish;
+ const ready=new Promise(r=>finish=r);
+ const map=new THREE.TextureLoader().load(url,()=>{
+  finish(true);
+  if(!preview)try{changed(false,true)}catch{}
+ },undefined,()=>finish(false));
+ surfaceReady.set(map,ready);
+ return map
+}
+const birchTex=surfaceImage('assets/bouleau.jpg');
 birchTex.wrapS=birchTex.wrapT=THREE.RepeatWrapping; birchTex.anisotropy=8;
 /* Le décalage d'une feuille reste identique entre deux reconstructions. */
 let woodPiece=0;
@@ -4305,11 +4409,11 @@ const TEINTES=[
   {id:'t10',name:'Wengé',rgb:[70,41,19]},{id:'t11',name:'Pin rosé',rgb:[176,123,73]},{id:'t12',name:'Chêne antique',rgb:[105,70,35]}];
 const TEINTE_BY=Object.fromEntries(TEINTES.map(t=>[t.id,t])), teinteTexCache={};
 function teinteTex(id){if(teinteTexCache[id]) return teinteTexCache[id];
-  const tx=new THREE.TextureLoader().load('assets/teintes/b'+id.slice(1)+'.jpg',()=>{try{changed();}catch(e){}});
+  const tx=surfaceImage('assets/teintes/b'+id.slice(1)+'.jpg');
   tx.wrapS=tx.wrapT=THREE.RepeatWrapping; tx.anisotropy=8; return teinteTexCache[id]=tx;}
 const ownTexCache={};
 function ownTex(m){if(ownTexCache[m.id]) return ownTexCache[m.id];
-  const tx=new THREE.TextureLoader().load(m.texUrl,()=>{try{changed();}catch(e){}}); tx.wrapS=tx.wrapT=THREE.RepeatWrapping; tx.anisotropy=8;
+  const tx=surfaceImage(m.texUrl); tx.wrapS=tx.wrapT=THREE.RepeatWrapping; tx.anisotropy=8;
   if(m.texScale){tx.wrapS=tx.wrapT=THREE.MirroredRepeatWrapping;tx.repeat.set(WOOD_T[0]/m.texScale[0],WOOD_T[1]/m.texScale[1]);} return ownTexCache[m.id]=tx;}
 const MDFC=[['noir','Noir',[42,42,40]],['anthracite','Anthracite',[85,80,77]],['beton','Gris béton',[113,110,101]],['gris','Gris clair',[147,143,125]],['perle','Gris perle',[171,169,157]],['kaki','Kaki',[167,151,102]],
   ['jaune','Jaune',[231,152,25]],['moutarde','Moutarde',[190,139,6]],['orange','Orange',[239,75,35]],['orangedoux','Orange doux',[201,133,78]],['corail','Corail',[240,125,105]],['rouge','Rouge',[232,46,41]],['carmin','Carmin',[171,54,63]],
@@ -4566,11 +4670,12 @@ function partMat(id,teinte,mdfc,vernis,okv,birchV,thickness){
 /* Images → textures (cadrage remplir / ajuster sur le format de la face) */
 const imgCache={}, texCache={}, imgMatCache={};
 const decalTexCache={}, decalMatCache={};
-function decalTex(dc){const k=dc.id+'|'+dc.url.length; if(decalTexCache[k]) return decalTexCache[k];
+function decalTex(dc){if(galleryArt)return galleryArt.decals.get(dc.id)||null;const k=dc.id+'|'+dc.url.length; if(decalTexCache[k]) return decalTexCache[k];
   const tx=new THREE.TextureLoader().load(dc.url,()=>{try{changed();}catch(e){}}); tx.plvArtwork=dc.id;tx.anisotropy=8; return decalTexCache[k]=tx;}
-function decalMat(tx){return decalMatCache[tx.uuid]||(decalMatCache[tx.uuid]=new THREE.MeshLambertMaterial({map:tx,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4}));}
+function decalMat(tx){if(galleryArt)return new THREE.MeshLambertMaterial({map:tx,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4});return decalMatCache[tx.uuid]||(decalMatCache[tx.uuid]=new THREE.MeshLambertMaterial({map:tx,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4}));}
 function getImg(sl){
   if(!sl) return null;
+  if(galleryArt)return galleryArt.images.get(sl.id)||null;
   let e=imgCache[sl.id];
   if(!e){const im=new Image(); e=imgCache[sl.id]={im,ok:false}; im.onload=()=>{e.ok=true;changed(false,true);}; im.src=sl.url;}
   return e.ok?e.im:null;
@@ -4583,22 +4688,22 @@ function tex(sl,w,h){
   if(!sl||!(w>0)||!(h>0)) return null;
   const im=getImg(sl); if(!im) return null;
   const ar=w/h, key=sl.id+'|'+ar.toFixed(3)+'|'+(sl.fit||'cover')+(sl.alpha?'|a':'');
-  if(texCache[key]) return texCache[key];
+  const store=galleryArt?.textures||texCache; if(store[key])return store[key];
   const c=document.createElement('canvas');
   /* HD : la texture garde la définition du visuel fourni (jusqu'à 4096 px), sans jamais gonfler un petit fichier ; couvertures très nombreuses : 1024 px pour ménager la carte graphique */
-  {const cv=curV().covers||[], CAP=cv.length>24&&cv.some(q=>q&&q.id===sl.id)?1024:Math.min(4096,renderer.capabilities.maxTextureSize||4096);
+  {const cv=curV().covers||[], CAP=galleryArt?768:cv.length>24&&cv.some(q=>q&&q.id===sl.id)?1024:Math.min(4096,renderer.capabilities.maxTextureSize||4096);
    const nw=sl.fit==='contain'?Math.max(im.width,im.height*ar):Math.min(im.width,im.height*ar), long=Math.round(Math.min(CAP,Math.max(1024,ar>=1?nw:nw/ar)));
    if(ar>=1){c.width=long; c.height=Math.max(8,Math.round(long/ar));} else {c.height=long; c.width=Math.max(8,Math.round(long*ar));}}
   const x=c.getContext('2d'); x.imageSmoothingQuality='high'; if(!sl.alpha){x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height);} /* alpha : PNG détouré (forme de découpe) */
   const s=(sl.fit==='contain'?Math.min:Math.max)(c.width/im.width,c.height/im.height)*(sl.fit==='contain'||sl.alpha?1:1.015), dw=im.width*s, dh=im.height*s; /* +1,5 % : rogne les liserés blancs / traits de tracé aux plis */
   x.drawImage(im,(c.width-dw)/2,(c.height-dh)/2,dw,dh);
   const t=new THREE.CanvasTexture(c); t.anisotropy=renderer.capabilities.getMaxAnisotropy?Math.min(16,renderer.capabilities.getMaxAnisotropy()):4;
-  c.plvArtwork=sl.id;return texCache[key]=t;
+  c.plvArtwork=sl.id;return store[key]=t;
 }
 function imgMat(sl,w,h){
   const t=tex(sl,w,h); if(!t) return null;
   const key=sl.id+'|'+(w/h).toFixed(3)+'|'+(sl.fit||'cover');
-  return imgMatCache[key]||(imgMatCache[key]=new THREE.MeshLambertMaterial({map:t}));
+  const store=galleryArt?.materials||imgMatCache;return store[key]||(store[key]=new THREE.MeshLambertMaterial({map:t}));
 }
 
 function label(text,size,bold){
@@ -4676,12 +4781,12 @@ const K={
   faces(base,over){const a=[base,base,base,base,base,base]; Object.entries(over||{}).forEach(([i,m])=>{if(m) a[+i]=m;}); return a;},
   bookFace(i,bw,bh){
     const ci=((i%8)+8)%8, V=curV(), n=V.covers.length;
-    const cv=n?V.covers[((i%n)+n)%n]:null, front=cv?(imgMat(cv,bw,bh)||coverMats[ci]):(ST.type==="comptoir-bois"&&ST.demoBooks?editions[(i+2)%3]:coverMats[ci]);
+    const cv=n?V.covers[((i%n)+n)%n]:null, front=cv?(imgMat(cv,bw,bh)||coverMats[ci]):(ST.type==="comptoir-bois"&&!galleryArt&&ST.demoBooks?editions[(i+2)%3]:coverMats[ci]);
     const bind=(spine,back)=>Object.assign([pg.u,spine,pg.v,pg.v,front,back],{binding:'upright'});
     const pg=cv&&cv.edge?jaspage(cv.edge):PAGES; /* jaspage : tranches teintées (or, argent, cuivre…) */
     if(cv&&(cv.spine||cv.spineUrl)){K._sp=K._sp||{}; const sp=K._sp[cv.spine||'#222']||(K._sp[cv.spine||'#222']=new THREE.MeshLambertMaterial({color:cv.spine||'#222'}));
       const dos=cv.spineUrl?(imgMat({id:cv.id+'_dos',url:cv.spineUrl,fit:'cover'},cv.spineW||bh*0.12,bh)||sp):sp; return bind(dos,sp);} // dos imprimé (image) ou couleur unie // couleur de dos / 4e fixée par la couverture
-    if(!cv&&ST.type==='comptoir-bois'&&ST.demoBooks){let m=backs[(i+2)%3];return bind(m,m)}
+    if(!cv&&ST.type==='comptoir-bois'&&!galleryArt&&ST.demoBooks){let m=backs[(i+2)%3];return bind(m,m)}
     const guess=bookPalette(cv,front);
     return guess?bind(guess.spine,guess.back):bind(spineMats[ci],coverMats[ci]);
   },
@@ -5202,18 +5307,12 @@ function shrinkImg(url,max,q){return new Promise(res=>{const im=new Image(); im.
   c.width=Math.max(1,Math.round(im.width*k)); c.height=Math.max(1,Math.round(im.height*k)); const x=c.getContext('2d'); x.drawImage(im,0,0,c.width,c.height);
   const png=c.toDataURL('image/png'); res(png.length<200000||/^data:image\/png/.test(url)?png:c.toDataURL('image/jpeg',q));}; im.onerror=()=>res(null); im.src=url;});}
 async function fitDoc(url){let m=1400,q=0.85,u=url; for(let i=0;i<6;i++){if(u&&u.length<240000) return u; u=await shrinkImg(url,m,q); m=Math.round(m*0.75); q=Math.max(0.6,q-0.05);} return u&&u.length<240000?u:null;}
-function snapThumb(){const keep={showHand:G.showHand,showCan:G.showCan,showPerson:G.showPerson}, ang=spinAngle;
-  try{G.showHand=false; G.showCan=false; G.showPerson=false; spinAngle=0; build();
-    /* cadrage propre à l'aperçu : vue 3/4 avant, la PLV et ses cotes remplissent la vignette (format de la carte), quelle que soit la vue à l'écran */
-    const src=renderShot([-0.62,0.38,1],720,450,false), c=document.createElement('canvas'); c.width=480; c.height=300; c.getContext('2d').drawImage(src,0,0,480,300); return c.toDataURL('image/jpeg',0.8);}
-  catch(e){try{renderer.render(scene,camera); const src=renderer.domElement, c=document.createElement('canvas'), w=360, h=Math.round(w*src.height/src.width); c.width=w; c.height=h; c.getContext('2d').drawImage(src,0,0,w,h); return c.toDataURL('image/jpeg',0.75);}catch(e2){return null;}}
-  finally{Object.assign(G,keep); spinAngle=ang; build();}} /* aperçus sans main, canette ni silhouette */
 function visImages(V){const out=[]; (V.decals||[]).forEach(v=>{if(v&&v.url) out.push(['decal',v]);}); Object.entries(V).forEach(([k,v])=>{if(v&&v.url) out.push([k,v]);}); (V.covers||[]).forEach((v,i)=>{if(v&&v.url) out.push(['covers.'+i,v]);}); return out;}
 function visMeta(V){const m={}; Object.entries(V).forEach(([k,v])=>{if(k==='decals') m.decals=(v||[]).map(d=>Object.assign({},d,{url:undefined})); else if(k==='covers') m.covers=(v||[]).map(c=>({id:c.id,name:c.name,fit:c.fit,edge:c.edge,spine:c.spine,spineUrl:c.spineUrl,spineW:c.spineW})); else if(v&&typeof v==='object'&&v.url) m[k]={id:v.id,name:v.name,fit:v.fit,alpha:v.alpha}; else m[k]=v;}); return m;}
 async function svWrite(id,name){
   const V=curV(), now=new Date().toISOString(), old=id?(await svList()).find(x=>x.id===id):null;
   const info=svInfo||old?.info||{}; svInfo=null;
-  const doc={name,info,type:ST.type,materiaux:Object.fromEntries(Object.entries(curP()).filter(([k,v])=>k.startsWith('mat_')&&CAT_BY[v]).map(([k,v])=>[v,CAT_BY[v]])),P:JSON.parse(JSON.stringify(curP())),G:JSON.parse(JSON.stringify(G)),V:visMeta(V),thumb:snapThumb(),created:old?old.created:now,updated:now};
+  const doc={name,info,type:ST.type,materiaux:Object.fromEntries(Object.entries(curP()).filter(([k,v])=>k.startsWith('mat_')&&CAT_BY[v]).map(([k,v])=>[v,CAT_BY[v]])),P:JSON.parse(JSON.stringify(curP())),G:JSON.parse(JSON.stringify(G)),V:visMeta(V),thumb:null,created:old?old.created:now,updated:now};
   id=id||('s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
   const imgs=visImages(V); let lost=0;
   if(SV.mode==='db'){
@@ -5264,23 +5363,12 @@ async function importBundle(d){ST.demoBooks=false;
     Object.entries(c.VIS||{}).forEach(([k,v])=>{if(VIS[k]&&v){VIS[k]=Object.assign({covers:[]},v,{_owner:'draft'}); if(!Array.isArray(VIS[k].covers)) VIS[k].covers=[];}}); saveVis();}
   curSave=null; svSync(); buildPanel(); changed(true); refreshSimSel(); svRender();
   svMsg.textContent=`Export complet importé : ${n} sauvegarde${n>1?'s':''} ajoutée${n>1?'s':''}${skip?` (${skip} déjà présente${skip>1?'s':''})`:''}, réglages de tous les modèles restaurés.`;
-  if(newIds.length) await fillThumbs(newIds);
 }
 /* Aperçus manquants (simulations importées) : chaque sauvegarde sans vignette est ouverte un instant, photographiée, puis la simulation en cours est remise telle quelle */
-async function svSetThumb(id,t){if(SV.mode==='db') await svCol().doc(id).update({thumb:t}); else {const all=svLocal.read(); if(all[id]){all[id].thumb=t; svLocal.write(all);}}}
 const nextFrame=()=>new Promise(r=>requestAnimationFrame(()=>r()));
 async function svSettle(){const t0=Date.now(); await nextFrame(); await nextFrame();
   while(Date.now()-t0<6000){const ok=Object.values(imgCache).every(e=>e.ok||(e.im.complete&&!e.im.naturalWidth)); if(ok&&!pending) break; await new Promise(r=>setTimeout(r,80));}
   await nextFrame(); await nextFrame(); await nextFrame();}
-let thumbBusy=false;
-async function fillThumbs(ids,all){if(thumbBusy) return; 
-  const L=(await svList()).filter(d=>(all||!d.thumb)&&MODELS[d.type]&&(!ids||ids.includes(d.id))); if(!L.length) return; thumbBusy=true;
-  const keep={type:ST.type,sub:JSON.parse(JSON.stringify(ST.sub||{})),P:Object.assign({},ST.P),G:JSON.parse(JSON.stringify(G)),VIS:Object.assign({},VIS),cur:curSave,dirty:svDirty,pend:pendInfo};
-  let n=0; try{for(const d of L){svMsg.textContent=`Création des aperçus… ${++n} / ${L.length}`; await svOpen(d.id); await svSettle(); const t=snapThumb(); if(t) await svSetThumb(d.id,t);}}
-  catch(e){console.warn('aperçu',e);}
-  ST.type=keep.type; ST.sub=keep.sub; ST.P=keep.P; Object.assign(G,keep.G); Object.keys(keep.VIS).forEach(k=>VIS[k]=keep.VIS[k]); curSave=keep.cur; pendInfo=keep.pend; saveVis();
-  buildPanel(); changed(true); setTimeout(()=>{svDirty=keep.dirty; svSync();},150); thumbBusy=false;
-  svMsg.textContent=`${n} aperçu${n>1?'s':''} créé${n>1?'s':''}.`; svRender(); refreshSimSel(); try{renderSimSide();}catch(e){}}
 document.getElementById('svExportAll').addEventListener('click',async()=>{
   svMsg.textContent='Préparation de l\'export complet…'; let data; try{data=await bundleJSON();}catch(e){svMsg.textContent='Export impossible.'; return;}
   const fn=`PLV_Export_complet_${new Date().toISOString().slice(0,10)}.json`, n=JSON.parse(data).saves.length;
@@ -5290,7 +5378,7 @@ document.getElementById('svExportAll').addEventListener('click',async()=>{
 async function svDelete(id){
   if(SV.mode==='db'){const ic=SV.db.collection('data/users/'+SV.uid+'/'+id+'/img'), q=await ic.get(); for(const d of q.docs) await ic.doc(d.id).delete(); await svCol().doc(id).delete();}
   else {const all=svLocal.read(); delete all[id]; svLocal.write(all); if(IDB.db) await IDB.del('simg:'+id);}
-  if(curSave&&curSave.id===id){curSave=null; svSync();}
+  gallery.forget(id);if(curSave&&curSave.id===id){curSave=null; svSync();}
 }
 async function svSetInfo(id,info,name){
   const L=await svList(), d=L.find(x=>x.id===id); if(!d) return; const ni=Object.assign({},d.info||{},info);
@@ -5340,26 +5428,233 @@ function applyFilters(){
  $id('amount').textContent=n===cards.length?n:n+' / '+cards.length;
  svListEl.querySelector('.noneFound')?.remove();
  if(!n&&cards.length){const p=document.createElement('p');p.className='noneFound';p.textContent='Aucun résultat. Essaie un autre titre ou efface les filtres.';svListEl.appendChild(p)}
- svListEl.scrollTop=0
+ svListEl.scrollTop=0;gallery.wake()
 }
 function formMode(on){
- $id('svNew').hidden=!on;$id('newToggle').textContent=on?'Voir les simulations':'Enregistrer sous…';$id('savesOverlay').classList.toggle('formActive',on)
+ $id('svNew').hidden=!on;$id('newToggle').textContent=on?'Voir les simulations':'Enregistrer sous…';$id('savesOverlay').classList.toggle('formActive',on);if(!on)gallery.wake()
 }
 $id('newToggle').onclick=()=>formMode($id('svNew').hidden);
 $id('clearFilters').onclick=()=>{for(const k of ['needle','family','publisher'])$id(k).value='';applyFilters()};
 for(const k of ['needle','family','publisher'])$id(k).oninput=applyFilters;
 
+let galleryRevision=0;
+/* Bibliothèque. Les images calculées sont un cache local indépendant des projets.
+   Construction synchrone de la seule PLV, sans ouvrir de sauvegarde dans l'éditeur. */
+const gallery=(()=>{
+ const markup='<button class="svVisual" type="button"><span class="svHint">Aperçu…</span><img hidden alt=""></button><button type="button" class="svZoom" aria-label="Agrandir l’aperçu" title="Agrandir l’aperçu" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg></button>';
+ const light=$id('svLight'),big=light.querySelector('img'),hint=light.querySelector('.svWaiting'),progress=$id('svProgress'),redo=$id('svRedo');
+ const key=d=>'plv-preview:'+d.id,stamp=d=>JSON.stringify([1,d.updated,d.created,d.type,d.P?.pel,printInfo(d.type,d.V,d.P).key]);
+ let cards=[],epoch=0,zoom=null,busy=false,gl=null,scheduled=false,loading=false;
+ const visible=()=>cards.filter(row=>!row.card.hidden);
+ function size(s){
+  if(!['small','medium','large'].includes(s))s='medium';
+  svListEl.dataset.size=s;
+  for(const btn of document.querySelectorAll('.svSize button'))btn.setAttribute('aria-pressed',String(btn.dataset.size===s))
+ }
+ try{size(localStorage.getItem('plvconf-gallery-size'))}catch{size('medium')}
+ for(const btn of document.querySelectorAll('.svSize button'))btn.onclick=()=>{
+  const top=svListEl.getBoundingClientRect().top;
+  const first=visible().find(r=>r.card.getBoundingClientRect().bottom>top+5);
+  size(btn.dataset.size);try{localStorage.setItem('plvconf-gallery-size',btn.dataset.size)}catch{}
+  if(first)svListEl.scrollTop+=first.card.getBoundingClientRect().top-top-2
+ };
+ function display(){
+  if(!zoom)return;
+  const rows=visible(),i=rows.indexOf(zoom);
+  $id('svLightName').textContent=zoom.d.name||'Sans nom';
+  $id('svLightCount').textContent=(i+1)+' / '+rows.length;
+  $id('svPrev').hidden=$id('svNext').hidden=rows.length<2;
+  big.hidden=!zoom.src;hint.hidden=!!zoom.src;hint.textContent=zoom.failed?'Aperçu indisponible':'Préparation de l’aperçu…';
+  if(zoom.src){big.src=zoom.src;big.alt=zoom.d.name||'PLV'}else big.removeAttribute('src')
+ }
+ function step(delta){
+  const list=visible();if(!list.length)return;
+  zoom=list[(list.indexOf(zoom)+list.length+delta)%list.length];display();wake()
+ }
+ $id('svPrev').onclick=()=>step(-1);$id('svNext').onclick=()=>step(1);
+ $id('svLightClose').onclick=()=>light.close();
+ light.onclose=()=>{zoom=null;big.removeAttribute('src')};
+ light.onkeydown=e=>{
+  e.stopPropagation();
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
+ };
+ function loadImage(url){
+  return new Promise(resolve=>{
+   const im=new Image();im.decoding='async';
+   const done=v=>{clearTimeout(timer);im.onload=im.onerror=null;resolve(v)};
+   const timer=setTimeout(()=>done(null),10000);
+   im.onload=()=>done(im);im.onerror=()=>done(null);im.src=url
+  })
+ }
+ async function artwork(d){
+  const imgs=await svImgs(d),V={covers:[]},images=new Map(),files=new Map();
+  let missing=false;
+  function link(v){
+   const url=imgs[v.id]||v.url;
+   if(!url){missing=true;return null}
+   files.set(v.id,url);if(v.spineUrl)files.set(v.id+'_dos',v.spineUrl);
+   return {...v,url}
+  }
+  for(const [k,v] of Object.entries(d.V||{})){
+   if(k==='covers'||k==='decals')V[k]=(v||[]).map(link).filter(Boolean);
+   else if(v?.id)V[k]=link(v);
+   else if(k!=='_owner')V[k]=v
+  }
+  await Promise.all([...files].map(async([id,url])=>{
+   const im=await loadImage(url);
+   if(im)images.set(id,im);else missing=true
+  }));
+  return {images,V,missing,P:migP(d.type,{...MODELS[d.type].defaults,...d.P}),textures:Object.create(null),materials:Object.create(null),decals:new Map()}
+ }
+ async function render(d,art,token){
+  const THREEV=THREE.Vector3;
+  if(!gl||gl.getContext().isContextLost()){
+   gl=new THREE.WebGLRenderer({antialias:true,alpha:true,logarithmicDepthBuffer:true});
+   gl.setClearColor(0,0);gl.setPixelRatio(1)
+  }
+  const oldWood=woodPiece;
+  let core,released=false;
+  try{
+   regMats(d,true);
+   const {V,P}=art;
+   for(const dc of V.decals||[]){
+    const im=art.images.get(dc.id);
+    if(!im){dc.url=null;continue}
+    const tx=new THREE.Texture(im);tx.plvArtwork=dc.id;tx.needsUpdate=true;art.decals.set(dc.id,tx)
+   }
+   galleryArt=art;woodPiece=0;
+   const opts={...d.G,showDims:false,dimsDetail:false,showBooks:true,showPerson:false,showCan:false,showHand:false,showCounter:false,spin:false};
+   const model=MODELS[d.type].build(P,opts,{...K,spinAngle:()=>0,dim:()=>{}},V);
+   core=model.core;
+   printModel(core,d.type,V,P);
+   galleryArt=null;woodPiece=oldWood;released=true;
+   const pendingMaps=new Set();
+   core.traverse(o=>{
+    for(const m of Array.isArray(o.material)?o.material:[o.material]){
+     const ready=surfaceReady.get(m?.map);if(ready)pendingMaps.add(ready)
+    }
+    if(o.userData.isDims||o.userData.views!==undefined||o.isSprite||o.isLine)o.visible=false
+   });
+   if(pendingMaps.size){
+    const results=await Promise.race([Promise.all(pendingMaps),new Promise(res=>setTimeout(()=>res([false]),4500))]);
+    if(results.includes(false))art.missing=true;
+    if(token!==epoch||!active())return null
+   }
+   core.updateMatrixWorld(true);
+   const scene=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,-1,.01,10000);
+   const sun=new THREE.DirectionalLight(0xfffaf4,.34),rim=new THREE.DirectionalLight(0xe4efff,.2);
+   sun.position.set(45,90,90);rim.position.set(-80,55,-50);
+   scene.add(new THREE.HemisphereLight(0xfffdfa,0xe2e7ec,.78),sun,rim,core);
+   const tall=MODELS[d.type].floor||model.floor;
+   const dir=new THREEV(.53,tall?.21:.35,1).normalize();
+   cam.position.copy(dir);cam.lookAt(0,0,0);cam.updateMatrixWorld(true);
+   // Mesure dans le plan de la caméra, y compris les frontons découpés et les piles de livres.
+   const bounds=new THREE.Box3(),point=new THREEV(),matrix=new THREE.Matrix4();
+   core.traverseVisible(o=>{
+    if(!o.isMesh||!o.geometry.attributes.position)return;
+    matrix.multiplyMatrices(cam.matrixWorldInverse,o.matrixWorld);
+    const pos=o.geometry.attributes.position;
+    for(let i=0;i<pos.count;i++)bounds.expandByPoint(point.fromBufferAttribute(pos,i).applyMatrix4(matrix))
+   });
+   const extent=bounds.getSize(new THREEV()),center=bounds.getCenter(new THREEV()).applyMatrix4(cam.matrixWorld);
+   if(!(extent.x>0&&extent.y>0&&Number.isFinite(extent.length())))throw Error('Modèle vide');
+   const scale=960/Math.max(extent.x,extent.y),w=Math.ceil(extent.x*scale)+6,h=Math.ceil(extent.y*scale)+6;
+   cam.left=-w/(2*scale);cam.right=-cam.left;cam.top=h/(2*scale);cam.bottom=-cam.top;
+   cam.position.copy(center).addScaledVector(dir,extent.z+10);cam.far=extent.z*2+30;
+   cam.updateProjectionMatrix();gl.setSize(w,h,false);gl.render(scene,cam);
+   return gl.domElement.toDataURL('image/webp',.94)
+  }finally{
+   if(!released){galleryArt=null;woodPiece=oldWood}
+   const maps=new Set([...Object.values(art.textures),...art.decals.values()]);
+   core?.traverse(o=>{
+    if(o.userData.keepGPU)return;
+    if(o.geometry&&!o.isSprite)o.geometry.dispose();
+    for(const m of Array.isArray(o.material)?o.material:[o.material]){
+     if(!m)continue;
+     if(m.map&&(m.map.image?.plvArtwork||m.map.plvArtwork||o.isSprite))maps.add(m.map);
+     if(m.userData.printEffect||m.userData.detailed||maps.has(m.map)||o.isSprite)m.dispose()
+    }
+   });
+   for(const map of maps)map.dispose();
+   gl.renderLists.dispose()
+  }
+ }
+ function update(row,src){
+  row.done=true;row.failed=!src;
+  const msg=row.card.querySelector('.svHint');
+  if(src){
+   row.src=src;const img=row.card.querySelector('img');img.src=src;img.hidden=false;
+   row.card.querySelector('.svZoom').hidden=false;msg.hidden=true
+  }else if(!row.src){msg.textContent='Aperçu indisponible';msg.classList.add('svFailed')}
+  if(row===zoom)display()
+ }
+ function status(){
+  const done=cards.filter(r=>r.done).length,failed=cards.filter(r=>r.failed).length;
+  progress.textContent=done<cards.length?'Aperçus · '+done+' / '+cards.length:failed?failed+' indisponible'+(failed>1?'s':''):'';
+  redo.hidden=!cards.length;redo.disabled=!!cards.length&&done<cards.length;
+ }
+ function pick(){
+  if(zoom&&!zoom.done)return zoom;
+  const pending=cards.filter(r=>!r.done);
+  const area=svListEl.getBoundingClientRect();
+  return pending.find(r=>{
+   if(r.card.hidden)return false;
+   const b=r.card.getBoundingClientRect();return b.bottom>area.top&&b.top<area.bottom
+  })||pending.find(r=>!r.card.hidden)||pending[0]
+ }
+ const active=()=>!svOv.hidden&&!svOv.classList.contains('formActive');
+ async function pump(){
+  scheduled=false;
+  if(busy||loading||!active())return;
+  const row=pick();if(!row)return;
+  const token=epoch,d=row.d;busy=true;
+  try{
+   if(!MODELS[d.type])throw Error('Modèle indisponible');
+   const art=await artwork(d);
+   if(token!==epoch||!active())return;
+   const src=await render(d,art,token);
+   if(token!==epoch||!active())return;
+   if(!src||src==='data:,')throw Error('Rendu indisponible');
+   update(row,src);
+   if(!art.missing&&IDB.db)await IDB.set(key(d),{stamp:stamp(d),src})
+  }catch(e){if(token===epoch){console.warn('Miniature',d.type,e);update(row,null)}}
+  finally{busy=false;status();wake()}
+ }
+ function wake(){
+  if(!scheduled&&!busy&&!loading&&active()&&cards.some(r=>!r.done)){
+   scheduled=true;requestAnimationFrame(()=>setTimeout(pump,0))
+  }
+ }
+ function stop(){
+  epoch++;cards=[];loading=false;status();if(light.open)light.close();if(gl&&!busy)gl.setSize(1,1,false)
+ }
+ async function start(rows){
+  cards=rows;const token=++epoch;loading=true;status();
+  for(const row of rows)row.card.querySelector('.svZoom').onclick=()=>{zoom=row;display();light.showModal()};
+  try{
+   if(IDB.db||await IDB.open())await Promise.all(rows.map(async row=>{
+    const cached=await IDB.get(key(row.d));
+    if(token===epoch&&cached?.src&&cached.stamp===stamp(row.d))update(row,cached.src)
+   }))
+  }finally{if(token===epoch){loading=false;status();wake()}}
+ }
+ redo.onclick=()=>{for(const r of cards){r.done=false;r.failed=false}status();wake()};
+ return {start,stop,wake,markup,forget:id=>{if(IDB.db)IDB.del(key({id}))}}
+})();
+
 async function svRender(){
+  const revision=++galleryRevision;gallery.stop();
   svListEl.innerHTML='<p class="svempty">Chargement…</p>';
   let L=[]; try{L=await svList();}catch(e){svListEl.innerHTML='<p class="svempty">Impossible de lire les sauvegardes pour le moment.</p>'; return;}
+  if(revision!==galleryRevision)return;
   L.sort(byCreation);
-  setupFilters(L);svListEl.innerHTML=''; {const miss=L.filter(d=>!d.thumb&&MODELS[d.type]).length; if(miss&&!thumbBusy){const b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.style.cssText='margin:0 0 10px;grid-column:1/-1;justify-self:start'; b.textContent=`Créer les aperçus manquants (${miss})`; b.addEventListener('click',()=>{b.disabled=true; fillThumbs();}); svListEl.appendChild(b);}
-    if(!miss&&L.length&&!thumbBusy){const b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.style.cssText='margin:0 0 10px;grid-column:1/-1;justify-self:start'; b.textContent=`Refaire tous les aperçus (${L.length})`; b.addEventListener('click',()=>{b.disabled=true; fillThumbs(null,true);}); svListEl.appendChild(b);}}
+  setupFilters(L);svListEl.replaceChildren();
+  const previews=[];
   if(!L.length){$id('amount').textContent='0';svListEl.innerHTML='<p class="svempty">Aucune sauvegarde pour l\'instant. Clique sur « Enregistrer sous… » ou importe un fichier JSON.</p>'; return;}
   L.forEach(d=>{
     const c=document.createElement('div'); c.className='svcard'+(curSave&&curSave.id===d.id?' cur':'');
-    c.innerHTML=(d.thumb?'<img alt="">':'<div class="noimg"></div>')+'<div class="meta"><span class="nm"></span><span class="sub"></span></div><div class="acts"><button type="button" class="go">Ouvrir</button><button type="button" class="ow">Remplacer par l\'actuelle</button><button type="button" class="rn">Renommer</button><button type="button" class="del">Supprimer</button></div>';
-    if(d.thumb) c.querySelector('img').src=d.thumb;
+    c.innerHTML=gallery.markup+'<div class="meta"><span class="nm"></span><span class="sub"></span></div><div class="acts"><button type="button" class="go">Ouvrir</button><button type="button" class="ow">Remplacer par l\'actuelle</button><button type="button" class="rn">Renommer</button><button type="button" class="del">Supprimer</button></div>';
+    previews.push({card:c,d});
     c.querySelector('.nm').textContent=d.name||'Sans nom';
     {const i=d.info||{}; c.querySelector('.sub').textContent=[i.editeur,i.materiel||(MODELS[d.type]||{}).label||d.type,'créée le '+simDate(d)].filter(Boolean).join(' · ');}
     c.dataset.find=norm([d.name,typeof d.info==='string'?d.info:'',d.info?.op,d.info?.materiel,edName(d),kind(d),MODELS[d.type]?.label].join(' '));
@@ -5370,7 +5665,7 @@ async function svRender(){
     stamp.className='cardStamp';day.textContent=simDate(d);day.title='Date de création';tag.textContent=cardPrint.key==='mixte'?'Vernis + sérigraphie':cardPrint.tag;tag.title=cardPrint.detail;
     stamp.append(day,tag);c.querySelector('.meta').prepend(stamp);c.dataset.find+=' '+norm(cardPrint.detail+' '+day.textContent);
     const go=c.querySelector('.go');go.onclick=async()=>{go.disabled=true;try{await svOpen(d.id);closeSaves()}finally{go.disabled=false}};
-    if(d.thumb)c.querySelector('img').onclick=()=>go.click();
+    c.querySelector('.svVisual').onclick=()=>go.click();c.querySelector('.svVisual').setAttribute('aria-label','Ouvrir '+(d.name||'la simulation'));
     const ow=c.querySelector('.ow'); ow.addEventListener('click',async()=>{if(ow.dataset.ok!=='1'){ow.dataset.ok='1'; ow.textContent='Confirmer ?'; return;} ow.disabled=true; await svWrite(d.id,d.name); svRender();});
     c.querySelector('.rn').textContent='Modifier les infos';
     c.querySelector('.rn').addEventListener('click',()=>{const i=d.info||{}; c.querySelector('.meta').innerHTML='<input class="e1" placeholder="OP"><input class="e2" placeholder="Éditeur" list="svEdList"><input class="e3" placeholder="Matériel"><button type="button" class="btn sm primary e4">OK</button>';
@@ -5382,7 +5677,7 @@ async function svRender(){
       inp.addEventListener('keydown',e=>{if(e.key==='Enter') done(true); if(e.key==='Escape'){e.stopPropagation(); done(false);}}); inp.addEventListener('blur',()=>done(true));});
     const del=c.querySelector('.del'); del.addEventListener('click',async()=>{if(del.dataset.ok!=='1'){del.dataset.ok='1'; del.textContent='Confirmer la suppression'; return;} del.disabled=true; await svDelete(d.id); svRender();});
     svListEl.appendChild(c);
-  });applyFilters();
+  });applyFilters();gallery.start(previews);
 }
 let svFocusBack=null;
 function openSaves(action){
@@ -5390,7 +5685,7 @@ function openSaves(action){
   const ci=(curSave&&curSave.info)||pendInfo||{}; svOp.value=ci.op||''; svEd.value=ci.editeur||svEd.value||''; svMat.value=ci.materiel||((curSave&&!curSave.info)?curSave.name:'')||MODELS[ST.type].label;
   svDate.textContent='Date de création : '+new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' (automatique)';
   svRender(); setTimeout(()=>($id('svNew').hidden?$id('needle'):svOp.value?svMat:svOp).focus(),30);}
-function closeSaves(){svOv.hidden=true; if(svFocusBack&&svFocusBack.focus) svFocusBack.focus();}
+function closeSaves(){svOv.hidden=true;gallery.stop(); if(svFocusBack&&svFocusBack.focus) svFocusBack.focus();}
 document.getElementById('savesBtn').addEventListener('click',openSaves);
 document.getElementById('savesClose').addEventListener('click',closeSaves);
 svOv.addEventListener('click',e=>{if(e.target===svOv) closeSaves();});
@@ -5426,7 +5721,7 @@ async function importMany(files){let n=0,bad=0,why=''; const now=new Date().toIS
         if(files.length===1){await svRender();svMsg.textContent=matched?matched+' références de commande reconnues dans ce navigateur.':'Aucune référence reconnue. Les simulations sont inchangées.';return []}
         n++;continue;
       }
-      if(d&&d.format==='plvconf-bundle'){await importBundle(d); n++; continue;}
+      if(d&&d.format==='plvconf-bundle'){await importBundle(d);if(files.length===1)return []; n++; continue;}
       regMats(d); if(!d||d.format!=='plvconf-simulation') throw 0; if(!MODELS[d.type]) throw {msg:'Ce fichier demande une version plus récente du configurateur : recharge la page (Cmd + Maj + R) puis réimporte.'};
       {const M=MODELS[d.type], known=new Set((M.slots||[]).map(x=>x.key)); if(Object.keys(d.slots||{}).some(k=>!known.has(k))) throw {msg:'Ce fichier utilise des réglages que cette version ne connaît pas : recharge la page (Cmd + Maj + R) puis réimporte.'};}
       const V={covers:[]}, imgs={};
@@ -5440,7 +5735,7 @@ async function importMany(files){let n=0,bad=0,why=''; const now=new Date().toIS
   if(!n){svMsg.textContent=why; return newIds;}
   svRender(); refreshSimSel(); try{renderSimSide();}catch(e){}
   svMsg.textContent=`${n} simulation${n>1?'s':''} importée${n>1?'s':''} dans « Mes simulations »${bad?` · ${bad} fichier${bad>1?'s':''} non reconnu${bad>1?'s':''}`:''}.`;
-  if(newIds.length) await fillThumbs(newIds); return newIds;}
+  return newIds;}
 document.getElementById('svImport').addEventListener('change',async e=>{
   const fs=[...(e.target.files||[])]; e.target.value=''; if(fs.length>1){await importMany(fs); return;}
   const f=fs[0]; if(!f) return;
@@ -6784,7 +7079,7 @@ const clock=new THREE.Clock();
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 (function loop(now){
   const dt=Math.min(clock.getDelta(),0.1);
-  if(photoDlg.open||manufacture.open){requestAnimationFrame(loop);return}
+  if(photoDlg.open||manufacture.open||!svOv.hidden){requestAnimationFrame(loop);return}
   if(G.spin&&R&&R.spinner){spinAngle+=dt*(reduce?0.15:0.5); R.spinner.rotation.y=spinAngle;if(renderer.shadowMap.enabled)renderer.shadowMap.needsUpdate=true;}
   if(anim){const k=Math.min(1,(now-anim.start)/anim.dur),e=ease(k); camera.position.lerpVectors(anim.p0,anim.p1,e); controls.target.lerpVectors(anim.t0,anim.t1,e); if(k>=1) anim=null;}
   if(WALK.on) walkStep(dt); else controls.update();
